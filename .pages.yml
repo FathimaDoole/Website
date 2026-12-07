@@ -1,0 +1,203 @@
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: home
+    label: Homepage
+    type: file
+    path: src/content/home.json
+    operations: false
+    fields:
+      - { name: name, label: Display name, type: string, required: true }
+      - { name: eyebrow, label: Tagline, type: string }
+      - { name: headline, type: text }
+      - { name: introduction, type: text }
+      - { name: button, label: Button text, type: string }
+      - { name: seo, label: Search description, type: text }
+      - { name: photo, label: Optional profile photo, type: image }
+      - { name: photoAlt, label: Photo description, type: string }
+  - name: about
+    label: About
+    type: file
+    path: src/content/sections/about.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: research
+    label: Research
+    type: file
+    path: src/content/sections/research.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: publications
+    label: Publications
+    type: file
+    path: src/content/sections/publications.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: expertise
+    label: Expertise
+    type: file
+    path: src/content/sections/expertise.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: insights
+    label: BioPharma Brief
+    type: file
+    path: src/content/sections/insights.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: projects
+    label: Projects
+    type: file
+    path: src/content/sections/projects.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: shevoz
+    label: SheVoz
+    type: file
+    path: src/content/sections/shevoz.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: learning
+    label: Learning Hub
+    type: file
+    path: src/content/sections/learning.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: cv
+    label: CV
+    type: file
+    path: src/content/sections/cv.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: contact
+    label: Contact
+    type: file
+    path: src/content/sections/contact.json
+    operations: false
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: text, label: Section content, type: text }
+      - { name: image, type: image }
+      - { name: imageAlt, label: Image description, type: string }
+      - { name: link, label: External link (https), type: string }
+      - { name: linkLabel, label: Link label, type: string }
+      - name: document
+        label: Public PDF
+        type: file
+        options:
+          extensions: [pdf]
+  - name: articles
+    label: Blog articles
+    type: collection
+    path: src/content/articles
+    format: json
+    filename: "{year}-{month}-{day}-{primary}.json"
+    exclude: [README.md]
+    fields:
+      - { name: title, type: string, required: true }
+      - { name: date, type: date }
+      - { name: summary, type: text }
+      - { name: body, label: Article text, type: text }
+      - { name: cover, type: image }
+      - { name: coverAlt, label: Image description, type: string }
+      - { name: published, label: Show on website, type: boolean, default: false }
