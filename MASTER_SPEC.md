@@ -3,7 +3,7 @@
 Domain: fathimadoole.com. Public static portfolio hosted on GitHub Pages; Astro, TypeScript, native Three.js; no backend or paid services required.
 
 ## Content
-Home, About, Research, Publications, Professional Expertise, BioPharma Brief, Projects, SheVoz, Learning Hub, CV and Contact. All are provisional until approved. Never fabricate credentials, articles, links or contact details. Publish only approved public content.
+Homepage, About Me, Research, Publications, Blogs, Projects, SheVoz, Learning Hub, CV / Résumé and Contact. These ten sections are the approved navigation. Expertise may be included within About Me or CV; BioPharma Brief may be a blog series. Structured publication records, podcast episodes, learning resources, and multiple social links are planned enhancements. Never fabricate credentials, articles, links or contact details. Publish only approved public content.
 
 ## Design
 Emerald #123D36, champagne #D8C49A, ivory #F8F6F0. Editorial typography and subtle illustrative lipid-inspired 3D hero. Semantic HTML remains accessible without WebGL; reduced motion and mobile fallbacks. No scroll hijacking.

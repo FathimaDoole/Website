@@ -3,21 +3,20 @@ import home from '../content/home.json';
 import about from '../content/sections/about.json';
 import research from '../content/sections/research.json';
 import publications from '../content/sections/publications.json';
-import expertise from '../content/sections/expertise.json';
 import insights from '../content/sections/insights.json';
 import projects from '../content/sections/projects.json';
 import shevoz from '../content/sections/shevoz.json';
 import learning from '../content/sections/learning.json';
 import cv from '../content/sections/cv.json';
 import contact from '../content/sections/contact.json';
-const sections = [{id:'about',...about},{id:'research',...research},{id:'publications',...publications},{id:'expertise',...expertise},{id:'insights',...insights},{id:'projects',...projects},{id:'shevoz',...shevoz},{id:'learning',...learning},{id:'cv',...cv},{id:'contact',...contact}];
+const sections = [{id:'about',...about},{id:'research',...research},{id:'publications',...publications},{id:'insights',...insights},{id:'projects',...projects},{id:'shevoz',...shevoz},{id:'learning',...learning},{id:'cv',...cv},{id:'contact',...contact}];
 const safeLink = (value: string) => /^https:\/\//i.test(value || '') ? value : '';
 const upload = (value: string) => typeof value === 'string' && value.startsWith('/uploads/') ? value : '';
 type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;published?:boolean};
 const articles = Object.entries(import.meta.glob<Article>('../content/articles/*.json',{eager:true,import:'default'})).filter(([,a])=>a.published===true).sort(([,a],[,b])=>String(b.date||'').localeCompare(String(a.date||'')));
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={home.seo}/><title>{home.name} | Science in Motion</title></head><body>
-<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#main">FD.</a><nav aria-label="Main navigation">{sections.map(s=><a href={'#'+s.id}>{s.title}</a>)}</nav></header>
+<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#main">FD.</a><nav aria-label="Main navigation"><a href="#main">Home</a>{sections.map(s=><a href={'#'+s.id}>{s.title}</a>)}</nav></header>
 <main id="main"><section class="hero"><div><p class="eyebrow">{home.eyebrow}</p><h1>{home.name}<span>.</span></h1><p class="lead">{home.headline}</p><p>{home.introduction}</p><a class="cta" href="#research">{home.button}</a></div>{upload(home.photo) && <img class="profile" src={upload(home.photo)} alt={home.photoAlt || home.name}/>}<div class="visual" aria-hidden="true"><div class="fallback"></div><canvas id="molecule"></canvas></div></section>
 <div class="sections">{sections.map(s=><section id={s.id}><h2>{s.title}</h2><p class="editable-text">{s.text}</p>{upload(s.image) && <img class="content-image" src={upload(s.image)} alt={s.imageAlt || s.title}/>}{safeLink(s.link) && <p><a href={safeLink(s.link)}>{s.linkLabel || "Learn more"}</a></p>}{upload(s.document) && <p><a href={upload(s.document)}>View PDF</a></p>}{s.id === "insights" && articles.map(([path,a])=><article class="article"><h3>{a.title}</h3><p>{a.date}</p>{upload(a.cover) && <img class="content-image" src={upload(a.cover)} alt={a.coverAlt || a.title}/>}<p>{a.summary}</p><details><summary>Read article</summary><p class="editable-text">{a.body}</p></details></article>)}</section>)}</div></main><footer>{home.name} · Science in Motion · <a href="https://app.pagescms.org/">Content editor</a></footer>
 <script>

@@ -17,7 +17,7 @@ content:
       - { name: photo, label: Optional profile photo, type: image }
       - { name: photoAlt, label: Photo description, type: string }
   - name: about
-    label: About
+    label: About Me
     type: file
     path: src/content/sections/about.json
     operations: false
@@ -67,25 +67,8 @@ content:
         type: file
         options:
           extensions: [pdf]
-  - name: expertise
-    label: Expertise
-    type: file
-    path: src/content/sections/expertise.json
-    operations: false
-    fields:
-      - { name: title, type: string, required: true }
-      - { name: text, label: Section content, type: text }
-      - { name: image, type: image }
-      - { name: imageAlt, label: Image description, type: string }
-      - { name: link, label: External link (https), type: string }
-      - { name: linkLabel, label: Link label, type: string }
-      - name: document
-        label: Public PDF
-        type: file
-        options:
-          extensions: [pdf]
   - name: insights
-    label: BioPharma Brief
+    label: Blogs
     type: file
     path: src/content/sections/insights.json
     operations: false
@@ -153,7 +136,7 @@ content:
         options:
           extensions: [pdf]
   - name: cv
-    label: CV
+    label: CV / Résumé
     type: file
     path: src/content/sections/cv.json
     operations: false
