@@ -1,37 +1,10 @@
 ---
+import Site from '../layouts/Site.astro';
+import Molecule from '../components/Molecule.astro';
 import home from '../content/home.json';
-import about from '../content/sections/about.json';
-import research from '../content/sections/research.json';
-import publications from '../content/sections/publications.json';
-import insights from '../content/sections/insights.json';
-import projects from '../content/sections/projects.json';
-import shevoz from '../content/sections/shevoz.json';
-import learning from '../content/sections/learning.json';
-import cv from '../content/sections/cv.json';
-import contact from '../content/sections/contact.json';
-const sections = [{id:'about',...about},{id:'research',...research},{id:'publications',...publications},{id:'insights',...insights},{id:'projects',...projects},{id:'shevoz',...shevoz},{id:'learning',...learning},{id:'cv',...cv},{id:'contact',...contact}];
-const safeLink = (value: string) => /^https:\/\//i.test(value || '') ? value : '';
-const upload = (value: string) => typeof value === 'string' && value.startsWith('/uploads/') ? value : '';
-type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;published?:boolean};
-const articles = Object.entries(import.meta.glob<Article>('../content/articles/*.json',{eager:true,import:'default'})).filter(([,a])=>a.published===true).sort(([,a],[,b])=>String(b.date||'').localeCompare(String(a.date||'')));
+import {sections,route,upload} from '../lib/content';
 ---
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="description" content={home.seo}/><title>{home.name} | Science in Motion</title></head><body>
-<a class="skip" href="#main">Skip to content</a><header><a class="brand" href="#main">FD.</a><nav aria-label="Main navigation"><a href="#main">Home</a>{sections.map(s=><a href={'#'+s.id}>{s.title}</a>)}</nav></header>
-<main id="main"><section class="hero"><div><p class="eyebrow">{home.eyebrow}</p><h1>{home.name}<span>.</span></h1><p class="lead">{home.headline}</p><p>{home.introduction}</p><a class="cta" href="#research">{home.button}</a></div>{upload(home.photo) && <img class="profile" src={upload(home.photo)} alt={home.photoAlt || home.name}/>}<div class="visual" aria-hidden="true"><div class="fallback"></div><canvas id="molecule"></canvas></div></section>
-<div class="sections">{sections.map(s=><section id={s.id}><h2>{s.title}</h2><p class="editable-text">{s.text}</p>{upload(s.image) && <img class="content-image" src={upload(s.image)} alt={s.imageAlt || s.title}/>}{safeLink(s.link) && <p><a href={safeLink(s.link)}>{s.linkLabel || "Learn more"}</a></p>}{upload(s.document) && <p><a href={upload(s.document)}>View PDF</a></p>}{s.id === "insights" && articles.map(([path,a])=><article class="article"><h3>{a.title}</h3><p>{a.date}</p>{upload(a.cover) && <img class="content-image" src={upload(a.cover)} alt={a.coverAlt || a.title}/>}<p>{a.summary}</p><details><summary>Read article</summary><p class="editable-text">{a.body}</p></details></article>)}</section>)}</div></main><footer>{home.name} · Science in Motion · <a href="https://app.pagescms.org/">Content editor</a></footer>
-<script>
-import * as THREE from 'three';
-const canvas=document.querySelector<HTMLCanvasElement>('#molecule');
-const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
-if(canvas && !motion.matches){try{
-const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(40,1,.1,100);camera.position.z=9;
-const group=new THREE.Group();scene.add(group);const geometry=new THREE.SphereGeometry(.075,12,8);const materials=[new THREE.MeshStandardMaterial({color:0xD8C49A,roughness:.45}),new THREE.MeshStandardMaterial({color:0x668F80,roughness:.6})];
-for(let i=0;i<240;i++){const y=1-2*(i+.5)/240;const r=Math.sqrt(1-y*y);const phi=i*2.399963;const m=new THREE.Mesh(geometry,materials[i%2]);m.position.set(2*r*Math.cos(phi),2*y,2*r*Math.sin(phi));group.add(m);}
-scene.add(new THREE.HemisphereLight(0xffffff,0x45675d,2));const light=new THREE.DirectionalLight(0xffffff,3);light.position.set(3,5,6);scene.add(light);
-const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(9,8/camera.aspect);camera.updateProjectionMatrix();renderer.render(scene,camera);};const observer=new ResizeObserver(resize);observer.observe(canvas);resize();canvas.parentElement?.classList.add('ready');
-let visible=true;const io=new IntersectionObserver(([e])=>{visible=e.isIntersecting;});io.observe(canvas);renderer.setAnimationLoop((t)=>{if(visible&&!document.hidden){group.rotation.y=motion.matches?0:t*.00015;renderer.render(scene,camera);}});window.addEventListener('pagehide',()=>{renderer.setAnimationLoop(null);observer.disconnect();io.disconnect();geometry.dispose();materials.forEach(m=>m.dispose());renderer.dispose();},{once:true});
-}catch{/* CSS fallback remains visible */}}
-</script>
-<style is:global>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f8f6f0;color:#123d36;font-family:system-ui,sans-serif;line-height:1.7}header{display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #123d3625}a{color:inherit}nav{display:flex;gap:1rem;flex-wrap:wrap}nav a{text-decoration:none;font-size:.9rem}.brand{font: bold 2rem Georgia;text-decoration:none}.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5rem 6%;min-height:70vh;gap:1rem}h1{font:clamp(3rem,7vw,6rem)/1 Georgia;margin:1rem 0}h1 span{color:#a88d54}.eyebrow{font-size:.75rem;letter-spacing:.18em}.lead{font:italic 1.6rem Georgia}.cta{display:inline-block;background:#123d36;color:white;padding:.8rem 1.2rem;text-decoration:none}.visual{position:relative;height:clamp(240px,40vw,500px)}canvas{width:100%;height:100%;position:relative}.fallback{position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#d8c49a,#668f80 65%,#123d36);opacity:.7}.ready .fallback{display:none}.sections{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;padding:2rem 6%}.sections section{border:1px solid #123d3625;padding:1.5rem;scroll-margin-top:1rem}h2{font:2rem Georgia;margin:0}footer{background:#123d36;color:#f8f6f0;padding:2rem 6%}.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:white;z-index:10}a:focus-visible{outline:3px solid #a88d54;outline-offset:4px}@media(max-width:700px){.hero{grid-template-columns:1fr;padding:2rem 6%}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.editable-text,.lead{white-space:pre-line}.content-image,.profile{max-width:100%;height:auto;border-radius:8px}.article{border-top:1px solid #123d3625;padding-top:1rem;margin-top:1rem}.article summary{cursor:pointer}nav{max-width:90%}</style></body></html>
+<Site title="Science in Motion" active="">
+<section class="shell hero"><div><p class="eyebrow">{home.eyebrow}</p><h1>{home.name}<span>.</span></h1><p class="lead">{home.headline}</p><p>{home.introduction}</p><a class="cta" href={route('research')}>{home.button}</a></div><div class="hero-art">{upload(home.photo)&&<img class="profile" src={upload(home.photo)} alt={home.photoAlt||home.name} decoding="async"/>}<Molecule/></div></section>
+<section class="shell section-index" aria-labelledby="explore"><p class="eyebrow">DISCOVER MY WORK</p><h2 id="explore">Explore the portfolio</h2><div class="cards">{sections.map(s=><a class="tile" href={route(s.slug)}><h3>{s.title}</h3><p>{s.text}</p><span class="more">Explore <span aria-hidden="true">↗</span></span></a>)}</div></section>
+</Site>

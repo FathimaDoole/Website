@@ -1,0 +1,10 @@
+---
+import Site from '../layouts/Site.astro';
+import {sections,route,upload,safeLink,articles} from '../lib/content';
+export function getStaticPaths(){return sections.map(s=>({params:{section:s.slug},props:{section:s}}));}
+const {section:s}=Astro.props;
+---
+<Site title={s.title} description={s.text} active={s.slug}>
+<section class="shell page"><p class="breadcrumb"><a href={route()}>Home</a> / {s.title}</p><div class="page-heading"><p class="eyebrow">SCIENCE · INNOVATION · IMPACT</p><h1>{s.title}</h1></div><div class:list={[upload(s.image)&&'page-grid']}><div><div class="prose">{s.text}</div><div class="actions">{safeLink(s.link)&&<a class="cta" href={safeLink(s.link)}>{s.linkLabel||'Learn more'}</a>}{upload(s.document)&&<a class="cta" href={upload(s.document)}>View PDF</a>}</div></div>{upload(s.image)&&<img class="content-image" src={upload(s.image)} alt={s.imageAlt||s.title} decoding="async"/>}</div>
+{s.slug==='blogs'&&<section class="articles"><h2>Latest articles</h2>{articles.length===0?<p class="empty">New articles will appear here when published.</p>:<div class="cards">{articles.map(a=><a class="tile article-card" href={route('blogs/'+a.slug)}>{upload(a.cover)&&<img class="content-image" src={upload(a.cover)} alt={a.coverAlt||a.title} loading="lazy" decoding="async"/>}<time>{a.date}</time><h3>{a.title}</h3><p>{a.summary}</p><span class="more">Read article ↗</span></a>)}</div>}</section>}</section>
+</Site>

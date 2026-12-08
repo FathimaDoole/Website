@@ -1,0 +1,7 @@
+---
+import Site from '../../layouts/Site.astro';
+import {articles,route,upload} from '../../lib/content';
+export function getStaticPaths(){return articles.map(a=>({params:{slug:a.slug},props:{article:a}}));}
+const {article:a}=Astro.props;
+---
+<Site title={a.title} description={a.summary} active="blogs"><article class="shell page"><p class="breadcrumb"><a href={route()}>Home</a> / <a href={route('blogs')}>Blogs</a></p><div class="page-heading"><p class="eyebrow">{a.date}</p><h1>{a.title}</h1><p class="lead">{a.summary}</p></div>{upload(a.cover)&&<img class="content-image article-cover" src={upload(a.cover)} alt={a.coverAlt||a.title} decoding="async"/>}<div class="prose">{a.body}</div></article></Site>

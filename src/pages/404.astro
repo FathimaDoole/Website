@@ -1,0 +1,5 @@
+---
+import Site from '../layouts/Site.astro';
+import {route} from '../lib/content';
+---
+<Site title="Page not found"><section class="shell page"><h1>Page not found</h1><p>This page may have moved.</p><a class="cta" href={route()}>Return home</a></section></Site>

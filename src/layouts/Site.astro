@@ -1,0 +1,17 @@
+---
+import home from '../content/home.json';
+import {sections,route} from '../lib/content';
+import '../styles/site.css';
+const {title,description=home.seo,active=''}=Astro.props;
+const links=[{slug:'',title:'Home'},...sections];
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#123d36"/><title>{title} | {home.name}</title>{Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>}</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner"><a class="brand" href={route()} aria-label="Homepage">FD<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button><nav id="site-nav" aria-label="Main navigation">{links.map(l=><a href={route(l.slug)} aria-current={active===l.slug?'page':undefined}>{l.title}</a>)}</nav></div></header>
+<main id="main"><slot/></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><strong>{home.name}</strong><p>Science · Innovation · Impact</p></div><div><a href={route('contact')}>Contact</a> · <a href="https://app.pagescms.org/">Content editor</a></div></div></footer>
+<script>
+const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle');const nav=document.querySelector<HTMLElement>('#site-nav');
+if(toggle&&nav){toggle.hidden=false;nav.classList.add('enhanced');const close=()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus();}});nav.addEventListener('click',e=>{if((e.target as Element).closest('a'))close();});}
+</script></body></html>
