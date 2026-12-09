@@ -16,6 +16,24 @@ content:
       - { name: seo, label: Search description, type: text }
       - { name: photo, label: Optional profile photo, type: image }
       - { name: photoAlt, label: Photo description, type: string }
+      - { name: featuredTitle, label: Featured project title, type: string }
+      - { name: featuredDescription, label: Featured project description, type: text }
+      - { name: featuredImage, label: Featured project image, type: image }
+      - name: focusAreas
+        label: Homepage focus cards
+        type: object
+        list: true
+        fields:
+          - name: icon
+            type: select
+            options:
+              values: [flask, chart, chip, cap]
+          - { name: title, type: string, required: true }
+          - { name: description, type: text }
+          - name: destination
+            type: select
+            options:
+              values: [about, research, publications, blogs, projects, shevoz, learning-hub, cv, contact]
   - name: about
     label: About Me
     type: file

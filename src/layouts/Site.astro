@@ -6,9 +6,9 @@ const {title,description=home.seo,active=''}=Astro.props;
 const links=[{slug:'',title:'Home'},...sections];
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#123d36"/><title>{title} | {home.name}</title>{Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>}</head>
-<body><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell header-inner"><a class="brand" href={route()} aria-label="Homepage">FD<span>.</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button><nav id="site-nav" aria-label="Main navigation">{links.map(l=><a href={route(l.slug)} aria-current={active===l.slug?'page':undefined}>{l.title}</a>)}</nav></div></header>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#0a183a"/><title>{title} | {home.name}</title>{Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>}</head>
+<body class:list={[active === "" && "home-page"]}><a class="skip" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner"><a class="brand" href={route()} aria-label="Homepage"><span class="brand-mark">FD</span><span class="brand-name">{home.name}</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button><nav id="site-nav" aria-label="Main navigation">{links.map(l=><a href={route(l.slug)} aria-current={active===l.slug?'page':undefined}>{l.title}</a>)}</nav></div></header>
 <main id="main"><slot/></main>
 <footer class="site-footer"><div class="shell footer-inner"><div><strong>{home.name}</strong><p>Science · Innovation · Impact</p></div><div><a href={route('contact')}>Contact</a> · <a href="https://app.pagescms.org/">Content editor</a></div></div></footer>
 <script>

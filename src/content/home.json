@@ -1,10 +1,39 @@
 {
   "name": "Fathima Doole, PhD",
-  "eyebrow": "SCIENCE · INNOVATION · IMPACT",
-  "headline": "Exploring science.\nAdvancing possibilities.",
-  "introduction": "At the intersection of molecular science, pharmaceutical development and emerging technologies.",
-  "button": "Explore my work",
+  "eyebrow": "SCIENTIST · INNOVATOR · EDUCATOR",
+  "headline": "From Molecules to\nMeaningful Impact",
+  "introduction": "Bridging biopharma, analytical science, and AI to solve real-world health and materials challenges.",
+  "button": "Explore My Work",
   "seo": "Fathima Doole — science, innovation and impact.",
   "photo": "",
-  "photoAlt": ""
+  "photoAlt": "",
+  "featuredTitle": "MembraneIQ",
+  "featuredDescription": "Predicting lipid membrane properties from solid-state NMR for smarter formulations.",
+  "featuredImage": "",
+  "focusAreas": [
+    {
+      "icon": "flask",
+      "title": "Biopharma & Formulation",
+      "description": "Lipid systems, delivery, and biomaterials",
+      "destination": "research"
+    },
+    {
+      "icon": "chart",
+      "title": "Analytical Development",
+      "description": "HPLC, LC/MS, cIEF, and method development",
+      "destination": "about"
+    },
+    {
+      "icon": "chip",
+      "title": "AI for Life Sciences",
+      "description": "Data, models, and predictive design",
+      "destination": "projects"
+    },
+    {
+      "icon": "cap",
+      "title": "Education & Mentorship",
+      "description": "Teaching, training, and scientific communication",
+      "destination": "learning-hub"
+    }
+  ]
 }

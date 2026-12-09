@@ -13,3 +13,6 @@ Responsive layout, keyboard navigation, static build, working navigation, verifi
 
 ## Delivery
 1. Starter and agent guidance. 2. Verify profile and sections. 3. Markdown content collections and search. 4. Test and deploy. 5. Connect verified custom domain.
+
+## Approved visual direction
+Dark navy, luminous cyan and violet, glass cards, modern sans-serif headings, cinematic molecular art, four focus cards and featured project. Maintain ten public routes and Pages CMS. Use only approved profile images and verified facts. Do not invent achievement counts or links. Reference is a design mockup, not an image to flatten into the website.
