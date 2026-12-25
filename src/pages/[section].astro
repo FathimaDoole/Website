@@ -1,4 +1,5 @@
 ---
+import briefs from '../content/briefs.json';
 import Site from '../layouts/Site.astro';
 import {sections,route,upload,safeLink,articles} from '../lib/content';
 import papers from '../content/scholar.json';
@@ -7,7 +8,7 @@ import profile from '../content/profile.json';
 export function getStaticPaths(){return sections.map(s=>({params:{section:s.slug},props:{section:s}}));}
 const {section:s}=Astro.props;
 const id=s.slug;
-const links=id==='about'?['cv','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
+const links=id==='about'?['cv','research','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
 const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol stiffening of lipid membranes$|from synthesis to membrane/i.test(p.title));
 ---
 <Site title={s.title} description={s.text} active={id}>
@@ -22,14 +23,29 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 </div></div>
 {(upload(s.image)||id==='about')&&<img src={upload(s.image)||route()+'uploads/portrait.png'} alt={s.imageAlt||'Illustration of Fathima Doole'}/>}
 </div>
-{['about','cv'].includes(id)&&<div class="collection">{profile.experience.map(([time,title,body])=><article class="glass"><small>{time}</small><h2>{title}</h2><p>{body}</p></article>)}</div>}
+ {id==='about'&&<div class="collection">{profile.experience.map(([time,title,body])=><article class="glass"><small>{time}</small><h2>{title}</h2><p>{body}</p></article>)}</div>}
+{id==='cv'&&<section class="briefing">
+<h2>Analytical development experience</h2>
+<p>3+ years in pharmaceutical analytical science across an ORISE fellowship at the FDA and industry work at Eurofins PSS Insourcing Solutions.</p>
+<h2>What does Fathima Doole work on?</h2>
+<dl>
+<dt>Extended-release injectables</dt><dd>Study how excipients affect drug release using design of experiments and USP dissolution apparatus II and IV.</dd>
+<dt>Chromatography and characterization</dt><dd>Develop and transfer methods for potency, impurities, residual solvents and polymer characterization using HPLC, UPLC, GC and size-exclusion chromatography.</dd>
+<dt>Small-molecule oral formulations</dt><dd>Compare tablet disintegration with drug dissolution in media of different viscosities using UV-visible spectroscopy and HPLC.</dd>
+<dt>Membrane biophysics</dt><dd>Investigate lipid packing, antimicrobial peptides and membrane mechanics through solid-state NMR and complementary measurements.</dd>
+</dl><h2>Experience & education</h2>
+{profile.experience.map(([time,title])=><p><strong>{title}</strong> · {time}</p>)}
+<div class="actions"><a class="pill primary arrow" href={route('contact')}>Professional inquiries</a><a class="pill" href={route('publications')}>Publications</a></div></section>}
 {id==='projects'&&<div class="collection">{profile.projects.map(([category,title,body,url,label])=><article class="glass" id={title.toLowerCase().replaceAll(' ','-')}><small>{category}</small><h2>{title}</h2><p>{body}</p><a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a></article>)}</div>}
-{['blogs','learning-hub'].includes(id)&&<div class="collection">{[...articles.map(a=>({...a,url:route('blogs/'+a.slug)})),...posts].map(p=><a class="glass" href={p.url}><small>{p.date}</small><h2>{p.title}</h2><p>{p.summary}</p><b>{safeLink(p.url)?'Read on LinkedIn ↗':'Read article →'}</b></a>)}</div>}
+{id==='projects'&&<section class="briefing"><h2>Where does AI fit in membrane research?</h2>
+<p>Imagine comparing two lipid mixtures. A model predicts a difference in stiffness, but the measurements came from different temperatures. Before attributing the difference to composition, a scientist needs to see the sample conditions and the original spectra.</p>
+<p>That is the design goal for MembraneIQ. A physics-informed model should connect a prediction to the measurements behind it and flag comparisons that need more evidence. This work is in development.</p>
+<a class="row" href={route('research/lipid-membrane-elasticity')}>Read the membrane elasticity research</a></section>}
+{id==='blogs'&&<div class="collection">{[...articles.map(a=>({...a,url:route('blogs/'+a.slug)})),...posts].map(p=><a class="glass" href={p.url}><small>{p.date}</small><h2>{p.title}</h2><p>{p.summary}</p><b>{safeLink(p.url)?'Read on LinkedIn ↗':'Read article →'}</b></a>)}</div>}
+
+ {['research','learning-hub'].includes(id)&&<div class="collection">{briefs.map(b=><a class="glass" href={route('research/'+b.slug)}><small>{b.label}</small><h2>{b.title}</h2><p>{b.answer}</p><b>Study summary & sources →</b></a>)}</div>}
+{id==='learning-hub'&&<section class="briefing"><h2>How should I evaluate a scientific AI prediction?</h2><p>Start with the experimental record. What was measured, what was inferred and what data were held back for testing? Look for a comparison against a simple baseline and a clear description of where the model has not been tested.</p><a class="row" href={route('projects')}>Explore MembraneIQ and MaterialIQ</a></section>}
 {['research','publications'].includes(id)&&<section>
-{id==='research'&&<div class="collection">
-<article class="glass"><small>01 · Biophysics</small><h2>What makes a membrane stiff?</h2><p>Cholesterol changes how neighboring lipid chains pack together. I study how that change in molecular order relates to the energy required to bend the entire membrane.</p></article>
-<article class="glass"><small>02 · Biopharmaceutics</small><h2>How does viscosity affect drug release?</h2><p>A tablet can break apart without its active ingredient fully dissolving. Measuring both processes in fluids of different viscosities helps distinguish those steps.</p></article>
-</div>}
 <h2>{id==='research'?'Selected work':'Publication index'}</h2>
 {id==='publications'&&<input id="filter" type="search" placeholder="Filter by keyword, journal or year" aria-label="Filter publications"/>}
 <div class="records">{(id==='research'?selected:papers).map(p=><a href={p.url}><small>{p.year}</small><div><strong>{p.title}</strong><p>{p.venue}</p></div><span>↗</span></a>)}</div><p id="none" hidden>No matching records.</p>

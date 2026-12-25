@@ -5,7 +5,7 @@ import {route,upload} from '../lib/content';
 ---
 <Site active="" title="Science in Motion">
 <section class="hero">
-<div class="art"><img src={upload(h.photo)||route()+"uploads/portrait.png"} alt={h.photoAlt}></div>
+<div class="art"><img width="825" height="480" fetchpriority="high" src={upload(h.photo)||route()+"uploads/portrait.png"} alt={h.photoAlt}></div>
 <div class="copy">
 <div class="eyebrow" data-edit>{h.eyebrow}</div>
 <h1 data-edit>{h.headline}</h1>
@@ -17,8 +17,8 @@ import {route,upload} from '../lib/content';
  {h.focusAreas.map(c=><a class="glass" href={route(c.destination)}><i data-icon={c.icon==='chart'?'bars':c.icon}></i><h3 data-edit>{c.title}</h3><p data-edit>{c.description}</p></a>)}
 </section>
 <section class="feature">
-<a class="photo" href="#tour" aria-label="Play MembraneIQ project introduction"><img src={upload(h.featuredImage)||route()+"uploads/lab.png"} alt="Pipette and glass sample vials"></a>
+<a class="photo" href="#tour" aria-label="Play MembraneIQ project introduction"><img width="347" height="195" src={upload(h.featuredImage)||route()+"uploads/lab.png"} alt="Pipette and glass sample vials"></a>
 <div class="summary"><small data-edit>Featured project</small><h2 data-edit>{h.featuredTitle}</h2><p data-edit>{h.featuredDescription}</p><a class="pill primary arrow" href={route("projects")+"#membraneiq"} data-edit>See Project</a></div>
-<div class="stats"><div><i data-icon="layers"></i><b data-edit>3</b><span data-edit>Invention<br>Disclosures</span></div><div><i data-icon="paper"></i><b data-edit>10+</b><span data-edit>Publications<br>&amp; Studies</span></div><div><i data-icon="people"></i><b data-edit>15+</b><span data-edit>Years of<br>Experience</span></div></div>
+<div class="stats"><div><i data-icon="layers"></i><b data-edit>3</b><span data-edit>Invention<br>Disclosures</span></div><div><a href={route("publications")}><i data-icon="paper"></i><b data-edit>10+</b><span data-edit>Publications<br>&amp; Studies</span></a></div><div><a href={route("cv")}><i data-icon="people"></i><b data-edit>3+</b><span data-edit>Years of<br>Experience</span></a></div></div>
 </section>
 </Site>

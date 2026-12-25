@@ -1,0 +1,34 @@
+[
+  {
+    "slug":"tablet-dissolution",
+    "label":"Biopharmaceutics",
+    "title":"How does fluid viscosity affect tablet dissolution?",
+    "summary":"Fathima T. Doole and colleagues studied how changes in fluid viscosity affect the breakup and drug release of immediate-release midodrine tablets.",
+    "answer":"A tablet can break into pieces while much of its drug remains undissolved. A change in fluid viscosity can affect those two processes differently. Measuring both is essential to understanding what a release curve represents.",
+    "question":"What did the study compare?",
+    "body":"The research team compared five generic midodrine hydrochloride products in standard and more viscous test media. They measured disintegration time and tracked the fraction of drug dissolved over time. Comparing those measurements helps distinguish a delay in tablet breakup from a delay in the release of dissolved drug.",
+    "takeaway":"When comparing formulations, read the disintegration results alongside the dissolution curves. A laboratory test describes what happened under its specific conditions. It does not establish how a meal will change drug exposure in a patient.",
+    "paper":"Investigating the Impact of Food Induced Fluid Viscosity on Disintegration and Dissolution of Immediate Release Midodrine HCl Tablet",
+    "venue":"The AAPS Journal",
+    "date":"2026-09-08",
+    "credit":"Fathima T. Doole and colleagues",
+    "doi":"10.1208/s12248-026-01291-2",
+    "pmid":"42711604"
+  },
+  {
+    "slug":"lipid-membrane-elasticity",
+    "label":"Membrane biophysics",
+    "title":"What predicts how easily a lipid membrane bends?",
+    "summary":"A Nature Communications study co-authored by Fathima T. Doole connects lipid packing density with membrane elasticity at intermediate length scales.",
+    "answer":"At the scale between individual molecules and the whole membrane, lipid packing density helped explain how strongly membranes resisted bending. A single relationship described the systems studied across changes in cholesterol, unsaturation and temperature.",
+    "question":"Why does the measurement scale matter?",
+    "body":"An experiment that follows the motion of a lipid chain asks a different question from one that measures the shape of an entire membrane. The team combined nuclear spin measurements with computational analysis to examine the scale between those extremes. That distinction helps explain why experiments can give apparently conflicting accounts of cholesterol’s effects.",
+    "takeaway":"For a scientist comparing lipid formulations, composition is only part of the picture. The way molecules pack together and the length scale of the measurement also matter. These are questions that motivate the development of MembraneIQ.",
+    "paper":"Cholesterol modulates membrane elasticity via unified biophysical laws",
+    "venue":"Nature Communications",
+    "date":"2025-07-31",
+    "credit":"Teshani Kumarage, Sudipta Gupta, Nicholas B. Morris, Fathima T. Doole and colleagues",
+    "doi":"10.1038/s41467-025-62106-0",
+    "pmid":"40745155"
+  }
+]

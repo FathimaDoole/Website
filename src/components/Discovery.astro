@@ -1,0 +1,43 @@
+---
+import {route,upload} from '../lib/content';
+import {data} from '../lib/discovery';
+import home from '../content/home.json';
+import records from '../content/scholar.json';
+import posts from '../content/linkedin.json';
+const {active,title,description,study}=Astro.props;
+const site=Astro.site!;
+const url=(slug='')=>new URL(route(slug),site).href;
+const canonical=new URL(Astro.url.pathname,site).href;
+const [heading,summary]=data[active] && canonical===url(active) ? data[active] : [title+' | Fathima Doole',description];
+const image=new URL(upload(home.photo)||route()+'uploads/portrait.png',site).href;
+const person={
+ '@type':'Person','@id':url('about')+'#person',name:home.name,alternateName:'Fathima T. Doole',honorificSuffix:'PhD',
+ url:url('about'),jobTitle:'Senior Scientist',description:data[''][1],
+ worksFor:{'@type':'Organization',name:'Eurofins PSS Insourcing Solutions'},
+ alumniOf:{'@type':'CollegeOrUniversity',name:'University of Arizona'},
+ knowsAbout:['Analytical chemistry','Pharmaceutical formulation','Drug dissolution','Lipid membrane biophysics','Solid-state NMR','AI in biopharma'],
+ sameAs:['https://www.linkedin.com/in/fathimadoole/','https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en','https://github.com/FathimaDoole']
+};
+const profile=active==='about',webId=url()+'#website';
+const kind=profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
+const list=active==='publications'?records:canonical===url('blogs')?posts:null;
+const primary=profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
+const graph=[
+ {'@type':'WebSite','@id':webId,name:'Fathima Doole, PhD',url:url(),publisher:{'@id':person['@id']}},
+ ...profile?[]:[person],
+ {'@type':kind,'@id':canonical+'#page',url:canonical,name:heading,description:summary,inLanguage:'en',isPartOf:{'@id':webId},
+ mainEntity:primary,about:study?{'@type':'ScholarlyArticle',name:study.paper,url:'https://doi.org/'+study.doi,identifier:study.doi,datePublished:study.date,isPartOf:{'@type':'Periodical',name:study.venue}}:{'@id':person['@id']}}
+];
+---
+<title>{heading}</title><meta name="description" content={summary}/>
+<meta name="author" content={home.name}/>
+{active==='missing'?<meta name="robots" content="noindex"/>:<>
+<link rel="canonical" href={canonical}/>
+<meta name="robots" content="index,follow,max-image-preview:large"/>
+<meta property="og:type" content={profile?'profile':'website'}/>
+<meta property="og:title" content={heading}/><meta property="og:description" content={summary}/>
+<meta property="og:url" content={canonical}/><meta property="og:site_name" content="Fathima Doole, PhD"/>
+<meta property="og:image" content={image}/><meta property="og:image:alt" content={home.photoAlt}/>
+<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={heading}/><meta name="twitter:description" content={summary}/><meta name="twitter:image" content={image}/>
+<script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}/>
+</>}

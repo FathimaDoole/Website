@@ -39,7 +39,11 @@ function route(){
  if(id==='search'){
  const input=$('input')
  const results=$('#results')
- const records=[...$('#directory').querySelectorAll('a')]
+ const records=JSON.parse($('#directory').textContent).map(([name,url,terms])=>{
+ const link=document.createElement('a')
+ link.className='row';link.href=url;link.textContent=name;link.dataset.terms=terms||''
+ return link
+ })
  input.oninput=()=>{
  const subset=records.filter(a=>(a.textContent+' '+a.dataset.terms).toLowerCase().includes(input.value.trim().toLowerCase()))
  results.replaceChildren(...subset.map(a=>a.cloneNode(true)))
@@ -77,7 +81,7 @@ if($('.hero')&&new URLSearchParams(location.search).has('edit')){
  let saved
  try{saved=JSON.parse(localStorage.getItem(key))}catch{}
  fields.forEach((el,i)=>{
- if(typeof saved?.[i]==='string')el.innerText=saved[i]
+ if(typeof saved?.[i]==="string" && !(el.closest(".stats") && saved[i]==="15+"))el.innerText=saved[i]
  el.contentEditable='plaintext-only';el.dataset.edit=''
  el.addEventListener('input',()=>bar.querySelector('span').textContent=' Unsaved')
  })

@@ -1,16 +1,18 @@
 ---
+import Discovery from '../components/Discovery.astro';
+import briefs from '../content/briefs.json';
 import home from '../content/home.json';
 import {sections,route,articles} from '../lib/content';
 import posts from '../content/linkedin.json';
 import studies from '../content/scholar.json';
-const {title,description=home.seo,active='missing'}=Astro.props;
+const {title,description=home.seo,study,active='missing'}=Astro.props;
 const nav=[['','Home'],['about','About'],['research','Research'],['projects','Projects'],['blogs','Blog'],['contact','Contact']];
-const records=[...sections.map(s=>[s.title,route(s.slug),s.text]),...posts.map(p=>[p.title,p.url,p.summary]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MembraneIQ',route('projects')+'#membraneiq','NMR lipid membranes'],['MaterialIQ',route('projects')+'#materialiq','XRD'],['CareerBuilder',route('projects')+'#careerbuilder','']];
+const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),...sections.map(s=>[s.title,route(s.slug),s.text]),...posts.map(p=>[p.title,p.url,p.summary]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MembraneIQ',route('projects')+'#membraneiq','NMR lipid membranes'],['MaterialIQ',route('projects')+'#materialiq','XRD'],['CareerBuilder',route('projects')+'#careerbuilder','']];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>{active==="about"?"About":title} | Fathima Doole, PhD</title><meta name="description" content={description}/>
-<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<Discovery {title} {description} {active} {study}/>
+<link rel="preload" as="font" type="font/ttf" crossorigin="anonymous" href={route()+'studio/dm-sans700.ttf'}/>
 <link rel="stylesheet" href={route()+'studio/design.css'}/>
 </head><body><div class="canvas"><main id="main">
 <header><a class="brand" href={route()}><span>FD</span><b data-edit>{home.name}</b></a>
@@ -20,5 +22,5 @@ const records=[...sections.map(s=>[s.title,route(s.slug),s.text]),...posts.map(p
 {active!==''&&<footer>{sections.map(s=><a href={route(s.slug)}>{s.title}</a>)}</footer>}
 </main></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
-<div hidden id="directory">{records.map(([name,url,terms])=><a class="row" href={url} data-terms={terms}>{name}</a>)}</div>
+<script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
 <script is:inline src={route()+'studio/portfolio.js'}></script></body></html>

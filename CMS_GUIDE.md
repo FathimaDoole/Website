@@ -21,3 +21,9 @@ Use Pages CMS for homepage and section fields. The homepage editor at /?edit=1 o
 - The contact page drafts a message locally for LinkedIn. It does not store or submit messages.
 
 Run SITE_BASE=/ SITE_URL=https://fathimadoole.com npm run build for the custom domain.
+
+## Search and AI discovery
+
+The production build generates robots.txt and sitemap.xml. Keep the descriptions in src/lib/discovery.ts and public biography in sync with job or affiliation changes. Research briefs use source identifiers from src/content/briefs.json. Each new brief creates a page, search result and sitemap entry. Only add published evidence with verified author attribution.
+
+Run SITE_BASE=/ SITE_URL=https://fathimadoole.com npm run build and then node src/check-discovery.mjs to check metadata. The visual editor uses browser-local storage. Browser drafts never change indexed content.

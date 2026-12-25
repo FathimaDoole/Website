@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import briefs from '../../content/briefs.json';
+import {route} from '../../lib/content';
+export function getStaticPaths(){return briefs.map(b=>({params:{study:b.slug},props:{b}}))}
+const {b}=Astro.props;
+---
+<Site active="research" title={b.title} description={b.summary} study={b}>
+<article class="inside briefing">
+<a href={route('research')}>← Research</a>
+<small>{b.label} · Research summary</small>
+<h1>{b.title}</h1>
+<p>{b.answer}</p>
+<h2>{b.question}</h2><p>{b.body}</p>
+<h2>What does this mean for formulation research?</h2><p>{b.takeaway}</p>
+<aside class="glass"><small>Original study · {b.venue} · <time datetime={b.date}>{b.date}</time></small>
+<h2>{b.paper}</h2><p>{b.credit}</p>
+<div class="actions"><a class="pill primary arrow" href={'https://doi.org/'+b.doi}>Read the paper</a>
+<a class="pill" href={'https://pubmed.ncbi.nlm.nih.gov/'+b.pmid+'/'}>PubMed</a></div>
+<p>DOI {b.doi}</p></aside>
+<div class="actions"><a href={route('publications')}>All publications →</a><a href={route('contact')}>Discuss research →</a></div>
+</article></Site>
