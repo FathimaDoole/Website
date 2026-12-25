@@ -1,0 +1,41 @@
+---
+import series from '../content/membrane-data.json'
+import {relative} from '../lib/science.mjs'
+---
+<section class="glass experiment" id="measurements">
+<small>MembraneIQ · Published data</small>
+<h2>What changes when you add cholesterol?</h2>
+<p>Compare three measured compositions for the same lipid. Switch between resistance to bending and total bilayer thickness. How closely do they move together?</p>
+<div class="pick">
+<label>Lipid<select id="lipid-choice">{Object.keys(series).map(l=><option>{l}</option>)}</select></label>
+<label>Measurement<select id="measurement-choice"><option value="b">Bending modulus</option><option value="d">Bilayer thickness</option></select></label>
+</div>
+<div aria-live="polite">
+{Object.entries(series).map(([name,s])=>Object.entries(s).map(([key,data])=>{
+ const bend=key==='b',unit=bend?'kBT':'Å',limit=bend?110:46
+ return <div data-condition={name+key} hidden={name!=='DMPC'||!bend}>
+ <h3>{name} · {name==='DMPC'?44:25} °C · {bend?'Bending modulus (kBT)':'Thickness (Å)'}</h3>
+ {data.map(([value,sd],i)=><div class="reading-line">
+ <div><span>{[0,20,35][i]} mol% cholesterol</span><b>{value} ± {sd}</b></div>
+ <div class="track" aria-hidden="true"><div style={'width:'+value/limit*100+'%'}></div></div>
+ </div>)}
+ <p>At 35 mol%, the mean is <strong>{relative(data[2][0],data[0][0]).toFixed(2)}×</strong> the cholesterol-free value ({data[2][0]} ÷ {data[0][0]}). Units are {unit}.</p>
+ </div>
+}))}
+</div>
+<p>Bars start at zero. Values show mean ± standard deviation. Each measure has its own scale. The ratios compare means within one lipid and do not test statistical significance.</p>
+<details><summary>Source and verification</summary>
+<p>Kumarage, Gupta, Morris, Doole et al., <a href="https://doi.org/10.1038/s41467-025-62106-0">Nature Communications (2025)</a>. The charts use the source workbook’s Figure 2b (neutron spin echo) and Figure 1d (thickness) sheets. All 30 values and their standard deviations were checked by lipid and composition. DMPC was measured at a different temperature from the other lipids.</p>
+<p>These are published observations. This comparison does not validate a predictive model. The chain-order preview above uses illustrative data.</p>
+<a href="https://pmc-oa-opendata.s3.amazonaws.com/PMC12313887.1/41467_2025_62106_MOESM4_ESM.xlsx">Source data (.xlsx) ↗</a> · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Article license ↗</a>
+</details></section>
+<script>
+const lipid=document.querySelector<HTMLSelectElement>('#lipid-choice'),mode=document.querySelector<HTMLSelectElement>('#measurement-choice')
+if(lipid&&mode){
+ const redraw=()=>document.querySelectorAll<HTMLElement>('[data-condition]').forEach(el=>el.hidden=el.dataset.condition!==lipid.value+mode.value)
+ lipid.onchange=mode.onchange=redraw;redraw()
+}
+</script>
+<style>
+.experiment{padding:clamp(1.2em,4vw,2em);margin:2em 0;scroll-margin-top:7em}.experiment h2,.experiment p,.experiment h3{margin:.9em 0;line-height:1.5}.experiment h3{font-size:1.05em}.experiment a,summary,strong{color:var(--ice);cursor:pointer}.pick{display:flex;flex-wrap:wrap;gap:1em;margin:1.6em 0}.pick label{flex:1 1 12em;min-width:0}select{display:block;width:100%;margin-top:.5em;font:inherit;color:white;background:#0c213e;border:1px solid #6083a5;border-radius:.6em;padding:.6em}.reading-line{margin:1.2em 0;font-size:.92em}.reading-line>div:first-child{display:flex;gap:.35em;justify-content:space-between;flex-wrap:wrap}.track{height:10px;background:#071a34;margin-top:.5em;border-radius:5px}.track div{background:linear-gradient(90deg,#77edfa,#baa8ff);height:100%;border-radius:inherit}.experiment [hidden]{display:none}
+</style>

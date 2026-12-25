@@ -1,4 +1,5 @@
 ---
+import MembraneLab from '../../components/MembraneLab.astro'
 import Site from '../../layouts/Site.astro';
 import summaries from '../../content/projectSummaries.json';
 import {projects,groups} from '../../lib/projects';
@@ -30,6 +31,7 @@ const previews=suite?modules:[item!];
 {suite&&<a class="more" href={route('projects/'+project.id)}>Read the {project.title} summary →</a>}
 </div>)}
 </section>
+{slug==='membraneiq'&&<MembraneLab/>}
 <div class="actions">
 {!suite&&item?.tag==='Demo'&&<a class="pill" href={route('projects/materialiq')}>MaterialIQ overview</a>}
 <a class="pill primary arrow" href={route('contact')}>Discuss {title}</a>

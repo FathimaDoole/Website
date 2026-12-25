@@ -2,7 +2,7 @@ import {hubs,glossary} from './guides';
 import summaries from '../content/projectSummaries.json';
 import {route, sections, articles} from './content';
 import briefs from '../content/briefs.json';
-export const pages = ['',glossary,...hubs.flatMap(h=>[h.path,...h.articles.map(a=>a.path)]), ...Object.keys(summaries).map(id=>'projects/'+id), ...sections.map(s=>s.slug), ...briefs.map(b=>'research/'+b.slug), ...articles.map(a=>'blogs/'+a.slug)];
+export const pages = ['','learning-hub/calculators',glossary,...hubs.flatMap(h=>[h.path,...h.articles.map(a=>a.path)]), ...Object.keys(summaries).map(id=>'projects/'+id), ...sections.map(s=>s.slug), ...briefs.map(b=>'research/'+b.slug), ...articles.map(a=>'blogs/'+a.slug)];
 export const data:Record<string,[string,string]> = {
  '':['Fathima Doole, PhD | Biopharma, Analytical Science & AI','Analytical scientist Fathima Doole, PhD, works on drug formulation, dissolution testing and lipid membranes, and explores AI in biopharma.'],
  about:['About Fathima Doole, PhD | Analytical Scientist','Meet Fathima Doole, a senior scientist at Eurofins PSS, former FDA ORISE fellow and University of Arizona chemistry PhD studying drug products and lipid membranes.'],

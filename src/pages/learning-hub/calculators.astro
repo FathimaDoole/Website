@@ -1,0 +1,46 @@
+---
+import Site from '../../layouts/Site.astro'
+import {route} from '../../lib/content'
+const tools=[
+ ['dilution','Stock dilution','How much stock belongs in the final volume?',['Stock (mg/mL)','Target (mg/mL)','Final volume (mL)'],['10','0.5','20'],['Stock · mL','Nominal diluent · mL'],'C₁V₁ = C₂V₂. Bring the solution to the final volume. The difference in volumes assumes additivity.'],
+ ['resolution','Chromatographic resolution','How far apart are the peaks relative to their widths?',['First peak (min)','Second peak (min)','First base width (min)','Second base width (min)'],['4.1','4.7','0.3','0.5'],['Resolution · Rs'],'2 × absolute retention time difference ÷ sum of baseline widths. Use baseline widths only.','https://goldbook.iupac.org/terms/view/R05317'],
+ ['precision','Repeatability','How much do replicate measurements vary?',['Replicates in one unit, separated by commas'],['98, 100, 102'],['Relative SD · %','Mean','Sample SD'],'100 × sample standard deviation ÷ absolute mean. Sample SD uses n − 1. Use nonnegative values on a ratio scale.','https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/relat_sd.pdf'],
+ ['release','Cumulative dissolution','How much drug has dissolved, including earlier samples?',['Vessel concentration (mg/mL)','Vessel volume (mL)','Previously removed drug (mg)','Label amount (mg)'],['0.08','900','3','100'],['Dissolved · %','Cumulative mass · mg'],'100 × (concentration × volume + previously removed mass) ÷ label amount. Use a well-mixed vessel with equal-volume drug-free replacement. Sum concentration × volume for earlier withdrawals only.']
+] as const
+---
+<Site active="learning-hub" title="Scientific calculators" description="Work through stock dilution, peak resolution, replicate precision and cumulative drug dissolution with editable examples.">
+<article class="inside lab-tools">
+<a href={route('learning-hub')}>← Learning Hub</a>
+<h1>Scientific calculators</h1>
+<p>Change an example to see how each measurement affects the result. These worked examples are for learning. They do not establish product specifications or release decisions.</p>
+<div class="tool-grid">
+{tools.map(([id,name,q,fields,initial,outputs,note,url])=><section class="glass" id={id}>
+<h2>{name}</h2><p>{q}</p>
+<form data-tool={id} autocomplete="off">
+{fields.map((f,i)=><label>{f}<input data-clarity-mask="true" type="text" inputmode={id==='precision'?'text':'decimal'} maxlength={id==='precision'?5000:25} value={initial[i]}/></label>)}
+<output aria-live="polite" data-labels={JSON.stringify(outputs)}></output>
+<button class="pill" type="reset">Reset example</button>
+</form>
+<details><summary>Calculation and assumptions</summary><p>{note}</p>{url&&<a href={url}>Reference ↗</a>}</details>
+</section>)}
+</div><noscript>Enable JavaScript to calculate results.</noscript>
+<a class="pill primary" href={route('projects/membraneiq')+'#measurements'}>Explore lipid measurements →</a>
+</article></Site>
+<script>
+import {compute} from '../../lib/science.mjs'
+for(const form of document.querySelectorAll<HTMLFormElement>('form[data-tool]')){
+ const output=form.querySelector('output')!, labels=JSON.parse(output.dataset.labels!)
+ const update=()=>{
+  const inputs=Array.from(form.querySelectorAll('input'),i=>i.value)
+  const kind=form.dataset.tool!
+  try{
+   const results=compute(kind,kind==='precision'?inputs[0].split(','):inputs)
+   output.textContent=results.map((v:number,i:number)=>labels[i]+'   '+Number(v.toPrecision(6))).join('\n')+(kind==='release'&&results[0]>100?'\nAbove 100%. Check units and assay inputs.':'')
+  }catch(err){output.textContent=(err as Error).message}
+ }
+ form.oninput=update;form.onreset=()=>requestAnimationFrame(update);form.onsubmit=e=>e.preventDefault();update()
+}
+</script>
+<style>
+.lab-tools{max-width:68em;margin:auto}.lab-tools h1{margin:.6em 0}.lab-tools a:not(.pill),summary{color:var(--ice);cursor:pointer}.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23em),1fr));gap:1.4em;margin:2em 0}.tool-grid section{padding:clamp(1.2em,3vw,2em);min-width:0}.tool-grid h2{font-size:1.55em}.tool-grid p{margin:.9em 0;line-height:1.6}label,output,input{display:block;width:100%}label,summary{font-size:.93em;margin-top:1em}input,output{padding:.8em;background:#081e36;border:1px solid #517290;border-radius:.65em;font:inherit;color:white;margin-top:.4em;box-sizing:border-box}output{margin:1.2em 0;white-space:pre-wrap;line-height:1.8;color:var(--ice);font-weight:bold;overflow-wrap:anywhere}button{cursor:pointer}
+</style>

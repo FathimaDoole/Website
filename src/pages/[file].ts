@@ -35,7 +35,7 @@ export function GET({params,site}){
  const names=Object.entries(documents);
  const section=([id,label]:string[])=>'## '+label+'\n\n'+docs[id];
  const intro='> '+data[''][1]+' Published name: Fathima T. Doole.';
- const index=join([header,intro,'## Profile and evidence',list(['about','research','publications','projects','cv','blogs','contact'].map(k=>related(data[k][0].split(' | ')[0],k)+' — '+data[k][1])),'## Markdown',list(names.map(([k,v])=>link(v,k+'.md'))),'## Optional',list([link('Combined reference','llms-full.txt'),link('Sitemap','sitemap.xml')])]);
+ const index=join([header,intro,'## Profile and evidence',list(['about','research','publications','projects','cv','blogs','contact'].map(k=>related(data[k][0].split(' | ')[0],k)+' — '+data[k][1])),'## Markdown',list(names.map(([k,v])=>link(v,k+'.md'))),'## Optional',list([related('Scientific calculators','learning-hub/calculators'),related('MembraneIQ measurements','projects/membraneiq'),link('Combined reference','llms-full.txt'),link('Sitemap','sitemap.xml')])]);
  const content=params.file==='llms.txt'?index:params.file==='llms-full.txt'?join([header,intro,...names.map(section)]):join([header,section(names.find(([k])=>params.file===k+'.md')!)]);
  return new Response(content+'\n\n'+link('Fathima Doole',url())+'\n',{headers:{'Content-Type':params.file.endsWith('.md')?'text/markdown; charset=utf-8':'text/plain; charset=utf-8'}})
 }

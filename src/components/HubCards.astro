@@ -6,7 +6,7 @@ import {route} from '../lib/content'
 <div class="collection">{hubs.map(h=><a class="glass" href={route(h.path)}>
 <img loading="lazy" alt="" src={route()+'uploads/projects/'+h.art+'.webp'}/>
 <small>6 guides · 24 questions</small><h3>{h.name}</h3><p>{h.intro}</p><b>Explore guides →</b></a>)}</div>
-<div class="actions"><a class="pill" href={route(glossary)}>Scientific glossary · 100 terms →</a></div></section>
+<div class="actions"><a class="pill" href={route(glossary)}>Scientific glossary · 100 terms →</a><a class="pill" href={route("learning-hub/calculators")}>Scientific calculators →</a></div></section>
 <style>
 .topics{margin:2.4em 0}.topics img{width:100%;aspect-ratio:3.1;object-fit:cover;border-radius:.65em;margin-bottom:1.4em}.topics h3{font-size:1.38em;margin:.6em 0;line-height:1.23}.topics h2{margin-bottom:1em}.topics .actions{margin-top:1.5em}
 </style>
