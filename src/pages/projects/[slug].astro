@@ -1,13 +1,16 @@
 ---
 import Site from '../../layouts/Site.astro';
 import summaries from '../../content/projectSummaries.json';
-import modules from '../../content/materialiq.json';
+import {projects,groups} from '../../lib/projects';
+import ProjectPreview from '../../components/ProjectPreview.astro';
 import {route} from '../../lib/content';
 export function getStaticPaths(){return Object.keys(summaries).map(slug=>({params:{slug}}))}
 const {slug}=Astro.params;
 const [title,question,description,example]=summaries[slug];
 const suite=slug==='materialiq';
-const item=modules.find(m=>m.id===slug);
+const modules=groups[0].cards;
+const item=projects.find(m=>m.id===slug);
+const previews=suite?modules:[item!];
 ---
 <Site title={title} description={description} active="projects" expandedFooter>
 <article class="inside detail">
@@ -17,24 +20,50 @@ const item=modules.find(m=>m.id===slug);
 <img src={route()+'uploads/projects/'+(suite?'materialiq-connect':slug)+'.webp'} width="762" height="248" alt=""/>
 <h2>{question}</h2>
 <p>{description}</p><p>{example}</p>
-{suite&&<div class="modules">{modules.map(m=><a class="glass" href={route('projects/'+m.id)}>{m.title} →</a>)}</div>}
+<section class="interactive" aria-label="Interactive preview">
+<h2>Interactive preview</h2>
+{suite&&<div class="switcher" role="group" aria-label="Choose a module">
+{modules.map((m,i)=><button type="button" aria-controls={'preview-'+m.id} aria-pressed={i===0?'true':'false'}>{m.title}</button>)}
+</div>}
+{previews.map((project,i)=><div class="panel" id={'preview-'+project.id} hidden={i!==0}>
+<ProjectPreview {...project}/>
+{suite&&<a class="more" href={route('projects/'+project.id)}>Read the {project.title} summary →</a>}
+</div>)}
+</section>
 <div class="actions">
-<a class="pill primary arrow" href={route('projects')+'#'+slug}>{suite?'Explore the demos':'View preview'}</a>
-{item&&<a class="pill" href={route('projects/materialiq')}>MaterialIQ overview</a>}
+{!suite&&item?.tag==='Demo'&&<a class="pill" href={route('projects/materialiq')}>MaterialIQ overview</a>}
+{slug==='scienceportfolio'&&<a class="pill arrow" href={item?.url}>View source</a>}
+<a class="pill primary arrow" href={route('contact')}>Discuss {title}</a>
 {slug==='membraneiq'&&<a class="pill" href={route('research/lipid-membrane-elasticity')}>Related research</a>}
 </div>
 </article>
 </Site>
+<script>
+const choices=document.querySelectorAll('.switcher button');
+for(const choice of choices) choice.addEventListener('click',()=>{
+  for(const option of choices){
+    option.setAttribute('aria-pressed',String(option===choice));
+    document.getElementById(option.getAttribute('aria-controls')!)!.hidden=option!==choice;
+  }
+});
+</script>
 <style>
 .detail{max-width:48em;margin:auto}
-.back,.modules a{color:var(--ice);font-weight:bold}
+.back,.more{color:var(--ice);font-weight:bold}
 .back{display:block;width:fit-content;margin-bottom:2em}
 .detail h1{font-size:clamp(30px,4.3vw,64px);margin:.22em 0 .6em;overflow-wrap:anywhere}
-.detail img{display:block;width:100%;height:auto;border-radius:1em}
-.detail h2{font:normal 1.55em/1.25 Georgia,serif;letter-spacing:-.025em;margin:1em 0 .4em}
+.detail>img{display:block;width:100%;height:auto;border-radius:1em}
+.detail h2{font:normal 1.55em/1.25 Georgia,serif;letter-spacing:-.025em;margin:1.2em 0 .65em}
 .detail p{color:var(--silver);line-height:1.7}
-.modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:.65em}
-.modules a{padding:1em}
-.modules a:hover,.back:hover{text-decoration:underline}
-.detail .actions{flex-wrap:wrap;margin-top:2em}
+.detail p+p{margin-top:1.05em}
+.interactive{margin-top:2em;padding-top:1.7em;border-top:var(--edge)}
+.detail .interactive h2{margin:0 0 .85em}
+.switcher{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:.85em;margin-bottom:1.35em}
+.switcher button{font:700 .93em DM,sans-serif;text-align:left;border:var(--edge);background:#102b4b;color:#bddef7;border-radius:.85em;min-height:46px;padding:.9em 1em}
+.switcher button:hover,.switcher button[aria-pressed=true]{border-color:var(--ice);color:white;background:linear-gradient(120deg,#185074,#293d70)}
+.more{display:inline-block;margin-top:1.3em}
+.more:hover,.back:hover{text-decoration:underline}
+.detail .actions{flex-wrap:wrap;gap:.9em;margin-top:2em}
+.detail .pill{height:auto;min-height:3em;padding-block:.65em;white-space:normal}
+@media(max-width:550px){.switcher{grid-template-columns:1fr 1fr;gap:.6em}.switcher button{font-size:.86em;padding:.7em;overflow-wrap:anywhere}}
 </style>

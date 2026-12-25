@@ -15,7 +15,7 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 <link rel="icon" type="image/svg+xml" href={route()+"studio/fd-icon.svg"}/>
 <Discovery {title} {description} {active} {study}/>
 <link rel="preload" as="font" type="font/ttf" crossorigin="anonymous" href={route()+'studio/dm-sans700.ttf'}/>
-<link rel="stylesheet" href={route()+'studio/design.css?v=nav1'}/>
+<link rel="stylesheet" href={route()+'studio/design.css?v=spacing1'}/>
 {active===""&&<link rel="stylesheet" href={route()+"studio/explore.css?v=verse1"}/> }
 <link rel="stylesheet" href={route()+'studio/navigation.css'}/>
 </head><body><div class="canvas"><div class="nav-rail">

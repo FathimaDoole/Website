@@ -124,3 +124,12 @@ input::placeholder,textarea::placeholder{color:var(--silver)}
 .canvas:has(nav a:nth-child(4)[aria-current]) .collection small{color:var(--iris)}
 .canvas:has(nav a:nth-child(6)[aria-current]) .collection .glass{background:var(--oxford);box-shadow:none}
 .guide code{color:var(--silver)}
+
+/* Give adjacent copy, controls and expanded answers room to breathe. */
+.inside .actions,.briefing .actions{gap:.9em;margin-top:1.75em}
+.inside :is(h3,h4)+p{margin-top:.72em}
+.inside .briefing details[open]>summary+*,.explore details[open]>summary+*{margin-top:.9em}
+.shell.page p+.cta{display:inline-flex;margin-top:1.5em}
+.guide .pill{margin-block:.45em}
+.feature .summary h2{margin-bottom:.18em}
+.inside .collection p+.pill{margin-top:1.6em}

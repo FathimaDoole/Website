@@ -1,0 +1,119 @@
+---
+import home from '../content/home.json';
+import briefs from '../content/briefs.json';
+import {route} from '../lib/content';
+const {id,tag,tabs,title,accent}=Astro.props;
+// Synthetic traces for the illustrative UI only.
+const peaks=[[2.1,.19,21],[4.6,.56,62],[7.3,.15,17]];
+const bell=(x:number,c:number,w:number)=>Math.exp(-.5*((x-c)/w)**2);
+function trace(fn:(x:number)=>number){
+ return Array.from({length:391},(_,k)=>(35+k)+','+(125-88*fn(k/390)).toFixed(2)).join(' ');
+}
+const hplc=trace(x=>peaks.reduce((sum,[c,a])=>sum+1.7*a*bell(10*x,c,.11),0));
+const raman=trace(x=>.05+.3*bell(x,.16,.018)+.65*bell(x,.35,.009)+.22*bell(x,.49,.025)+.92*bell(x,.67,.013)+.42*bell(x,.85,.017));
+const dsc=trace(x=>.2+.12/(1+Math.exp(-100*(x-.24)))+.65*bell(x,.57,.034)-.13*bell(x,.79,.055));
+const tga=trace(x=>1-.13/(1+Math.exp(-60*(x-.24)))-.72/(1+Math.exp(-35*(x-.72))));
+const files=[['Scan.xrdml','CrystalIQ'],['Run.cdf','ChromaIQ'],['Sample.mzML','SpectraIQ']];
+// The diffraction trace is the synthetic DEMO-001 fixture from MaterialIQ.
+const counts=[2,3,8,3,2,10,4,2];
+const points=counts.map((n,i)=>[34+56*i,125-10*n]);
+const order=[.23,.229,.22,.225,.206,.204,.194,.191,.168,.163,.139,.128,.107,.08,.047];
+const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analytical Chemist','Applied','Schedule follow-up'],['Research Associate','Saved','Tailor résumé']];
+---
+   <div class="screen" data-project-preview style={{'--accent':accent}}>
+     <div class="bar">
+       <div role="group" aria-label={title+' preview'}>
+         {tabs.map((tab,j)=><button type="button" aria-pressed={j===0?'true':'false'} aria-controls={id+'-'+j}>{tab}</button>)}
+       </div><span>{tag}</span>
+     </div>
+     {tabs.map((tab,j)=><div class="view" id={id+'-'+j} hidden={j===1}>
+       {id==='materialiq-connect' && <div class="lines">
+         {(j===0?files:[['Source','Scan.xrdml'],['Sample ID','DEMO-001'],['Axes','2θ (°) / counts']]).map(([key,value])=>
+           <div><strong>{key}</strong><em>{value}</em></div>)}
+       </div>}
+       {id==='chromaiq' && j===1 && <div class="lines">
+          {peaks.map(([time,,area])=><div><strong>{time.toFixed(1)} min</strong><span class="meter"><i style={{width:area+'%'}}></i></span><em>{area}%</em></div>)}
+       </div>}
+       {((id==='chromaiq'&&j===0)||id==='spectraiq'||id==='thermaliq')&&
+         <svg viewBox="0 0 460 164" role="img" aria-label={tabs[j]+' illustrative trace'}>
+           <path d="M35 36H425 M35 80H425 M35 125H425" stroke="#405474" stroke-dasharray="4 5"/>
+           <text x="35" y="21">{id==='chromaiq'?'Response':id==='thermaliq'?(j?'Mass remaining':'Heat flow'):'Relative intensity'}</text>
+           {id==='spectraiq'&&j===0?
+             [12,21,8,36,14,82,22,41,9,58,15,10,30,16].map((v,k)=><path d={'M'+(42+28*k)+' 125v-'+v} stroke={accent} stroke-width="5"/>):
+             <polyline points={id==='chromaiq'?hplc:id==='spectraiq'?raman:j?tga:dsc} fill="none" stroke={accent} stroke-linejoin="round" stroke-width="3"/>}
+           {id==='chromaiq'&&peaks.map(([time,a])=><text x={35+39*time} y={116-149*a} text-anchor="middle">{time}</text>)}
+           <text text-anchor="middle" x="230" y="153">{id==='chromaiq'?'Retention time (min)':id==='thermaliq'?'Temperature (°C)':j?'Raman shift (cm⁻¹)':'Mass-to-charge ratio (m/z)'} →</text>
+         </svg>}
+       {id==='membraneiq' && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustration of a curved lipid bilayer">
+        <defs>
+          {['#57e3ff','#c099ff','#6a9eff'].map((color,k)=><radialGradient id={'head'+k} cx=".32" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".38" stop-color={color}/><stop offset="1" stop-color="#264981"/></radialGradient>)}
+        </defs>
+        {[0,1,2].map(row=><g opacity={.5+row*.25}>{Array.from({length:25},(_,k)=>{
+         const x=14+18*k+(row%2)*6, y=69+row*13+16*Math.sin(x/59), angle=15*Math.cos(x/59)
+         return <g transform={'translate('+x+' '+y+') rotate('+angle+')'}>{[-1,1].map(side=><g transform={'scale(1 '+side+')'}>
+          <path d="M-3 37l-1 -9 3 -8 -3 -9 1 -9 M3 37l1 -9 -2 -8 3 -9 -1 -9" stroke="#71ccf5" stroke-width="1.4" stroke-opacity=".64" fill="none"/>
+          <circle cy="40" r="8.8" fill={'url(#head'+((row+k+(side+1))%3)+')'}/>
+         </g>)}</g>
+        })}</g>)}
+       </svg>}
+       {id==='membraneiq' && j===1 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustrative chain order by carbon position, synthetic values">
+         <path d="M30 24H430 M30 72H430 M30 120H430" stroke="#334967" stroke-dasharray="4 4"/>
+         {order.map((v,k)=><rect x={38+k*26} y={130-410*v} width="16" height={410*v} rx="3" fill={k<8?'#74dafa':'#ae9aff'}/>)}
+         <text x="34" y="19">Relative order · illustrative</text><text x="168" y="153">Chain position →</text>
+       </svg>}
+       {id==='crystaliq' && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Synthetic XRD pattern with local maxima at 12 and 15 degrees">
+        <defs><linearGradient id="diffraction" x2="0" y2="1"><stop stop-color="#4adfc4" stop-opacity=".45"/><stop offset="1" stop-color="#4adfc4" stop-opacity=".03"/></linearGradient></defs>
+        <path d="M34 25H426 M34 75H426 M34 125H426" stroke="#324962" stroke-dasharray="4 4"/>
+        <path d={'M34 125 L'+points.join(' ')+' L426 125Z'} fill="url(#diffraction)"/>
+        <polyline points={points.join(' ')} stroke="#5ce3cc" stroke-width="2.5" fill="none"/>
+        {points.map(([x,y],k)=><g><circle cx={x} cy={y} r={k===2||k===5?5:3} fill="#c1fff7"/><text text-anchor="middle" x={x} y="146">{10+k}°</text></g>)}
+        <text x="34" y="19">Counts</text><text x="339" y="19">2θ · DEMO-001</text>
+       </svg>}
+       {id==='crystaliq' && j===1 && <div class="lines">
+         <div><span>DEMO-001</span><span>Position (2θ)</span><span>Counts</span></div>
+         <div><strong>Peak 01</strong><span>12°</span><em>8</em></div>
+         <div><strong>Peak 02</strong><span>15°</span><em>10</em></div>
+       </div>}
+       {id==='careerbuilder' && <div class="lines">{roles.map(row=><div><strong>{row[0]}</strong><em>{row[j+1]}</em></div>)}</div>}
+       {id==='scienceportfolio' && j===0 && <a class="mini" href={route()}><img loading="lazy" src={route()+'uploads/portrait.png'} alt=""/><span>FD　{home.name}</span><strong>{home.headline}</strong></a>}
+       {id==='scienceportfolio' && j===1 && <div class="lines">{briefs.map(b=><a href={route('research/'+b.slug)}>{b.title} ↗</a>)}</div>}
+     </div>)}
+   </div>
+
+<script>
+ for(const screen of document.querySelectorAll('[data-project-preview]')){
+   const buttons=screen.querySelectorAll('button')
+   const views=screen.querySelectorAll<HTMLElement>('.view')
+   buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+     buttons.forEach((item,i)=>item.setAttribute('aria-pressed',String(i===index)))
+     views.forEach((view,i)=>view.hidden=i!==index)
+   }))
+ }
+</script>
+<style>
+.meter{height:.46em;background:#263e60;flex:1;border-radius:.5em}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+.screen{width:100%;background:#071a33;border:var(--edge);border-radius:.9em;overflow:hidden;container-type:inline-size}
+.bar,.bar div,.lines div{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+.bar{background:#0b213f;border-bottom:var(--edge);padding:.55em .75em}
+.bar span{color:var(--silver);font-size:clamp(11px,2.65cqw,14px)}
+.bar button{padding:.5em .8em;font-size:clamp(12px,3cqw,16px);min-height:40px;border-radius:.55em;color:#ccd8ee}
+.bar button[aria-pressed=true]{background:#213e62;color:var(--accent);box-shadow:inset 0 0 0 1px #a3cdff29}
+.bar button:hover{color:white;background:#254876}
+.view{width:100%;height:max(145px,36.76cqw);background:radial-gradient(ellipse at 60% 100%,#133967,transparent 80%)}
+.view:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch}
+.view svg{display:block;width:100%;height:100%;max-height:max(145px,37cqw)}
+.view text{font:13px DM,sans-serif;fill:#bad8ef}
+.lines{display:grid;grid-auto-rows:1fr;padding:0 5%;font-size:clamp(12px,3.1cqw,17px)}
+.lines>*+*{border-top:var(--edge)}
+.lines a{display:flex;align-items:center;color:#d7efff}
+.lines a:hover{text-decoration:underline}
+.lines em{color:var(--accent);font-style:normal;text-align:right}
+.lines em:before{content:'';display:inline-block;width:.48em;height:.48em;border-radius:50%;margin-right:.45em;background:currentColor}
+.lines span{color:#b7cee4}
+.mini{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:.8em;padding-left:6%;background:#0c2852}
+.mini img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent 4%,black 28%);z-index:-1}
+.mini span{font-size:clamp(11px,2.7cqw,15px);color:#bce3ff}
+.mini strong{white-space:pre-line;font-size:4.45cqw;letter-spacing:-.045em;line-height:1.1}
+@container(max-width:355px){.bar,.bar div{flex-wrap:wrap}.bar span{width:100%;padding-left:.4em}.bar button{padding:.4em .5em}.view text{font-size:16px}.bar button{min-height:40px}.mini strong{font-size:4.6cqw}.lines div{gap:.6em}.lines{padding:0 3%}}
+</style>
