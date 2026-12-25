@@ -63,12 +63,46 @@ function dismiss(){clearTimeout(timer);history.replaceState(null,'',location.pat
 $('.close').onclick=dismiss;dialog.oncancel=e=>{e.preventDefault();dismiss()}
 dialog.onclick=e=>{if(e.target===dialog&&!dialog.matches(':hover'))dismiss()}
 addEventListener('hashchange',route);route()
+const portrait=$('.portrait-frame'),clip=$('.science-motion')
+const scrubEnabled=clip && !navigator.connection?.saveData &&
+ (CSS.supports('mask-image','radial-gradient(black, transparent)') ||
+ CSS.supports('-webkit-mask-image','radial-gradient(black, transparent)'))
+if(scrubEnabled){
+ clip.addEventListener('loadeddata',queue)
+ clip.addEventListener('seeked',queue)
+ clip.addEventListener('error',()=>{clip.style.opacity='0'})
+}
 let queued=false
 function motion(){
  queued=false
  const travel=Math.min(document.documentElement.scrollHeight-innerHeight,$(".hero")?.offsetHeight||innerHeight),p=travel>0?Math.min(1,Math.max(0,scrollY/travel)):0
  const zoom=reduced.matches||p===1?0:.035*Math.sin(Math.PI*p)
- if($('.art img'))$('.art img').style.transform=zoom?'scale('+(1+zoom)+')':'none'
+ if(!portrait)return
+ portrait.style.transform=zoom?'scale('+(1+zoom)+')':'none'
+ if(!scrubEnabled)return
+ if(!zoom || clip.error || portrait.getBoundingClientRect().bottom<=0){
+  clip.style.opacity='0'
+  return
+ }
+ // Seek only after the previous frame is decoded, even on fast trackpad scrolls.
+ if(!clip.src){
+  // A local blob also supports reverse seeking on hosts without byte ranges.
+  if(clip.dataset.loading)return
+  clip.dataset.loading='true'
+  fetch(clip.dataset.src).then(response=>{
+   if(!response.ok)throw Error('Motion unavailable')
+   return response.blob()
+  }).then(file=>{
+   clip.preload='auto'
+   clip.src=URL.createObjectURL(file)
+  }).catch(()=>{clip.style.opacity='0'})
+  return
+ }
+ if(clip.seeking || clip.readyState<2 || !Number.isFinite(clip.duration))return
+ const progress=Math.min(1,scrollY/Math.max(1,portrait.offsetHeight*.6))
+ const target=progress*Math.max(0,clip.duration-1/30)
+ clip.style.opacity=Math.min(1,progress*10,(1-p)*8)
+ if(Math.abs(clip.currentTime-target)>1/60)clip.currentTime=target
 }
 function queue(){if(!queued){queued=true;requestAnimationFrame(motion)}}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',queue);motion()
@@ -91,7 +125,9 @@ if($('.hero')&&new URLSearchParams(location.search).has('edit')){
  const doc=document.documentElement.cloneNode(true);doc.querySelector('.editor').remove()
  doc.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'))
  doc.querySelectorAll('[data-icon]').forEach(el=>el.replaceChildren())
- doc.querySelector('.art img').removeAttribute('style')
+ doc.querySelector('.portrait-frame').removeAttribute('style')
+ const movie=doc.querySelector('.science-motion')
+ if(movie){movie.removeAttribute('style');movie.removeAttribute('src');delete movie.dataset.loading;movie.preload='none'}
  doc.querySelectorAll('[data-total]').forEach(el=>el.textContent=el.dataset.total)
  doc.querySelectorAll('.answers details').forEach(el=>{el.open=false;el.hidden=false})
  if(doc.querySelector('#reply'))doc.querySelector('#reply').textContent=''

@@ -6,7 +6,14 @@ import {route,upload} from '../lib/content';
 ---
 <Site active="" title="Science in Motion">
 <section class="hero">
-<div class="art"><img width="825" height="480" fetchpriority="high" src={upload(h.photo)||route()+"uploads/portrait.png"} alt={h.photoAlt}></div>
+<div class="art">
+  <div class="portrait-frame">
+    <img width="825" height="480" fetchpriority="high" src={upload(h.photo)||route()+"uploads/portrait.png"} alt={h.photoAlt}>
+    {(!h.photo || h.photo === "/uploads/portrait.png") &&
+      <video class="science-motion" aria-hidden="true" muted playsinline preload="none"
+        data-src={route()+"uploads/science-motion.mp4"}></video>}
+  </div>
+</div>
 <div class="copy">
 <div class="eyebrow" data-edit>{h.eyebrow}</div>
 <h1 data-edit>{h.headline}</h1>
