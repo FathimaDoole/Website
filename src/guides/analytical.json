@@ -1,0 +1,144 @@
+{
+ "intro":"How much of a change in a result comes from the sample, and how much comes from the measurement? These guides trace a pharmaceutical result from chromatographic separation through validation and transfer to a second laboratory. The worked examples use illustrative numbers.",
+ "sources":[
+  ["ICH Q2(R2) · Validation of Analytical Procedures, FDA","https://www.fda.gov/media/161201/download"],
+  ["ICH Q14 · Analytical Procedure Development, FDA","https://www.fda.gov/media/161202/download"],
+  ["FDA · Analytical Procedures and Methods Validation for Drugs and Biologics","https://www.fda.gov/files/drugs/published/Analytical-Procedures-and-Methods-Validation-for-Drugs-and-Biologics.pdf"],
+  ["USP 〈1224〉 · Transfer of Analytical Procedures","https://doi.usp.org/USPNF/USPNF_M5511_04_01.html"],
+  ["IUPAC Gold Book · Separation factor","https://goldbook.iupac.org/terms/view/S05614"],
+  ["IUPAC Gold Book · Peak resolution","https://goldbook.iupac.org/terms/view/P04465"],
+  ["NIST · How to model design of experiments data","https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm"],
+  ["IUPAC Gold Book · Chromatographic peak","https://goldbook.iupac.org/terms/view/P04451"]
+ ],
+ "terms":[
+  ["Analyte","The substance or chemical species that the procedure measures."],
+  ["Analytical target profile","A description of what a procedure needs to measure and how well it must perform for its intended use."],
+  ["HPLC","High-performance liquid chromatography separates sample components as a liquid carries them through a column under pressure."],
+  ["Mobile phase","The fluid that carries sample components through a chromatographic system."],
+  ["Stationary phase","The material that stays in place as components pass through a chromatographic system and interact with it."],
+  ["Retention time","The interval between sample injection and the maximum of a chromatographic peak."],
+  ["Hold-up time","The time an unretained component takes to travel through the chromatographic system."],
+  ["Separation factor","The ratio of the later peak’s adjusted retention time to the earlier peak’s adjusted retention time under the same conditions."],
+  ["Peak resolution","The distance between two peak centers relative to their widths. The width convention matters in the calculation."],
+  ["Coelution","Two or more substances emerge from a column at overlapping times, which can combine their detector signals."],
+  ["Critical pair","Two components whose separation is especially important to the reliability of the reported result."],
+  ["Analytical selectivity","The ability to determine the intended analyte in the presence of other sample components."],
+  ["Matrix effect","A change in the measured response caused by other components in a sample."],
+  ["Placebo preparation","A sample made with the formulation ingredients other than the active substance, used to investigate their contribution to a measurement."],
+  ["Spike recovery","The fraction of a known addition measured after accounting for the amount already present."],
+  ["Orthogonal procedure","A second analytical approach based on a different measurement principle, used to investigate the same attribute."],
+  ["Stability-indicating procedure","A validated quantitative procedure that detects relevant changes in a product’s quality attributes during storage."],
+  ["System suitability","Checks that the analytical system is performing adequately for a particular procedure when it is used."],
+  ["Analytical method transfer","A documented process for establishing that a receiving laboratory can perform a specified procedure as intended."],
+  ["Intermediate precision","Variation in results within one laboratory as relevant conditions such as analyst, equipment or day change."],
+  ["Repeatability","Precision under the same operating conditions over a short interval."],
+  ["Reportable range","The interval of final results for which the procedure demonstrates suitable response, accuracy and precision."],
+  ["Quantitation limit","The lowest amount or concentration measurable with suitable accuracy and precision under stated conditions."],
+  ["Analytical robustness","The ability of a procedure to maintain performance when its parameters deliberately vary within a relevant range."],
+  ["Factor interaction","A relationship in which the effect of changing one experimental factor depends on the level of another."]
+ ],
+ "articles":[
+  {
+   "slug":"hplc-selectivity",
+   "title":"Why two HPLC peaks can move apart and still overlap",
+   "summary":"Use adjusted retention times and peak widths to tell whether a change improves separation of a drug and a nearby impurity.",
+   "sections":[
+    ["Start with the critical pair","A trace impurity on the shoulder of a large drug peak can change the reported impurity level depending on where the integration begins. Identify the pair that matters to the decision. Record the retention times, widths and relative sizes of both peaks. The tallest peak in the chromatogram may have a perfectly clean neighbor elsewhere."],
+    ["Compare retention and width separately","Imagine two peaks at 5.0 and 5.4 minutes with baseline widths of 0.2 minutes each. Dividing their spacing by the mean baseline width gives a resolution of 2.0. In a second run the spacing grows to 0.6 minutes, but both widths increase to 0.4 minutes. Resolution falls to 1.5 despite the wider spacing."],
+    ["Find out what changed","For an isocratic separation, subtract the hold-up time from each retention time before dividing the later adjusted time by the earlier one. This separation factor describes relative retention. If it stays steady while peaks broaden, investigate dispersion and column performance. If it shifts, examine changes in the chemistry of the separation. Confirm the effect on impurity recovery at relevant concentrations."]
+   ],
+   "faq":[
+    ["Can one symmetrical peak contain two substances?","Yes. Two components with very similar retention can contribute to the same apparently symmetrical detector signal."],
+    ["Why subtract the hold-up time?","It accounts for the time spent travelling through the system without retention, so the comparison focuses on retention by the stationary phase."],
+    ["Can I use widths at half height in the same calculation?","The formula above uses baseline widths. Half-height measurements require the corresponding half-height equation."],
+    ["Does a resolution value of 1.5 guarantee reliable impurity results?","No. Peak asymmetry, relative abundance and integration can affect the smaller peak. Demonstrate performance for the actual analytical purpose."]
+   ],
+   "refs":[4,5,7,0]
+  },
+  {
+   "slug":"stability-indicating-methods",
+   "title":"What makes an assay stability indicating?",
+   "summary":"Evaluate whether an assay can detect storage-related change when degradation products appear alongside the original drug.",
+   "sections":[
+    ["Define the change that matters","Imagine a stability sample that develops a new impurity while the reported assay stays close to its initial value. The change may be too small for the assay to resolve. Another possibility is that a degradation product contributes to the drug signal. The first question is which of these changes the procedure must reliably detect."],
+    ["Build evidence from relevant samples","Compare appropriate reference material, placebo, fresh product and samples containing relevant degradation products. Material from actual storage is valuable because it reflects the formulation and container in use. Where suitable, characterized impurities or appropriately stressed samples can challenge specific risks. A sample dominated by unrelated breakdown products may give little information about normal storage."],
+    ["Investigate apparent agreement","A chromatogram can look consistent even when two substances overlap. A second procedure with different selectivity can help test the result. If a decline in assay appears larger than the sum of measured impurities, examine detector response differences, reporting units and recovery before attributing the gap to an unknown compound. Document the limits of the evidence."]
+   ],
+   "faq":[
+    ["Can a release assay also support a stability study?","Yes, if its validation demonstrates sensitivity to relevant storage changes and selectivity in the presence of expected degradation products."],
+    ["Is spectral peak purity conclusive?","No. A weak coeluting signal or two similar spectra can make interference difficult to recognize."],
+    ["Why might a degradant have a smaller peak than expected?","Its detector response per unit concentration may differ from that of the parent drug. Peak areas alone can misrepresent relative quantities."],
+    ["Can one study establish every future degradation pathway?","No. A new formulation, packaging change or unexpected trend can introduce risks outside the original evaluation."]
+   ],
+   "refs":[0,1,2]
+  },
+  {
+   "slug":"analytical-method-transfer",
+   "title":"When two laboratories get different assay results",
+   "summary":"Separate laboratory bias from sample variability and instrument effects during an analytical procedure transfer.",
+   "sections":[
+    ["Decide what agreement means","Suppose the originating laboratory reports a mean assay of 99.8% and the receiving laboratory reports 98.9%. The gap is 0.9 percentage points. Its importance depends on the method’s precision, the product decision and the uncertainty of each estimate. A transfer protocol should specify the comparison, representative materials and acceptance criteria before either laboratory sees the results."],
+    ["Locate the source of variation","In a comparison using homogeneous material, separate sample preparations reveal more about the full procedure than repeated injections from one vial. If shared solutions agree while independent preparations differ, investigate preparation details such as reference standard corrections, dilution calculations and extraction instructions. Account for solution stability and transport conditions before assigning the cause to either laboratory."],
+    ["Make the receiving procedure reproducible","Even a shared instrument model can have different configurations. In a gradient separation, the delay between solvent mixing and arrival at the column can affect early peaks. Document configuration, data processing and integration conventions along with training and deviations. Resolve unexplained differences through the agreed investigation process before concluding that the receiving site is ready."]
+   ],
+   "faq":[
+    ["Does passing system suitability establish a successful transfer?","It supports system performance. The transfer also needs evidence that the receiving laboratory can execute the relevant parts of the procedure."],
+    ["Why compare more than one product lot?","Different lots may present different impurity profiles or matrix challenges. Choose materials that represent the intended use."],
+    ["Is a statistically insignificant difference proof of equivalence?","No. An imprecise comparison can miss an important difference. A justified equivalence margin and an appropriate uncertainty estimate make agreement interpretable."],
+    ["When should the two sites compare calculation templates?","Before the comparative study. Check units, reference standard potency, rounding and correction factors with the same worked example."]
+   ],
+   "refs":[3,2,0]
+  },
+  {
+   "slug":"excipient-interference",
+   "title":"Is an excipient changing the HPLC result?",
+   "summary":"A blank, a placebo and a known addition answer different questions when an unexpected signal appears near a drug peak.",
+   "sections":[
+    ["Trace an extra signal","Consider a formulation whose apparent drug concentration rises after a change in surfactant level. A diluent blank can reveal signals from the solvent or analytical system. A matched placebo carries the formulation ingredients through the sample preparation. If the placebo shows a signal near the analyte, a matrix contribution becomes plausible, though its identity still needs confirmation."],
+    ["Test for a response change","A clean placebo trace can coexist with poor recovery. Imagine a sample measuring 40 units before a known addition of 10 units. After accounting for dilution, the spiked sample measures 48 units on the same basis. The measured increase of 8 units gives 80% recovery of the addition. This result identifies a discrepancy without identifying its cause."],
+    ["Separate loss during preparation from detection","Compare additions made before preparation with equivalent additions made to the final extract. Lower recovery for the earlier addition points toward preparation losses, binding or incomplete extraction. Similar shortfalls in both cases warrant checking calibration and matrix-dependent response. A freely dissolved spike may behave differently from the drug originally incorporated into the dosage form."]
+   ],
+   "faq":[
+    ["Can an excipient affect recovery without absorbing at the detection wavelength?","Yes. It can alter extraction or analyte availability before the sample reaches the detector."],
+    ["Why match the placebo to the formulation strength?","The amount and ratio of excipients can change across strengths. An unmatched placebo may understate or exaggerate the relevant interference."],
+    ["Can subtracting the placebo peak correct the assay?","Only if the contribution is predictable, additive and adequately validated for the procedure. Variable overlap can make subtraction unreliable."],
+    ["How can carryover resemble an excipient peak?","Residual analyte from an earlier injection can appear in the next chromatogram. A sequence-dependent blank signal can help distinguish it from a matrix signal."]
+   ],
+   "refs":[0,1,7]
+  },
+  {
+   "slug":"robustness-experimental-design",
+   "title":"How experimental design reveals HPLC robustness risks",
+   "summary":"Two small changes can interact. A four-condition example shows why an average effect may conceal a weak separation.",
+   "sections":[
+    ["Choose a response tied to the decision","A procedure might maintain its average assay value while an impurity begins to merge into the main peak. For that reason, an investigation of robustness can track the resolution of the critical pair alongside the quantitative result. Select relevant sources of variation from the method’s development history, operating conditions and known measurement risks."],
+    ["Read the interaction in four results","Consider a hypothetical study of column temperature and mobile-phase composition. At the lower temperature, changing composition moves resolution from 2.0 to 2.2. At the higher temperature the same change moves it from 2.0 to 1.4. The composition effect changes direction. An average effect of −0.2 conceals the decline of 0.6 at the higher temperature."],
+    ["Check what the design can support","A single observation at each of four combinations leaves no independent estimate of error when fitting both main effects and their interaction. Replication helps quantify variation. Center points can provide evidence of curvature. Before accepting an operating region, confirm performance at relevant combinations and consider all required responses, including accuracy and sample stability."]
+   ],
+   "faq":[
+    ["What does an interaction look like on a plot?","If the response to one factor differs across levels of another, the lines have different slopes. Consider uncertainty before interpreting that difference."],
+    ["Why randomize the order of experiments?","Randomization reduces the risk that effects such as instrument drift systematically coincide with changes in a factor."],
+    ["Can a two-level design identify the shape of a curved response?","Two levels alone cannot establish curvature for that factor. Additional levels are needed to characterize the shape."],
+    ["Is every tested combination part of the routine operating range?","No. A study can deliberately include failure conditions. The supported range depends on the evidence and the procedure’s controls."]
+   ],
+   "refs":[1,6]
+  },
+  {
+   "slug":"analytical-procedure-validation",
+   "title":"What a calibration curve leaves out of analytical validation",
+   "summary":"Connect an assay’s reportable range to accuracy, precision and selectivity using the final result that informs the product decision.",
+   "sections":[
+    ["Begin with the reported quantity","An assay may report percent of label claim while its instrument uses concentration in the prepared solution. The link between these quantities includes sample mass, dilution, reference standard potency and any other corrections. Define the intended reportable range and identify which parts of the preparation can introduce uncertainty before choosing the validation experiments."],
+    ["Read the errors behind the fitted curve","Imagine a calibration model with a high coefficient of determination. At a reference concentration of 10 units, however, independent check samples average 11 units. That represents a positive bias of 10% at this level. Inspect residuals across the range and compare measured values with suitable references. A wide concentration range can make a local error hard to see."],
+    ["Connect precision to routine use","Repeated measurements from one preparation can look tightly clustered even when independent extractions vary. Include the stages that contribute to the reported result. Where relevant, examine analysts, days and equipment within the laboratory. An impurity procedure also needs credible performance near its intended low end, where background signals may have a larger relative effect."]
+   ],
+   "faq":[
+    ["Is a high R² enough to validate an assay?","No. It describes one feature of model fit. Accuracy, precision, selectivity and suitability across the intended range require their own evidence."],
+    ["Can an assay be precise and biased?","Yes. Closely grouped results can share an error, such as an incorrect potency correction applied to every standard."],
+    ["How does a detection limit differ from a quantitation limit?","Detection establishes that a signal can be distinguished. Quantitation requires adequate accuracy and precision for the reported amount."],
+    ["Does one acceptance limit apply to every analytical procedure?","Acceptance criteria depend on intended use, the decision risk and relevant requirements. A potency assay and a trace impurity procedure can need different evidence."]
+   ],
+   "refs":[0,1,2]
+  }
+ ]
+}

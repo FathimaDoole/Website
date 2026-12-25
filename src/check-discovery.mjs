@@ -24,7 +24,8 @@ for(const url of pages){
   assert.equal(page['@type'],'ProfilePage')
   assert.equal(page.mainEntity.name,'Fathima Doole')
  }
- if(path.startsWith('research/')&&path!=='research/')assert(page.about.identifier.startsWith('10.'))
+ if(['research/tablet-dissolution/','research/lipid-membrane-elasticity/'].includes(path))assert(page.about.identifier.startsWith('10.'))
+ else if(path.startsWith('research/')&&path!=='research/')assert(['ItemList','Article'].includes(page.mainEntity['@type']))
  assert(JSON.parse(html.match(/id="directory">([^<]+)<\/script>/)[1]).length>30)
 }
 assert(read('index.html').includes('3+</b><span data-edit>Years of'))
@@ -32,7 +33,10 @@ assert(!read('index.html').includes('15+</b>'))
 console.log('Discovery checks passed for '+pages.length+' public pages.')
 const home=read('index.html')
 for (const id of ['journey','impact','lab','papers','methods','writing','ask']) assert(home.includes('id="'+id+'"'))
-assert.equal((home.match(/<details data-terms=/g)||[]).length,JSON.parse(readFileSync('src/content/explore.json','utf8')).questions.length)
+const guideContent=['analytical','membrane','models','release'].map(id=>JSON.parse(readFileSync('src/guides/'+id+'.json','utf8')))
+const extra=guideContent.flatMap(h=>h.articles.flatMap(a=>a.faq))
+assert.equal(extra.length,96)
+assert.equal((home.match(/<details data-terms=/g)||[]).length,extra.length+JSON.parse(readFileSync('src/content/explore.json','utf8')).questions.length)
 assert(home.includes('/studio/explore.js') && home.includes('/studio/explore.css'))
 
 const full=read('llms-full.txt')
@@ -61,4 +65,5 @@ for(const url of pages){
  if(url!=='https://fathimadoole.com/')assert(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item===url)
  assert(!/careerbuilder|scienceportfolio|other-projects/i.test(html),url)
 }
-console.log('Knowledge files, profile links, breadcrumbs and '+questions.length+' answers passed')
+for(const [q,a] of extra)assert(full.includes(q)&&full.includes(a),q)
+console.log('Knowledge files, profile links, breadcrumbs and '+(extra.length+questions.length)+' answers passed')

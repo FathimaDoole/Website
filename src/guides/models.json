@@ -1,0 +1,421 @@
+{
+  "intro": "Can a model help a scientist choose the next experiment? Follow six examples from pharmaceutical formulation, from screening excipients to testing whether a prediction still holds for a new batch. Each example connects a model output to a measurement that could challenge it.",
+  "sources": [
+    [
+      "FDA and EMA · Guiding principles of good AI practice in drug development",
+      "https://www.fda.gov/about-fda/artificial-intelligence-drug-development/guiding-principles-good-ai-practice-drug-development"
+    ],
+    [
+      "Tablet formulations and drug release predictions · PMID 40721685",
+      "https://pubmed.ncbi.nlm.nih.gov/40721685/"
+    ],
+    [
+      "Baseline regression models · scikit-learn",
+      "https://scikit-learn.org/1.8/modules/generated/sklearn.dummy.DummyRegressor.html"
+    ],
+    [
+      "Machine learning for drug–excipient compatibility · PMID 38341049",
+      "https://pubmed.ncbi.nlm.nih.gov/38341049/"
+    ],
+    [
+      "PharmDE and compatibility evidence · PMID 34339812",
+      "https://pubmed.ncbi.nlm.nih.gov/34339812/"
+    ],
+    [
+      "Excipient risk and manufacturing context · PMID 31214878",
+      "https://pubmed.ncbi.nlm.nih.gov/31214878/"
+    ],
+    [
+      "Predicting release from extended-release matrix tablets · PMID 39826784",
+      "https://pubmed.ncbi.nlm.nih.gov/39826784/"
+    ],
+    [
+      "Essential elements of digital twins · NIST",
+      "https://www.nist.gov/digital-twins/essential-elements"
+    ],
+    [
+      "A digital tablet and dissolution apparatus · PMID 36265815",
+      "https://pubmed.ncbi.nlm.nih.gov/36265815/"
+    ],
+    [
+      "Hybrid model of a direct compression line · PMID 36309292",
+      "https://pubmed.ncbi.nlm.nih.gov/36309292/"
+    ],
+    [
+      "Estimating phase diagrams for lipid mixtures · PMID 32407774",
+      "https://pubmed.ncbi.nlm.nih.gov/32407774/"
+    ],
+    [
+      "Cholesterol and membrane elasticity · Kumarage et al., Nature Communications",
+      "https://www.nature.com/articles/s41467-025-62106-0"
+    ],
+    [
+      "Cross-validation with non-overlapping groups · scikit-learn",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html"
+    ],
+    [
+      "Preprocessing and data leakage · scikit-learn",
+      "https://scikit-learn.org/stable/common_pitfalls.html"
+    ],
+    [
+      "Cross-validation and model evaluation · scikit-learn",
+      "https://scikit-learn.org/stable/modules/cross_validation.html"
+    ]
+  ],
+  "terms": [
+    [
+      "Machine learning",
+      "Methods that use examples to learn patterns for tasks such as predicting a measured property."
+    ],
+    [
+      "Supervised learning",
+      "Learning a mapping from inputs to known outcomes, such as the measured fraction dissolved."
+    ],
+    [
+      "Feature",
+      "An input supplied to a model, such as the fraction of a particular polymer."
+    ],
+    [
+      "Prediction target",
+      "The quantity or category a model is asked to estimate. Its units, timing and measurement conditions matter."
+    ],
+    [
+      "Regression model",
+      "A model that estimates a numerical outcome, such as tablet tensile strength."
+    ],
+    [
+      "Classification model",
+      "A model that assigns observations to categories or estimates the probability of each category."
+    ],
+    [
+      "Baseline model",
+      "A simple reference prediction used to judge whether a more complex method adds value."
+    ],
+    [
+      "Training set",
+      "Examples used to estimate a model’s parameters."
+    ],
+    [
+      "Test set",
+      "Examples reserved for evaluating a model after development decisions are complete."
+    ],
+    [
+      "Cross-validation",
+      "Repeated assessment on held-out subsets of the available data. Each round trains on the remaining subset."
+    ],
+    [
+      "Grouped cross-validation",
+      "A split strategy that keeps related observations, such as all readings from one batch, together."
+    ],
+    [
+      "Data leakage",
+      "Information reaching model development from an evaluation set or from measurements unavailable at prediction time."
+    ],
+    [
+      "Overfitting",
+      "Learning details specific to the training examples that reduce performance on unfamiliar data."
+    ],
+    [
+      "Generalization",
+      "The ability of a fitted model to perform on new examples within its intended use."
+    ],
+    [
+      "External validation",
+      "Evaluation on independently obtained data that were unavailable during model development."
+    ],
+    [
+      "Domain shift",
+      "A change in the distribution of inputs or their relationship to the outcome between development and use."
+    ],
+    [
+      "Extrapolation",
+      "Making an estimate beyond the conditions represented in the available evidence."
+    ],
+    [
+      "Mean absolute error",
+      "The average size of prediction errors, ignoring their direction and retaining the outcome’s units."
+    ],
+    [
+      "Residual",
+      "The observed value minus a model’s prediction. Patterns in residuals can reveal systematic errors."
+    ],
+    [
+      "Prediction interval",
+      "A range intended to cover a future observation at a stated rate under specified assumptions."
+    ],
+    [
+      "False negative",
+      "A positive case that a classifier misses, such as a documented incompatibility ranked as compatible."
+    ],
+    [
+      "Molecular descriptor",
+      "A numerical representation of some aspect of a molecule, such as molecular mass."
+    ],
+    [
+      "Digital twin",
+      "A digital representation linked to a physical system and updated with data from that system."
+    ],
+    [
+      "Hybrid model",
+      "A model combining different approaches, such as physical equations and a learned correction."
+    ],
+    [
+      "Model drift",
+      "A change over time in how a deployed model behaves or performs as its operating environment evolves."
+    ]
+  ],
+  "articles": [
+    {
+      "slug": "formulation-machine-learning",
+      "title": "When does machine learning improve a formulation decision?",
+      "summary": "A useful first test is whether a model can beat a simple prediction on a batch it has never seen.",
+      "sections": [
+        [
+          "Define the decision before choosing the algorithm",
+          "Imagine choosing between three tablet formulations for the next round of dissolution testing. The team wants to estimate the fraction dissolved at a fixed time under one test method. That question specifies an outcome, a measurement and a decision. Each candidate must have comparable data available when the team makes its choice."
+        ],
+        [
+          "Give the model a fair opponent",
+          "Start with a simple reference such as the median of the training measurements. Suppose that reference misses the observed results by eight percentage points on average, while a fitted model misses by six. The two-point improvement is useful only if it changes which candidates the team can confidently distinguish. These numbers are illustrative."
+        ],
+        [
+          "Look closely at the difficult cases",
+          "A published study compared several algorithms using 377 tablet formulations. Such comparisons become especially informative when readers can see which formulations caused large errors. If the model repeatedly overpredicts release for one polymer family, a good overall score offers limited support for choosing between members of that family."
+        ]
+      ],
+      "faq": [
+        [
+          "What should a formulation model predict first?",
+          "Choose one measurable outcome that directly informs a decision. For tablet screening, that might be the percentage dissolved at a specified time."
+        ],
+        [
+          "Why use a median as a baseline?",
+          "It minimizes the sum of absolute errors among constant predictions on the training data and gives a simple reference for comparison."
+        ],
+        [
+          "Can tablet hardness be a model input?",
+          "Yes, when it is already measured at the point of use. It would be unavailable when screening recipes before tablets exist."
+        ],
+        [
+          "Does a smaller error guarantee better selection?",
+          "No. Examine whether the model ranks the relevant candidates correctly and how uncertain those rankings are."
+        ]
+      ],
+      "refs": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "slug": "excipient-compatibility",
+      "title": "How can AI help screen drug–excipient compatibility?",
+      "summary": "A compatibility score can help prioritize scarce laboratory time if the evidence behind each label is clear.",
+      "sections": [
+        [
+          "Ask what “compatible” meant in the source",
+          "Imagine two reports about the same drug and filler. One reports no detectable change over a brief observation period. The other reports a new impurity after prolonged storage. Both observations can be accurate. Collapsing them into one yes-or-no label loses the conditions that could explain the difference."
+        ],
+        [
+          "Compare the reasons behind two predictions",
+          "A literature-based system such as PharmDE can point to earlier reports of interactions. A statistical model can also draw on molecular descriptors to estimate risk for a less familiar pair. If these approaches disagree, inspect the underlying evidence for the exact material grade, manufacturing context and endpoint under consideration."
+        ],
+        [
+          "Count the missed risks",
+          "In one published validation exercise, a machine learning model identified ten of twelve incompatible cases. That leaves two missed cases even in a promising result. A reviewer would want to know what those two examples had in common and how often that circumstance occurs in the intended application."
+        ]
+      ],
+      "faq": [
+        [
+          "Is a missing compatibility report a negative result?",
+          "No. It indicates a gap in the available evidence. Document it separately from an observed absence of interaction."
+        ],
+        [
+          "Why can excipient grade matter?",
+          "Grades can differ in physical properties or trace constituents that a generic ingredient name does not capture."
+        ],
+        [
+          "Why inspect false negatives?",
+          "A missed incompatibility can lead a team to underestimate the need for additional investigation."
+        ],
+        [
+          "Can a model clear an excipient for use?",
+          "A screening score alone cannot establish suitability. Product-specific evidence and expert assessment are still needed."
+        ]
+      ],
+      "refs": [
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "slug": "predicting-dissolution-profiles",
+      "title": "How can a model predict an entire dissolution curve?",
+      "summary": "Two formulations can reach the same final value along different paths. A profile model needs to capture when those paths diverge.",
+      "sections": [
+        [
+          "Look for the difference that matters",
+          "Consider two hypothetical tablets that both reach 90% dissolved at the final observation. At an earlier time one has reached 25% and the other 50%. A model trained only on the final result has no incentive to distinguish their early behavior. The relevant time window belongs in the question from the start."
+        ],
+        [
+          "Choose what the model will learn",
+          "One approach learns dissolution values at a series of sampling times. Another estimates parameters of a mathematical release equation and reconstructs the profile. A study of directly compressed tablets compared both approaches. The equation can provide a compact summary, although an unsuitable curve shape can obscure a delay or change in slope."
+        ],
+        [
+          "Read the errors in time order",
+          "Plot observed values beside predictions for each held-out formulation. Then examine the signed residual at every sampling time. Positive residuals early and negative residuals later mean the model first underestimates and then overestimates dissolution. One average signed error across all sampling times could hide both failures through cancellation."
+        ]
+      ],
+      "faq": [
+        [
+          "How is a profile different from a single endpoint?",
+          "A profile retains a series of measurements, so it can show when release accelerates, slows or approaches a plateau."
+        ],
+        [
+          "Why keep a full curve together during evaluation?",
+          "Points from one curve share a formulation and test conditions. Splitting those points across training and testing can overstate performance on new formulations."
+        ],
+        [
+          "What does a kinetic parameter represent?",
+          "It summarizes one aspect of a specified mathematical model. Its physical interpretation depends on the assumptions behind that model."
+        ],
+        [
+          "Can a predicted dissolution curve establish absorption in people?",
+          "No. Linking laboratory dissolution to exposure in people requires separate evidence for the product and intended use."
+        ]
+      ],
+      "refs": [
+        1,
+        6,
+        12
+      ]
+    },
+    {
+      "slug": "digital-twins",
+      "title": "What makes a tablet simulation a digital twin?",
+      "summary": "To evaluate a digital twin, trace which measurements connect the virtual tablet to a physical system and how often that connection updates.",
+      "sections": [
+        [
+          "Identify the physical counterpart",
+          "A digital representation can describe a single tablet, the vessel around it or an entire manufacturing line. Those boundaries determine what data belong in the model. For a dissolution study, the vessel geometry and local flow may matter just as much as the tablet properties when interpreting the predicted curve."
+        ],
+        [
+          "Trace the connection to measurements",
+          "NIST emphasizes synchronization between a twin and its physical counterpart. In pharmaceutical research, the term also appears in studies that use previously measured data to simulate alternative conditions. Ask which observations update the model, whether that happens during operation and how the system responds when a measurement is missing."
+        ],
+        [
+          "Challenge a prediction outside the calibration set",
+          "A published study simulated tablets in a small paddle apparatus and a model of the colon. Suppose a simulation reproduces one measured profile. A more demanding test asks whether it anticipates a change in the profile under a different, independently observed flow condition. Agreement at one setting leaves that question open."
+        ]
+      ],
+      "faq": [
+        [
+          "Does every digital twin require machine learning?",
+          "No. Physical equations can drive a twin, and some systems combine them with statistical models."
+        ],
+        [
+          "What does a manufacturing twin represent?",
+          "It may represent connected operations such as feeding, blending and compression, with predictions for material flow and product properties."
+        ],
+        [
+          "Why record the update frequency?",
+          "A delayed observation may describe an earlier process state. The timing determines which decisions the model can support."
+        ],
+        [
+          "What can a disconnected simulation still do?",
+          "It can compare hypothetical scenarios and identify which assumptions most influence the result. Its conclusions remain conditional on those assumptions."
+        ]
+      ],
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "slug": "lipid-mixture-prediction",
+      "title": "What can a model predict about a lipid mixture?",
+      "summary": "A map of lipid phases and a prediction of membrane stiffness answer different questions about the same material.",
+      "sections": [
+        [
+          "Read a composition map",
+          "A three-component lipid mixture can be represented by a point inside a triangle. Each corner stands for a pure component and each edge represents two components. At a fixed temperature, researchers can label measured points by the phases observed. A classifier can then estimate the phase behavior of nearby compositions."
+        ],
+        [
+          "Notice where the map becomes uncertain",
+          "Imagine two measured points with different phase labels and a wide gap between them. Many possible boundaries could separate the observations. A smoothly drawn line gives little indication of that uncertainty. Showing the original points alongside the estimated regions lets readers see where the evidence becomes sparse."
+        ],
+        [
+          "Match the claim to the measurement",
+          "Membrane elasticity requires evidence about how a membrane responds to deformation. In work coauthored by Fathima T. Doole, researchers examined cholesterol and membrane mechanics across length scales. A phase label alone cannot establish a bending modulus. A numerical stiffness prediction needs an explicit reference measurement and a clearly identified scale."
+        ]
+      ],
+      "faq": [
+        [
+          "Why do lipid fractions sum to one?",
+          "Each fraction represents part of the same total. For three components, specifying two fractions fixes the third."
+        ],
+        [
+          "What is a phase boundary?",
+          "It separates regions of a phase diagram with different equilibrium phase behavior under the stated conditions."
+        ],
+        [
+          "Why include temperature with composition?",
+          "A change in temperature can change the phases present even when the proportions of the components stay fixed."
+        ],
+        [
+          "Can a lipid phase map predict the performance of a finished product?",
+          "A phase map describes specified physical conditions. Product performance requires separate measurements relevant to that product."
+        ]
+      ],
+      "refs": [
+        10,
+        11
+      ]
+    },
+    {
+      "slug": "formulation-model-validation",
+      "title": "Will a formulation model work on the next batch?",
+      "summary": "A credible test keeps related observations together and reflects the kind of new material the model will encounter.",
+      "sections": [
+        [
+          "Count batches before rows",
+          "Suppose a spreadsheet has 120 observations from twelve batches, with ten readings per batch. A random split of rows can place readings from the same batch on both sides of the evaluation. The model may recognize a familiar batch while the team believes it has tested a new one."
+        ],
+        [
+          "Decide what must stay together",
+          "For a future batch of a known formulation, group observations by batch. For an entirely new formulation, hold out every batch sharing that recipe. Fit preprocessing steps such as scaling inside each training fold. Otherwise, the measurements used to evaluate the model can influence the transformation applied to training examples."
+        ],
+        [
+          "Make the limits visible",
+          "An independent evaluation might show acceptable average performance while exposing a large bias for a new material supplier. Report the error for that supplier separately, along with the number of independent batches available. If the evidence rests on a single batch, the team cannot yet distinguish supplier effects from ordinary batch variation."
+        ]
+      ],
+      "faq": [
+        [
+          "What is a fold in cross-validation?",
+          "A fold is a subset reserved for evaluation in one round while the model learns from the other subsets."
+        ],
+        [
+          "Can a batch identifier leak information?",
+          "Yes. An identifier can encode timing or source information that accidentally reveals the outcome or makes related observations easy to recognize."
+        ],
+        [
+          "When does a test set lose its independence?",
+          "Repeatedly choosing settings based on test results makes those results part of model development. Reserve fresh evidence for a final check."
+        ],
+        [
+          "What should a validation report disclose?",
+          "Include the intended decision, independent sample count, split rules, comparison model, error measures and circumstances where evidence is weak."
+        ]
+      ],
+      "refs": [
+        0,
+        12,
+        13,
+        14
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {hubs,terms,answers,glossary} from '../lib/guides';
 import {route,articles} from '../lib/content';
 import {data} from '../lib/discovery';
 import {profiles,spotlight,documents} from '../lib/identity';
@@ -26,7 +27,9 @@ export function GET({params,site}){
   publications:join(['This index includes journal papers, conference contributions, book chapters and thesis work. Check the original publication for the complete author list.',link('Google Scholar',profiles['Google Scholar'])+' · '+snapshot.date+' snapshot · '+snapshot.citations+' citations · h-index '+snapshot.hIndex+' · i10-index '+snapshot.i10Index,list(papers.map(p=>link(p.title,p.url)+' — '+p.venue+' ('+p.year+')'))]),
   projects:join(['These interactive concepts use illustrative data. Experimental findings are documented separately in '+related('Research','research')+'.',...Object.entries(projects).map(([id,[title,question,desc]])=>'### '+related(title,'projects/'+id)+'\n\n'+question+' '+desc)]),
   awards:join(['### Awards, nominations and recognition',list(awards.map(record)),'### Travel funding',list(grants.map(record)),'### Training',list(courses.map(([kind,name,provider])=>name+' — '+provider+' ('+kind+')')),link('Recognition and training','about/#recognition')]),
-  faq:join(questions.map(([q,,a,target,label])=>'### '+q+'\n\n'+a+'\n\n'+related(label,target)))
+  guides:join(hubs.flatMap(h=>['### '+related(h.name,h.path),h.intro,...h.articles.map(a=>join(['#### '+related(a.title,a.path),a.summary,...a.sections.map(([heading,body])=>'**'+heading+'** '+body),list(a.refs.map(i=>link(h.sources[i][0],h.sources[i][1])))]))])),
+  glossary:join([related('Browse the glossary',glossary),...terms.map(t=>'**'+t.name+'** — '+t.meaning)]),
+  faq:join([...questions,...answers].map(([q,,a,target,label])=>'### '+q+'\n\n'+a+'\n\n'+related(label,target)))
  };
  const header='# Fathima Doole, PhD';
  const names=Object.entries(documents);

@@ -1,4 +1,5 @@
 ---
+import {hubs,glossary,terms} from '../lib/guides';
 import {route,upload,articles} from '../lib/content';
 import {profiles,spotlight,documents} from '../lib/identity';
 import {data} from '../lib/discovery';
@@ -23,12 +24,18 @@ const person={
  mainEntityOfPage:{'@id':url('about')+'#page'}
 };
 const profile=active==='about',webId=url()+'#website';
-const kind=article||project?'WebPage':profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
+const hub=hubs.find(h=>canonical.startsWith(url(h.path)));
+const lesson=hub?.articles.find(a=>canonical===url(a.path));
+const lexicon=canonical===url(glossary);
+const by={'@id':person['@id']};
+const feature=article?.slug==='ai-agents-in-pharma';
+const extra=lesson?{'@type':'Article',headline:title,description,author:by,url:canonical,mainEntityOfPage:canonical,articleSection:hub.name,citation:lesson.refs.map(i=>hub.sources[i][1])}:hub?{'@type':'ItemList',itemListElement:hub.articles.map((a,i)=>({'@type':'ListItem',position:i+1,name:a.title,url:url(a.path)}))}:lexicon?{'@type':'DefinedTermSet',name:title,url:canonical,hasDefinedTerm:terms.map(t=>({'@type':'DefinedTerm',name:t.name,description:t.meaning,url:canonical+'#term-'+t.id}))}:undefined;
+const kind=lesson?'WebPage':article||project?'WebPage':profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
 const list=active==='publications'?records:canonical===url('blogs')?articles.map(a=>({title:a.title,url:url('blogs/'+a.slug)})):null;
-const primary=article?{'@type':'BlogPosting',headline:article.title,description:article.summary,datePublished:article.date,image,author:{'@id':person['@id']},mainEntityOfPage:canonical,url:canonical}:profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
-const parent=article||study||project;
+const primary=article?{'@type':'BlogPosting',headline:article.title,...(feature?{citation:['https://cloud.google.com/resources/content/ai-agent-trends-2026','https://doi.org/10.1208/s12248-026-01291-2'],video:{'@type':'VideoObject',name:'Two dissolution vessels',description:article.coverAlt,uploadDate:article.date,thumbnailUrl:image,contentUrl:new URL(route()+'uploads/blog/agents.mp4',site).href,duration:'PT5S'}}:{}),description:article.summary,datePublished:article.date,image,author:{'@id':person['@id']},mainEntityOfPage:canonical,url:canonical}:profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
+const parent=article||study||project||hub||lexicon;
 const crumbs=active && active!=='missing' ? {'@type':'BreadcrumbList','@id':canonical+'#breadcrumbs',itemListElement:[
- ['Home',url()],...(parent?[[active==='blogs'?'Blog':active[0].toUpperCase()+active.slice(1),url(active)]]:[]),[title,canonical]
+ ['Home',url()],...(parent?[[active==='blogs'?'Blog':lexicon?'Learning Hub':active[0].toUpperCase()+active.slice(1),url(active)]]:[]),...(lesson?[[hub.name,url(hub.path)]]:[]),[title,canonical]
 ].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}:null;
 const work=project?{'@type':'CreativeWork','@id':canonical+'#project',name:title,description,url:canonical,image,creator:{'@id':person['@id']}}:null;
 const graph=[
@@ -36,7 +43,7 @@ const graph=[
  {'@type':'WebSite','@id':webId,name:'Fathima Doole, PhD',url:url(),publisher:{'@id':person['@id']}},
  ...profile?[]:[person],
  {'@type':kind,'@id':canonical+'#page',url:canonical,name:heading,description:summary,inLanguage:'en',isPartOf:{'@id':webId},
- breadcrumb:crumbs?{'@id':crumbs['@id']}:undefined,mainEntity:work||primary,about:study?{'@type':'ScholarlyArticle','@id':'https://doi.org/'+study.doi,headline:study.paper,name:study.paper,sameAs:'https://pubmed.ncbi.nlm.nih.gov/'+study.pmid+'/',author:{'@id':person['@id']},url:'https://doi.org/'+study.doi,identifier:study.doi,datePublished:study.date,isPartOf:{'@type':'Periodical',name:study.venue}}:{'@id':person['@id']}}
+ breadcrumb:crumbs?{'@id':crumbs['@id']}:undefined,mainEntity:extra||work||primary,about:study?{'@type':'ScholarlyArticle','@id':'https://doi.org/'+study.doi,headline:study.paper,name:study.paper,sameAs:'https://pubmed.ncbi.nlm.nih.gov/'+study.pmid+'/',author:{'@id':person['@id']},url:'https://doi.org/'+study.doi,identifier:study.doi,datePublished:study.date,isPartOf:{'@type':'Periodical',name:study.venue}}:{'@id':person['@id']}}
 ];
 ---
 <title>{heading}</title><meta name="description" content={summary}/>
@@ -50,7 +57,7 @@ const graph=[
 {active===''&&Object.entries(documents).map(([id,label])=><link rel="related" type="text/markdown" href={route()+id+'.md'} title={label}/>)}
 <link rel="canonical"  href={canonical}/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
-<meta property="og:type" content={article?'article':profile?'profile':'website'}/>
+<meta property="og:type" content={article||lesson?'article':profile?'profile':'website'}/>
 <meta property="og:title" content={heading}/><meta property="og:description" content={summary}/>
 <meta property="og:url" content={canonical}/><meta property="og:site_name" content="Fathima Doole, PhD"/>
 <meta property="og:image" content={image}/><meta property="og:image:alt" content={project?title:article?.coverAlt||home.photoAlt}/>

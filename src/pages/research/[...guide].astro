@@ -1,0 +1,36 @@
+---
+import Site from '../../layouts/Site.astro'
+import Byline from '../../components/Byline.astro'
+import Diagram from '../../components/Diagram.astro'
+import {route} from '../../lib/content'
+import {hubs,glossary} from '../../lib/guides'
+export function getStaticPaths(){
+ return hubs.flatMap(h=>[undefined,...h.articles].map(a=>({params:{guide:a?h.slug+'/'+a.slug:h.slug},props:{h,a}})))
+}
+const {h,a}=Astro.props
+const next=h.articles[(h.articles.indexOf(a)+1)%h.articles.length]
+---
+<Site active="research" title={a?.title||h.name} description={a?.summary||h.intro}>
+<article class="inside briefing guide-body">
+<a href={route(a?h.path:'research')}>← {a?h.name:'Research'}</a>
+<small>{a?'Scientific guide · '+(h.articles.indexOf(a)+1)+' of 6':'Research area · Six guides'}</small>
+<h1>{a?.title||h.name}</h1><p>{a?.summary||h.intro}</p>
+{a?<Fragment>
+{a.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}
+<h2>Questions about this topic</h2>
+{a.faq.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}
+<h2>Sources</h2>
+{a.refs.map(i=><a class="row" href={h.sources[i][1]}>{h.sources[i][0]} ↗</a>)}
+<aside class="glass"><small>Read next</small><a href={route(next.path)}><h2>{next.title} →</h2></a></aside>
+</Fragment>:<Fragment>
+<Diagram topic={h.art}/>
+<h2>Explore the evidence</h2>
+{h.articles.map((g,i)=><a class="glass lesson" href={route(g.path)}><small>Guide 0{i+1}</small><h2>{g.title} →</h2><p>{g.summary}</p></a>)}
+</Fragment>}
+<div class="actions"><a href={route(glossary)+'#'+h.slug}>Glossary →</a><a href={route(h.related)}>{h.label} →</a></div>
+<Byline/>
+</article></Site>
+<style>
+.guide-body{overflow-wrap:anywhere}.guide-body .lesson{display:block;margin:1.2em 0;padding:1.5em}.lesson h2{margin:.45em 0;color:white;font-size:1.25em}.lesson small,.lesson p{margin:0}.lesson:hover{border-color:var(--ice)}
+details{border-bottom:var(--edge);padding:1em 0}summary{cursor:pointer;font-weight:600}details p{margin:.8em 0 0}.guide-body .row{display:block;margin:.7em 0;padding:.9em 1em}.guide-body .actions{margin-top:2em}
+</style>

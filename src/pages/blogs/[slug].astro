@@ -1,4 +1,6 @@
 ---
+import Byline from "../../components/Byline.astro";
+import PharmaAgents from "../../components/PharmaAgents.astro";
 import Site from '../../layouts/Site.astro';
 import {articles,route,upload,formatDate} from '../../lib/content';
 export function getStaticPaths(){return articles.map(a=>({params:{slug:a.slug},props:{article:a}}));}
@@ -12,9 +14,10 @@ const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
   <small>Fathima Doole · {formatDate(a.date)}</small>
   <h1>{a.title}</h1>
   <p class="lead">{a.summary}</p>
-  {upload(a.cover)&&<img src={upload(a.cover)} width="1280" height="720" alt={a.coverAlt||a.title}/>}
+  {a.slug==='ai-agents-in-pharma'?<PharmaAgents/>:upload(a.cover)&&<img src={upload(a.cover)} width="1280" height="720" alt={a.coverAlt||a.title}/>}
   {(a.body||'').split(/\n\n+/).map(paragraph=><p>{paragraph}</p>)}
   {original&&<a class="pill primary original" href={original} target="_blank" rel="noopener noreferrer">Read more on LinkedIn <span aria-hidden="true">↗</span></a>}
+  <Byline/>
   {next.slug!==a.slug&&<a class="next" href={route('blogs/'+next.slug)}><small>Read next</small>{next.title} →</a>}
 </article>
 </Site>

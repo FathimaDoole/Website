@@ -1,4 +1,5 @@
 ---
+import Byline from "../../components/Byline.astro";
 import Site from '../../layouts/Site.astro';
 import briefs from '../../content/briefs.json';
 import {route} from '../../lib/content';
@@ -19,4 +20,4 @@ const {b}=Astro.props;
 <a class="pill" href={'https://pubmed.ncbi.nlm.nih.gov/'+b.pmid+'/'}>PubMed</a></div>
 <p>DOI {b.doi}</p></aside>
 <div class="actions"><a href={route('publications')}>All publications →</a><a href={route('contact')}>Discuss research →</a></div>
-</article></Site>
+<Byline/></article></Site>

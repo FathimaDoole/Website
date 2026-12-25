@@ -1,0 +1,38 @@
+---
+const {topic}=Astro.props
+const examples={
+ membraneiq:['Membrane bending','Lower curvature','Higher curvature','For the same wavelength, a larger displacement creates a sharper bend. The two rows of circles represent the two leaflets.'],
+ chromaiq:['Peak separation','Closer peaks','Wider separation','The separation between peak centers increases while the widths stay fixed. The dip between the signals becomes easier to distinguish.'],
+ 'materialiq-connect':['Testing a prediction','Close prediction','Larger error','The solid trace represents measurements. The dashed line shows a hypothetical prediction. Compare the gap at the same time point.'],
+ spectraiq:['Cumulative release','Early burst','Delayed rise','Two samples can reach a similar final amount after releasing very different fractions early in the test.']
+}
+const [title,low,high,caption]=examples[topic]
+const xs=Array.from({length:161},(_,i)=>i/160)
+const path=fn=>xs.map((x,i)=>(i?'L':'M')+(28+368*x).toFixed(1)+' '+(146-117*fn(x)).toFixed(2)).join(' ')
+---
+<figure class="glass plot">
+<strong>{title}</strong>
+{[0,1].map(k=><svg hidden={!!k} viewBox="0 0 420 181" role="img" aria-label={title+' · '+(k?high:low)} fill="none">
+{topic==='membraneiq'?[1,-1].map(side=>Array.from({length:28},(_,i)=>{
+ const x=21+14*i,y=88+(k?37:12)*Math.sin(i*Math.PI*2/27);
+ return <g><path stroke="#74bfec" d={'M'+x+' '+(y+side*25)+'v'+(-side*22)}/><circle cx={x} cy={y+side*25} r="5.8" fill={side===1?'#b7a2ff':'#72e8fb'}/></g>
+})):<Fragment>
+<path d="M28 16V146H398 M28 86H398 M28 26H398" stroke="#82acce" opacity=".35"/>
+<path stroke="#72e8ff" stroke-width="3" d={path(x=>topic==='chromaiq'?.76*Math.exp(-(((x-.36)/.10)**2))+.61*Math.exp(-(((x-(k?.69:.51))/.10)**2)):topic==='spectraiq'&&k?.94*x**3/(.14+x**3):.84*(1-Math.exp(-5*x)))}/>
+{topic==='materialiq-connect'&&<path stroke="#d2b6ff" stroke-dasharray="5 4" stroke-width="3" d={path(x=>.84*(1-Math.exp(-(k?1.8:4.2)*x)))}/>}
+<g font-size="11" fill="#cee5ff"><text x="34" y="16">{topic==='chromaiq'?'Signal':'Fraction released'}</text><text x="324" y="166">{topic==='chromaiq'?'Retention time':'Time →'}</text></g></Fragment>}
+</svg>)}
+<div>{[low,high].map((label,i)=><button class="pill" aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+<figcaption>Concept diagram · {caption}</figcaption></figure>
+<script is:inline>
+document.querySelectorAll('.plot').forEach(fig=>{
+ const buttons=fig.querySelectorAll('button');
+ buttons.forEach((b,i)=>b.onclick=()=>buttons.forEach((c,j)=>{
+  c.setAttribute('aria-pressed',String(i===j));
+  fig.querySelectorAll('svg')[j].toggleAttribute('hidden',i!==j)
+ }))
+})
+</script>
+<style>
+.plot{margin:2em 0;padding:1.35em}.plot svg{display:block;width:100%;height:auto;margin:.7em auto}.plot [hidden]{display:none}.plot div{display:flex;flex-wrap:wrap;gap:.65em}.plot button{cursor:pointer;white-space:normal}.plot button[aria-pressed=true]{background:var(--ice);color:#06203a}.plot figcaption{margin-top:1.4em;font-size:.89em;color:var(--silver)}
+</style>

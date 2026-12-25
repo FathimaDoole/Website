@@ -1,0 +1,30 @@
+---
+import Site from '../../layouts/Site.astro'
+import {route} from '../../lib/content'
+import {hubs,terms} from '../../lib/guides'
+---
+<Site active="learning-hub" title="Scientific glossary" description="Search 100 definitions across lipid membranes, pharmaceutical analysis, machine learning and injectable drug release.">
+<article class="inside briefing glossary">
+<a href={route('learning-hub')}>← Learning Hub</a>
+<h1>Scientific glossary</h1>
+<label for="term">Find a term or search its definition</label>
+<input id="term" type="search" placeholder="Try HPLC, order parameter or PLGA"/>
+<p aria-live="polite" id="matches">100 terms</p>
+{hubs.map(h=><section id={h.slug}><h2><a href={route(h.path)}>{h.name} →</a></h2><dl>{terms.filter(t=>t.h===h).map(t=><div id={'term-'+t.id}><dt>{t.name}</dt><dd>{t.meaning}</dd></div>)}</dl></section>)}
+</article></Site>
+<script is:inline>
+const field=document.getElementById('term');
+field.addEventListener('input',()=>{
+ let n=0;
+ for(const group of document.querySelectorAll('.glossary section')){
+  const before=n;
+  for(const row of group.querySelectorAll('dl div')){
+   row.hidden=!row.textContent.toLowerCase().includes(field.value.trim().toLowerCase());
+   if(!row.hidden)n++;
+  }
+  group.hidden=n===before;
+ }
+ document.getElementById('matches').textContent=n?n+' matching term'+(n===1?'':'s'):'No results. Try a shorter phrase.';
+});
+</script>
+<style>.glossary input{width:100%;display:block;margin:.8em 0;padding:1em;color:white;font:inherit}.glossary section,.glossary dl div{scroll-margin-top:8em;overflow-wrap:anywhere}.glossary dd{color:var(--silver)}.glossary [hidden]{display:none}</style>

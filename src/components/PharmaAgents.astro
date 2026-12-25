@@ -1,0 +1,83 @@
+---
+import {route} from '../lib/content'
+const report='https://cloud.google.com/resources/content/ai-agent-trends-2026';
+const bars=[['Customer service',49],['Security operations',46],['Technical support',45],['Product innovation',43]];
+---
+<div class="feature">
+<p>Imagine opening a dissolution report on Monday morning. At 30 minutes, one batch has released 82% of the drug and the other has released 68%. Someone has circled the difference in red.</p>
+<p>My first question would be a small one. When did the clock start?</p>
+<p>If one file records the time the tablet entered the vessel and another records the time the autosampler started, we may be comparing two different moments. I’d check the timestamps before asking anyone to change the formulation.</p>
+<figure>
+<video controls playsinline muted preload="none" poster={route()+'uploads/blog/agents.webp'} aria-label="Five-second silent illustration of two dissolution vessels and diverging data traces" src={route()+'uploads/blog/agents.mp4'}></video>
+<figcaption>Two release profiles, one question. This five-second illustration and the numbers above are hypothetical.</figcaption>
+</figure>
+<h2>What would I ask an AI agent to do?</h2>
+<p>Find the approved method in effect for each run. Match the vessel and sample IDs to the instrument files. Show the recorded sampling times, the dilution calculations and the original chromatograms side by side. Give me a link to each source. If the sample log is missing, leave that box empty.</p>
+<p>That last instruction matters. A scientist can investigate a blank. A plausible time filled in by a model might go unnoticed.</p>
+<p>In our <a href={route('research/tablet-dissolution')}>work on immediate-release midodrine tablets</a>, we looked at both disintegration and dissolution as the viscosity of the medium changed. You can watch a tablet fall apart and still have a question about how much drug has dissolved. I’d want the agent to preserve that distinction when it pulls results from two different reports.</p>
+<h2>What Google Cloud’s numbers tell us</h2>
+<p>Google Cloud drew on interviews, customer examples and a 2025 survey of 3,466 enterprise decision-makers for its <a href={report}>AI agent trends 2026</a> report. Among executives in organizations using generative AI, 52% reported agents in production. How many pharmaceutical laboratories have a validated agent reviewing dissolution data? The survey doesn’t tell us.</p>
+<figure class="glass panel">
+<small>Survey · Selected uses of AI agents</small>
+{bars.map(([label,value])=><div class="bar">{label}<b>{value}%</b><div><i style={'width:'+value+'%'}></i></div></div>)}
+<figcaption>Source · Google Cloud, pp. 2, 7 and 32. Base of 1,814 executives at organizations using agentic AI. Bars span 0–100%. Categories can overlap. These are cross-industry responses.</figcaption>
+</figure>
+<p>The number I’d be careful with is 88%. On page 16, that’s the share of 460 early adopters reporting a positive return on at least one generative AI use case. It tells me very little about how much time a second analyst will spend checking a generated report.</p>
+<figure class="source"><a href={report}><img loading="lazy" width="678" height="960" src={route()+'uploads/blog/trends.webp'} alt="Google Cloud AI agent trends 2026 report cover"/></a>
+<figcaption>Google Cloud · <cite>AI agent trends 2026</cite>. Cover reproduced from the report. <a href={report}>Read the original report ↗</a></figcaption></figure>
+<h2>Where I’d start in Big Pharma</h2>
+<p>One example in the report comes close to daily life in a pharmaceutical company. Elanco, an animal health company, used AI to compare information across more than 2,500 policy and procedure documents per manufacturing site. Google describes up to $1.3 million in potential productivity impact at large sites. That figure describes an exposure. It would be a mistake to enter it as realized savings in a project budget.</p>
+<figure><img loading="lazy" style="width:100%;height:auto;border-radius:12px" width="1080" height="608" src={route()+'uploads/blog/revisions.webp'} alt="A highlighted peak in two sets of laboratory records."/><figcaption>Illustration of a record comparison. The traces are simulated.</figcaption></figure>
+<p>Think about a method transfer. Two sites both have a file called “final.” One includes a revised filtration step. Can an agent identify the revision, its effective date and which samples it affects? That’s a question I can give to two people independently and check against their answers.</p>
+<figure class="glass panel"><small>Proposed workflow · Read-only access</small>
+<ol>{[['Retrieve','Match the batch, instrument file and effective method.'],['Compare','Align time points, units and sample preparation records.'],['Flag','Link each discrepancy to its source. Escalate missing records.'],['Review','An analyst checks the evidence and documents the next step.']].map(([name,desc])=><li><strong>{name}</strong> {desc}</li>)}</ol>
+<figcaption>The agent stops before a change to a record, a repeat test or a batch decision. Those follow the site’s approved procedures.</figcaption></figure>
+<h2>Five trends, five decisions for pharmaceutical teams</h2>
+<p><strong>Individual work.</strong> Give a scientist a way to retrieve the chromatogram behind a reported value. Measure how often the link lands on the correct injection.</p>
+<p><strong>Connected workflows.</strong> A formulation team needs the batch history. Analytical development needs the raw signal. Quality assurance needs the approved version. Start with one batch identifier that all three can trace across systems.</p>
+<p><strong>Customer support.</strong> If a caller reports a product problem, preserve the caller’s words and route the case to trained staff under the applicable safety and complaint procedures. A summary that drops a symptom can change the meaning of a call.</p>
+<p><strong>Security.</strong> Limit the agent to the records its user may see. A scientist working with one partner’s formulation should never receive a comparison with another partner’s confidential batch.</p>
+<p><strong>Training.</strong> Give trainees a deliberately mismatched method revision in a practice dataset. Ask them to find it, explain the consequence and show where they would stop the review.</p>
+<h2>How much time could a team actually save?</h2>
+<p>Suppose a team reviews 40 comparisons each month. Gathering the records takes 45 minutes per comparison. With an agent, retrieval takes 10 minutes. How long does it take to verify the result and correct errors?</p>
+<figure class="glass panel">
+<small>Illustrative forecast · 40 reviews per month</small>
+<label for="check-time">Checking and corrections per review</label>
+<input id="check-time" type="range" min="0" max="50" value="20" step="5"/>
+<output id="forecast" for="check-time">20 minutes · 10 hours saved per month</output>
+<figcaption>40 × (45 − 10 − checking minutes) ÷ 60. At 35 minutes of checking, the time saving disappears. This scenario excludes setup, validation, maintenance and training costs.</figcaption>
+</figure>
+<p>In a pilot, I’d measure missed discrepancies and unsupported statements alongside review time. I’d use previously resolved cases, hide the outcomes and compare the agent-assisted review with a manual one. A missed critical discrepancy would be a reason to stop and investigate, even if the average review took half as long.</p>
+<h2>What I expect in 2027 and 2028</h2>
+<p>My prediction for 2027 is that pharmaceutical teams will find their first repeatable gains in retrieving records and comparing document versions. A useful sign would be fewer reviews sent back because a source is missing.</p>
+<p>By 2028, I expect more teams to test cross-site comparisons in analytical method transfer. That depends on whether the sites can agree on identifiers, units and version histories. If every comparison still needs a scientist to reconcile those details by hand, I’d revise that forecast.</p>
+<p>For a team considering agentic AI in drug development, I’d start with one question from last week’s lab meeting. Give the agent access to the minimum set of approved records. Then ask a colleague who wasn’t in the meeting to reproduce its answer.</p>
+<p>Would they find the same two curves? Would they start the clock at the same time?</p>
+<h2>Sources and further reading</h2>
+<ul>
+<li><a href={report}>Google Cloud · AI agent trends 2026</a> — pp. 2–9, 16–19, 25–30, 32–37 and 39–48. The forecasts above are my interpretation.</li>
+<li><a href="https://cloud.google.com/customers/elanco">Google Cloud · Elanco case study</a></li>
+<li><a href="https://www.fda.gov/about-fda/artificial-intelligence-drug-development/guiding-principles-good-ai-practice-drug-development">FDA and EMA · Guiding principles of good AI practice in drug development</a></li>
+<li><a href="https://doi.org/10.1208/s12248-026-01291-2">Doole et al. · Fluid viscosity and midodrine tablet dissolution</a></li>
+<li><a href={route('research/ai-pharmaceutical-formulation')}>AI in pharmaceutical formulation development →</a></li>
+</ul>
+<p><small>AI assisted with drafting and illustrations. The laboratory scenario and projections are illustrative.</small></p>
+</div>
+<script is:inline>
+const minutes=document.getElementById('check-time');
+minutes.oninput=()=>{
+ const hours=(35-minutes.value)*40/60;
+ document.getElementById('forecast').textContent=minutes.value+' minutes · '+(hours===0?'Break-even':Number(Math.abs(hours).toFixed(1))+' hours '+(hours>0?'saved':'added')+' per month');
+};
+</script>
+<style>
+.feature{line-height:1.75;color:#d5e4f4;overflow-wrap:anywhere}
+p,figure{margin:1.35em 0}h2{font-size:1.55em;line-height:1.24;color:white;margin-top:1.7em}
+video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#081935}
+.panel{padding:clamp(1em,4vw,2em)}figcaption{font-size:.85em;line-height:1.55;margin-top:1em}
+a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+.source{display:flex;align-items:center;gap:1.5em}.source img{width:7em;height:auto;border-radius:6px}
+.bar{margin:1em 0;font-size:.94em}.bar b{float:right}.bar div{background:#061936;height:10px;margin-top:.4em;border-radius:8px}
+i{display:block;background:linear-gradient(90deg,#5be1ff,#b598ff);height:100%;border-radius:8px}
+li{margin:.85em 0}ul,ol{padding-left:1.15em}ol{list-style:none;counter-reset:step;padding:0}ol li{counter-increment:step;position:relative;margin:0 0 0 1em;padding:0 0 1.4em 2em;border-left:2px solid var(--ice)}ol li::before{content:counter(step);position:absolute;left:-1em;top:0;width:2em;line-height:2em;text-align:center;border-radius:50%;background:var(--ice);color:#071935;font-weight:bold}ol li:last-child{border-color:transparent;padding-bottom:0}ol li:last-child::before{background:#c6afff}ol strong{display:block}strong,output{color:white}label,output,input{display:block;width:100%;margin-top:1em}input{accent-color:#8ceaff;padding:0}
+</style>

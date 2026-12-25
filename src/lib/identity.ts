@@ -12,5 +12,6 @@ export const documents = {
  profile:'Professional profile', expertise:'Analytical methods and expertise',
  research:'Study summaries and original sources', publications:'Publication and conference records',
  projects:'MaterialIQ and its six modules', awards:'Recognition, travel funding and training',
+ guides:'Scientific guides and references',glossary:'Scientific glossary',
  faq:'Questions and answers'
 };

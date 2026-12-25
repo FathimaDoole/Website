@@ -5,6 +5,7 @@ import profile from '../content/profile.json';
 import papers from '../content/scholar.json';
 import briefs from '../content/briefs.json';
 import shevoz from '../content/sections/shevoz.json';
+import {answers} from '../lib/guides';
 import {snapshot,methods,questions} from '../content/explore.json';
 const timeline=[
  ['2023','University of Arizona','PhD in Chemistry','I studied how antimicrobial peptides interact with lipid membranes.'],
@@ -59,7 +60,7 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <div><form hidden><label for="question">What would you like to know?</label><div class="query"><input type="search" id="question" placeholder="Try “What is MembraneIQ?”" maxlength="240"/><button class="pill primary">Ask →</button></div></form>
 <div id="suggestions" hidden></div>
 <p role="status" id="reply"></p>
-<div class="answers">{questions.map(([q,terms,answer,url,label])=><details data-terms={terms}><summary>{q}</summary><p>{answer}</p><a href={route(url)}>{label} →</a></details>)}</div>
+<div class="answers">{[...questions,...answers].map(([q,terms,answer,url,label])=><details data-terms={terms}><summary>{q}</summary><p>{answer}</p><a href={route(url)}>{label} →</a></details>)}</div>
 <button class="more" hidden>Show all questions</button></div>
 </section>
 <section class="chapter connect"><small>Research · Speaking · Mentorship</small><h2 data-edit>Let’s work together</h2><p data-edit>Have a formulation question, a research idea or an invitation to speak? Tell me what you have in mind.</p><a href={route('contact')} class="pill primary arrow">Get in Touch</a></section>

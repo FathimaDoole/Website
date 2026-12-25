@@ -1,0 +1,12 @@
+---
+import {route} from '../lib/content'
+import {profiles} from '../lib/identity'
+---
+<aside class="glass author-box">
+ <strong><a href={route('about')}>Fathima Doole, PhD</a></strong>
+ <p>Senior Scientist in pharmaceutical analytical development · Former ORISE fellow at the U.S. FDA. Research published as Fathima T. Doole.</p>
+ <div class="actions"><a href={route('publications')}>Publications →</a><a href={profiles['Google Scholar']}>Google Scholar ↗</a><a href={profiles.ResearchGate}>ResearchGate ↗</a></div>
+</aside>
+<style>
+.author-box{margin-top:2.2em;padding:1.6em;line-height:1.6}.author-box p{margin:.55em 0;color:var(--silver);font-size:.96em}.author-box a{color:var(--ice)}.author-box .actions{display:flex;flex-wrap:wrap;margin-top:1em;gap:.6em 1.4em;font-size:.9em}
+</style>

@@ -1,0 +1,372 @@
+{
+  "intro": "A cholesterol molecule sits between two lipid tails. How much can it change the way a whole membrane bends? Follow the evidence from a labeled bond in an NMR spectrum to the motion of a membrane patch.",
+  "terms": [
+    [
+      "Lipid bilayer",
+      "Two opposed layers of amphiphilic lipids with their hydrophobic tails facing inward."
+    ],
+    [
+      "Leaflet",
+      "One of the two molecular layers of a bilayer."
+    ],
+    [
+      "Headgroup",
+      "The polar region of a lipid exposed to the aqueous environment."
+    ],
+    [
+      "Acyl chain",
+      "A fatty acid residue that contributes to the membrane interior."
+    ],
+    [
+      "Unsaturation",
+      "The presence of carbon–carbon double bonds in a lipid chain."
+    ],
+    [
+      "Cholesterol",
+      "A sterol whose rigid rings influence packing in lipid membranes."
+    ],
+    [
+      "Vesicle",
+      "A closed membrane compartment enclosing an aqueous volume."
+    ],
+    [
+      "Membrane normal",
+      "A line perpendicular to the local membrane surface."
+    ],
+    [
+      "Chain order",
+      "The degree of orientational alignment of segments of a lipid tail."
+    ],
+    [
+      "Area per lipid",
+      "The surface area assigned to a lipid in one leaflet under a specified convention."
+    ],
+    [
+      "Bending rigidity",
+      "An elastic parameter governing the cost of curving a membrane."
+    ],
+    [
+      "Membrane tension",
+      "A mechanical quantity with units of force per length that penalizes excess area under tension."
+    ],
+    [
+      "Curvature",
+      "A measure of how quickly surface orientation changes with distance."
+    ],
+    [
+      "Undulation",
+      "A wave-like deviation of a membrane from its average shape."
+    ],
+    [
+      "Wave number",
+      "A spatial frequency equal to two pi divided by wavelength."
+    ],
+    [
+      "Mesoscopic scale",
+      "A scale intermediate between individual molecules and macroscopic samples."
+    ],
+    [
+      "Solid-state NMR",
+      "Nuclear magnetic resonance methods suited to systems where orientation-dependent interactions persist."
+    ],
+    [
+      "Deuterium",
+      "A stable hydrogen isotope with a neutron as well as a proton in its nucleus."
+    ],
+    [
+      "Quadrupolar splitting",
+      "The frequency separation arising from a nuclear quadrupole interacting with an electric field gradient."
+    ],
+    [
+      "Relaxation",
+      "Recovery or loss of nuclear magnetization following a perturbation."
+    ],
+    [
+      "Spectral assignment",
+      "Attribution of a signal to a molecular site or group of sites."
+    ],
+    [
+      "Order parameter",
+      "A quantity summarizing the alignment of a population relative to a reference."
+    ],
+    [
+      "Neutron spin echo",
+      "A scattering technique that uses neutron spin to probe dynamics over selected distances and times."
+    ],
+    [
+      "Hydration",
+      "The association of water with a material such as a lipid membrane."
+    ],
+    [
+      "Molecular dynamics",
+      "A computational method for following particle motion under a specified interaction model."
+    ]
+  ],
+  "articles": [
+    {
+      "slug": "cholesterol-and-stiffness",
+      "title": "Does cholesterol always stiffen a membrane?",
+      "summary": "A cholesterol molecule changes the packing of its neighbors. How that change appears in an experiment depends on the lipid chains and the scale at which the membrane moves.",
+      "refs": [
+        0,
+        1
+      ],
+      "sections": [
+        [
+          "Start with a pair of membranes",
+          "Imagine two fluid bilayers at the same temperature. One has a double bond in each lipid tail. The other has one saturated tail per lipid. Adding the same amount of cholesterol gives the neighboring chains different opportunities to pack against its rigid rings. Equal cholesterol fractions need not produce identical structures."
+        ],
+        [
+          "What would you measure?",
+          "A decrease in the average area available to a lipid tells us about packing. A rise in the energy required to curve the sheet tells us about bending. A membrane can also carry tension, which suppresses long waves. A flatter image alone cannot distinguish these effects."
+        ],
+        [
+          "A clue from the middle scale",
+          "Kumarage and colleagues found a common relationship between packing density and bending elasticity for the membranes they studied at intermediate length scales. That finding helps reconcile observations across different lipid mixtures. Applying the same relationship to a cell crowded with proteins requires independent evidence."
+        ]
+      ],
+      "faq": [
+        [
+          "Is cholesterol content enough to predict stiffness?",
+          "Include lipid composition, temperature and the measurement scale in the comparison."
+        ],
+        [
+          "What is a condensing effect?",
+          "The average area per molecule falls relative to a reference mixture with ideal mixing."
+        ],
+        [
+          "Does a flatter vesicle prove greater rigidity?",
+          "Tension or the way the vesicle is held could also reduce visible motion."
+        ],
+        [
+          "Can two mixtures follow the same trend?",
+          "Yes. Their measured packing can help explain their mechanics even with different chemical compositions."
+        ]
+      ]
+    },
+    {
+      "slug": "deuterium-nmr",
+      "title": "How does solid-state NMR reveal lipid chain order?",
+      "summary": "A deuterium spectrum can reveal which parts of a lipid chain tend to align with the membrane normal. The assignment of each signal matters.",
+      "refs": [
+        0,
+        1
+      ],
+      "sections": [
+        [
+          "Listen to one component",
+          "A mixture can contain several lipids with nearly identical tails. Labeling one lipid with deuterium lets a scientist follow that component against the background of its neighbors. The resulting profile describes the labeled population. A second species might respond differently to the very same change in composition."
+        ],
+        [
+          "Read the splitting",
+          "Deuterium has a quadrupole moment. In a fluid bilayer, motion averages much of its interaction with the local electric field gradient. The residual splitting carries information about average bond orientation. A comparison of splittings requires matching the orientation geometry and the spectral processing convention."
+        ],
+        [
+          "Keep the assignment visible",
+          "Suppose two signals overlap near the middle of a chain. An apparently smooth plot can hide the fact that their order was assumed. Keep the spectrum next to the profile, mark uncertain assignments and check whether exchanging them would change the interpretation."
+        ]
+      ],
+      "faq": [
+        [
+          "Why label a lipid?",
+          "A label can isolate the contribution of one molecular species in a mixture."
+        ],
+        [
+          "What does a larger splitting suggest?",
+          "Under matched geometry and coupling assumptions it suggests a larger magnitude of orientational order."
+        ],
+        [
+          "Does NMR show a single molecule?",
+          "The spectrum reflects a population of labeled sites averaged over motions and environments."
+        ],
+        [
+          "Can a peak represent multiple positions?",
+          "Yes. Similar local order can make two sites spectrally indistinguishable."
+        ]
+      ]
+    },
+    {
+      "slug": "lipid-order-parameters",
+      "title": "Reading a lipid order profile from head to tail",
+      "summary": "An order profile maps an average orientation along the chain. Its shape can tell you more than a single value averaged across all carbon positions.",
+      "refs": [
+        0,
+        1
+      ],
+      "sections": [
+        [
+          "Set the reference axis",
+          "Picture a line perpendicular to the local membrane surface. For a carbon–deuterium bond at angle θ to this line, the order parameter averages (3 cos² θ − 1) / 2. The average is taken over the bond orientations. Applying the formula to the mean angle generally gives a different answer."
+        ],
+        [
+          "Check the sign",
+          "Some authors show the magnitude of the order parameter. Others plot the negative of the signed value. A line that appears higher in one figure can represent the same physical measurement as a lower line in another. Check the vertical axis before comparing numbers."
+        ],
+        [
+          "Read local differences",
+          "Imagine two profiles that overlap near the headgroups and separate close to the chain ends. An average across the whole chain could obscure that distinction. Compare like positions on the same labeled chain, then ask whether the separation exceeds the variation across independently prepared samples."
+        ]
+      ],
+      "faq": [
+        [
+          "Can an order parameter be negative?",
+          "Yes. Orientations nearer perpendicular to the reference axis can give a negative value."
+        ],
+        [
+          "Does zero imply unrestricted motion?",
+          "Several distributions of angles can yield zero. A single average cannot identify the distribution."
+        ],
+        [
+          "Why might the chain end look different?",
+          "The terminal segment often samples more orientations than segments closer to the headgroup."
+        ],
+        [
+          "Is chain order a direct measure of viscosity?",
+          "No. Orientational averaging and resistance to flow describe different properties."
+        ]
+      ]
+    },
+    {
+      "slug": "bending-and-tension",
+      "title": "Why bending rigidity and tension can look alike",
+      "summary": "A vesicle can lose its visible ripples because it is under more tension or because bending costs more energy. Compare several wavelengths to tell the effects apart.",
+      "refs": [
+        1,
+        2,
+        3
+      ],
+      "sections": [
+        [
+          "Two ways to quiet a wave",
+          "Think of a broad shallow wave and a fine corrugation with the same amplitude. The fine corrugation curves sharply. A penalty for curvature therefore changes its energy particularly strongly. Tension also matters because a rippled patch contains extra area relative to the patch projected onto a flat plane."
+        ],
+        [
+          "Compare several wavelengths",
+          "In the simplest nearly flat membrane model, the energy terms for a mode scale with tension times wave number squared and bending rigidity times wave number to the fourth power. This difference helps explain why tension has a stronger relative influence on longer waves."
+        ],
+        [
+          "Recognize the limits",
+          "If a microscope captures only a narrow range of wavelengths, more than one combination of tension and rigidity may explain the observations. A useful report shows the fitted wavelength range and how the estimated rigidity changes when uncertain modes are excluded."
+        ]
+      ],
+      "faq": [
+        [
+          "What is a wave number?",
+          "It is two pi divided by wavelength, so shorter waves have higher wave numbers."
+        ],
+        [
+          "Can tension change without changing composition?",
+          "Yes. Stretching or constraining a membrane can alter its mechanical state."
+        ],
+        [
+          "What does bending rigidity measure?",
+          "It sets the energy cost of curvature within a chosen elastic model."
+        ],
+        [
+          "Does this model apply at every scale?",
+          "At molecular distances the continuous sheet approximation can break down."
+        ]
+      ]
+    },
+    {
+      "slug": "membrane-measurement-scales",
+      "title": "Why NMR and neutron spin echo can tell different stories",
+      "summary": "A bond can reorient while a patch of membrane bends. The same lipid mixture can therefore generate several complementary measurements of motion.",
+      "refs": [
+        0,
+        1
+      ],
+      "sections": [
+        [
+          "Start with the observable",
+          "A deuterium NMR spectrum reports orientational information for labeled sites. Relaxation measurements add sensitivity to motion. Neutron spin echo follows how correlations in a scattering signal decay over time at a selected wave number. Interpreting either measurement requires stating which molecular or collective motions contribute."
+        ],
+        [
+          "Match the samples first",
+          "Suppose the NMR sample is a stack of hydrated layers while the scattering measurement uses vesicles. Before attributing a difference to cholesterol, compare temperature, hydration, geometry and the composition of the measured membranes. Neighboring layers can constrain motions that a free vesicle can explore."
+        ],
+        [
+          "Follow the inference",
+          "A graph labeled bending rigidity may be several analytical steps away from the measured signal. Trace the model assumptions, solvent conditions and length scales used in each estimate. An apparent disagreement can reveal a missing motion or a mismatch in the quantities being compared."
+        ]
+      ],
+      "faq": [
+        [
+          "What does neutron spin echo follow?",
+          "It measures the time dependence of scattering correlations at a selected wave number."
+        ],
+        [
+          "Are NMR relaxation and chain order interchangeable?",
+          "No. Relaxation depends on the time scales of fluctuations, while order describes an orientational average."
+        ],
+        [
+          "Why record hydration?",
+          "Water content can influence spacing and the interactions between adjacent membranes."
+        ],
+        [
+          "Can I average estimates from different methods?",
+          "First establish that the estimates refer to the same physical quantity under compatible conditions."
+        ]
+      ]
+    },
+    {
+      "slug": "membrane-model-validation",
+      "title": "Can a model predict how a new lipid mixture bends?",
+      "summary": "Predicting the next membrane requires a clear definition of what counts as new. A fresh preparation and a different lipid chemistry test different capabilities.",
+      "refs": [
+        1,
+        2
+      ],
+      "sections": [
+        [
+          "Define the prediction",
+          "A model that estimates bending rigidity from measured chain order needs an NMR experiment before it can return an answer. A model that starts from composition alone has a harder job. State which measurements will actually be available when a formulation scientist needs to choose between candidates."
+        ],
+        [
+          "Hold out a whole mixture",
+          "Suppose each membrane has measurements at several temperatures. Splitting the rows at random can put nearly identical examples on both sides of a test. Reserve all rows for one composition together and compare the result with a simple estimate based on nearby compositions."
+        ],
+        [
+          "Keep a path back to the spectrum",
+          "An unusual prediction is easier to investigate when the record contains the original spectrum, assignments, temperature and uncertainty. This is a design goal for MembraneIQ. Establishing predictive performance would require testing on independent measurements and reporting where the model failed."
+        ]
+      ],
+      "faq": [
+        [
+          "What is a useful reference prediction?",
+          "A transparent estimate from a closely matched, previously measured mixture gives a benchmark."
+        ],
+        [
+          "Why group repeated preparations?",
+          "Highly related observations can make an evaluation look easier than the intended task."
+        ],
+        [
+          "Can a model trained on one lipid class cover another?",
+          "That claim needs independent measurements from the new class."
+        ],
+        [
+          "Is MembraneIQ a validated predictor?",
+          "The portfolio presents a development concept with illustrative examples. It makes no validated performance claim."
+        ]
+      ]
+    }
+  ],
+  "sources": [
+    [
+      "Doole et al. · Cholesterol stiffening of lipid membranes",
+      "https://doi.org/10.1007/s00232-022-00263-9"
+    ],
+    [
+      "Kumarage et al. · Cholesterol and membrane elasticity",
+      "https://doi.org/10.1038/s41467-025-62106-0"
+    ],
+    [
+      "Mechanical properties of lipid bilayers from molecular dynamics simulation",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4684433/"
+    ],
+    [
+      "Effect of membrane tension on DOPC bilayers",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3574165/"
+    ]
+  ]
+}

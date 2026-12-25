@@ -1,4 +1,5 @@
 ---
+import HubCards from "../components/HubCards.astro";
 import {profiles,spotlight,documents} from '../lib/identity';
 import ProfessionalCV from "../components/ProfessionalCV.astro";
 import ContactForm from "../components/ContactForm.astro";
@@ -51,6 +52,7 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   .blog-grid a:hover b{text-decoration:underline}
 </style>
  {['research','learning-hub'].includes(id)&&<div class="collection">{briefs.map(b=><a class="glass" href={route('research/'+b.slug)}><small>{b.label}</small><h2>{b.title}</h2><p>{b.answer}</p><b>Study summary & sources →</b></a>)}</div>}
+{['research','learning-hub','blogs'].includes(id)&&<HubCards/>}
 {id==='research'&&<section id="collaborators" aria-labelledby="collaborator-heading">
   <h2 id="collaborator-heading">Research Collaborators</h2>
   <div class="collection">

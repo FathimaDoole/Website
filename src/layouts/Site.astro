@@ -1,4 +1,5 @@
 ---
+import {guideRecords} from '../lib/guides';
 import Measurement from "../components/Measurement.astro";
 import modules from '../content/materialiq.json';
 import PortfolioFooter from '../components/PortfolioFooter.astro';
@@ -9,7 +10,7 @@ import {sections,route,articles} from '../lib/content';
 import studies from '../content/scholar.json';
 const {title,description=home.seo,study,active='missing'}=Astro.props;
 const nav=[['','Home'],['about','About'],['research','Research'],['projects','Projects'],['blogs','Blog'],['contact','Contact']];
-const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),...sections.map(s=>[s.title,route(s.slug),s.text]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MaterialIQ',route('projects/materialiq'),'Scientific instrument data and analysis'],...modules.map(m=>[m.title,route('projects/'+m.id),[m.area,...m.areas].join(' · ')])];
+const records=[...guideRecords,...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),...sections.map(s=>[s.title,route(s.slug),s.text]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MaterialIQ',route('projects/materialiq'),'Scientific instrument data and analysis'],...modules.map(m=>[m.title,route('projects/'+m.id),[m.area,...m.areas].join(' · ')])];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
