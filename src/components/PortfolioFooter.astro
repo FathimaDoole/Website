@@ -24,7 +24,7 @@ const groups=[
       <a href={path} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>:
       <a href={route(path)} aria-current={active===path?'page':undefined}>{label}</a>)}
   </div>)}
-  <div class="fine"><span>© {new Date().getFullYear()} Fathima Doole</span><a href="#main">Back to top ↑</a></div>
+  <div class="fine"><span>© {new Date().getFullYear()} Fathima Doole</span><button type="button" id="fd-privacy" hidden aria-controls="fd-choice">Privacy choices</button><a href="#main">Back to top ↑</a></div>
 </footer>
 <style>
 .portfolio-foot{position:relative;display:grid;grid-template-columns:2fr 1fr 1.05fr 1fr;gap:2em;padding:3em 1.6em .35em;align-items:start;justify-content:stretch;border:0;background:radial-gradient(ellipse at 0 0,#3069a226,transparent 58%);color:#c8d9eb;font-size:clamp(14px,1.1cqw,18px)}

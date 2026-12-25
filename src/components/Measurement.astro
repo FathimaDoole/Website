@@ -1,0 +1,79 @@
+<aside id="fd-choice" hidden aria-label="Analytics choices">
+  <strong>Help improve this portfolio</strong>
+  <p>With your permission, Google Analytics uses cookies to measure visits, referral sources and engagement. Change your choice in the footer anytime. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+  <div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow analytics</button></div>
+</aside>
+<style>
+  #fd-choice[hidden],:global(#fd-privacy[hidden]){display:none!important}
+  :global(#fd-privacy){background:none;color:#bbe9ff;border:0;font:inherit;cursor:pointer;text-decoration:underline;padding:.55em 0}
+  #fd-choice{position:fixed;inset:auto 1rem 1rem auto;width:min(25rem,100% - 2rem);box-sizing:border-box;max-height:65dvh;overflow:auto;z-index:1000;background:#102947;color:#fff;padding:1.2rem;border:1px solid #627e9e;border-radius:18px;box-shadow:0 8px 36px #03102266;font:16px/1.45 system-ui}
+  #fd-choice p{font:14px/1.55 system-ui;color:#d3e4f6;margin:.55rem 0 1rem}
+  #fd-choice a{color:#9de9ff;text-decoration:underline}
+  #fd-choice div{display:flex;gap:.65rem;flex-wrap:wrap}
+  #fd-choice button{flex:auto;min-height:44px;border-radius:24px;background:#19395c;color:white;border:1px solid #9edfff;font:600 14px system-ui;padding:.5rem;cursor:pointer}
+  #fd-choice button:hover,#fd-choice button:focus-visible{background:#bfe5fa;color:#102947}
+</style>
+<script is:inline>
+(()=>{
+  const panel=document.getElementById('fd-choice'), reopen=document.getElementById('fd-privacy');
+  if(location.hostname!=='fathimadoole.com'||!reopen||new URLSearchParams(location.search).has('edit')) return;
+  const key='fd-analytics-v1', id='G-GR9LV2FKGK';
+  const canonical=document.querySelector('link[rel=canonical]')?.href;
+  const eligible=canonical && new URL(canonical).pathname===location.pathname &&
+    !/^\/contact\/?$/.test(location.pathname);
+  function read(){try{return localStorage.getItem(key)}catch{return null}}
+  let choice=read(), running=false;
+  function gtag(){window.dataLayer.push(arguments)}
+  function start(){
+    if(running||!eligible||choice!=='yes') return;
+    running=true;
+    window.dataLayer=window.dataLayer||[];
+    gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    let source='';
+    try{source=new URL(document.referrer).origin+'/'}catch{}
+    const settings={page_location:canonical,page_referrer:source,allow_google_signals:false,allow_ad_personalization_signals:false};
+    const params=new URLSearchParams(location.search);
+    for(const field of ['source','medium','campaign']){
+      const value=params.get('utm_'+field);
+      if(value && /^[a-z0-9_-]{1,60}$/i.test(value)) settings['campaign_'+(field==='campaign'?'name':field)]=value;
+    }
+    gtag('set',settings);
+    window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+    const script=document.createElement('script');
+    script.async=true;
+    script.referrerPolicy='origin';
+    script.src='https://www.googletagmanager.com/gtm.js?id=GTM-TWWWGK8Q';
+    document.head.append(script);
+  }
+  function stop(){
+    window['ga-disable-'+id]=true;
+    if(running) gtag('consent','update',{analytics_storage:'denied'});
+    for(const pair of document.cookie.split(';')){
+      const name=pair.trim().split('=')[0];
+      if(/^_ga($|_)/.test(name)) for(const scope of ['','; Domain=fathimadoole.com'])
+        document.cookie=name+'=; Max-Age=0; Path=/'+scope;
+    }
+    if(running) location.reload();
+  }
+  reopen.hidden=false;
+  reopen.onclick=()=>{panel.hidden=false;panel.querySelector('button').focus()};
+  panel.hidden=!eligible||choice==='yes'||choice==='no';
+  for(const button of panel.querySelectorAll('button')) button.onclick=()=>{
+    panel.hidden=true;
+    choice=button.value;
+    try{localStorage.setItem(key,choice)}catch{}
+    if(choice==='yes'){window['ga-disable-'+id]=false;start()}else stop();
+  };
+  function sync(){
+    const saved=read();
+    if(saved===choice)return;
+    choice=saved;
+    panel.hidden=!!saved||!eligible;
+    if(choice!=='yes')stop();
+    else{window['ga-disable-'+id]=false;start()}
+  }
+  window.addEventListener('storage',e=>{if(!e.key||e.key===key)sync()});
+  window.addEventListener('pageshow',e=>{if(e.persisted)sync()});
+  start();
+})();
+</script>
