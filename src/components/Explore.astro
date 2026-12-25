@@ -1,0 +1,57 @@
+---
+import {route} from '../lib/content';
+import profile from '../content/profile.json';
+import papers from '../content/scholar.json';
+import briefs from '../content/briefs.json';
+import posts from '../content/linkedin.json';
+import shevoz from '../content/sections/shevoz.json';
+import {snapshot,methods,questions} from '../content/explore.json';
+const timeline=[
+ ['2023','University of Arizona','PhD in Chemistry','I studied how antimicrobial peptides interact with lipid membranes.'],
+ ['2023 – 2024','U.S. FDA','ORISE Postdoctoral Fellow','I investigated how fluid viscosity affects drug release from tablets.'],
+ ['2024 – present','Eurofins PSS','Senior Scientist','I develop analytical methods and study extended-release injectables.']
+];
+const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records'],[snapshot.hIndex,'h-index'],[snapshot.i10Index,'i10-index']];
+---
+<div class="explore">
+<section class="chapter" id="journey">
+<div class="heading"><div><small>Professional journey</small><h2 data-edit>From membranes to medicines</h2></div><a href={route('cv')}>View CV →</a></div>
+<div class="timeline">{timeline.map(([year,org,role,body])=><article><small>{year}</small><h3>{org}</h3><b>{role}</b><p>{body}</p></article>)}</div>
+</section>
+<section class="chapter" id="impact">
+<div class="impact"><div><small>Research impact</small><h2>Research in numbers</h2><a href="https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en">Google Scholar ↗</a><p>Snapshot · {snapshot.date}</p></div>
+<dl>{metrics.map(([n,caption])=><div><dt>{caption}</dt><dd>{n}</dd></div>)}</dl></div>
+</section>
+<section id="lab" class="chapter">
+<small>Frontier technology lab</small>
+<h2 data-edit>What can a measurement tell us?</h2>
+<div class="labstage">
+<div class="render"><canvas width="760" height="440" aria-label="Illustration of a curved lipid bilayer with two rows of polar head groups" role="img"></canvas><span>Lipid bilayer · Concept illustration</span></div>
+<div>{profile.projects.slice(0,2).map(([status,name,body],i)=><article><small>{status}</small><h3>{name}</h3><p>{i===0?'I’m developing a way to compare lipid formulations by tracing predictions about membrane structure back to experimental NMR spectra.':'The idea is to compare X-ray diffraction patterns across instruments while keeping the original measurement conditions in view.'}</p><a href={route('projects')+'#'+name.toLowerCase()}>Explore {name} →</a></article>)}</div>
+</div></section>
+<section class="chapter" id="papers">
+<div class="heading"><div><small>Featured publications</small><h2>Two questions from the lab</h2></div><a href={route('publications')}>All publications →</a></div>
+<div class="studies">{briefs.map(b=><article><small>{b.venue} · {b.date.slice(0,4)}</small><h3><a href={route('research/'+b.slug)}>{b.title}</a></h3><p>{b.summary}</p><div class="sources"><a href={route('research/'+b.slug)}>Study summary →</a><a href={'https://doi.org/'+b.doi}>DOI ↗</a></div></article>)}</div>
+</section>
+<section id="methods" class="chapter">
+<small>Analytical expertise</small><h2 data-edit>Choosing the right experiment</h2>
+<div class="methods">{methods.map(([name,tool,q,a,url,label],i)=><details name="methods" open={i===0}><summary><strong>{name}</strong><span>{tool}</span></summary><div><h3>{q}</h3><p>{a}</p><a href={route(url)}>{label} →</a></div></details>)}</div>
+</section>
+<section class="chapter" id="writing">
+<div class="heading"><div><small>Selected writing</small><h2>Biopharma Brief</h2></div><a href={route('blogs')}>All articles →</a></div>
+{posts.slice(0,3).map(p=><a class="story" href={p.url}><small>{p.date}</small><strong>{p.title}</strong><span>↗</span></a>)}
+</section>
+<section class="chapter voices">
+<article><small>SHEVOZ · Founder & host</small><h2>Story of a SheCEO</h2><p>{shevoz.text}</p><a href={route('shevoz')}>Explore SHEVOZ →</a></article>
+<article><small>Education & mentorship</small><h2>PhD in Chemistry</h2><p>At the University of Arizona, I studied peptide-functionalized biomaterials. Today I use examples from the lab to explain how to interpret an experiment and where its conclusions stop.</p><a href={route('learning-hub')}>Visit the learning hub →</a></article>
+</section>
+<section class="chapter ask" id="ask">
+<div><small>Portfolio search</small><h2>Ask Fathima</h2><p>Search prepared answers about my work. Questions stay in your browser.</p></div>
+<div><form hidden><label for="question">What would you like to know?</label><div class="query"><input type="search" id="question" placeholder="Try “What is MembraneIQ?”" maxlength="240"/><button class="pill primary">Find answer</button></div></form>
+<p role="status" id="reply"></p>
+<div class="answers">{questions.map(([q,terms,answer,url,label])=><details data-terms={terms}><summary>{q}</summary><p>{answer}</p><a href={route(url)}>{label} →</a></details>)}</div>
+<button class="more" hidden>Show all questions</button></div>
+</section>
+<section class="chapter connect"><small>Research · Speaking · Mentorship</small><h2 data-edit>Let’s work together</h2><p data-edit>Have a formulation question, a research idea or an invitation to speak? Tell me what you have in mind.</p><a href={route('contact')} class="pill primary arrow">Get in Touch</a></section>
+<footer><a href={route('about')}>About</a><a href={route('cv')}>CV</a><a href={route('research')}>Research</a><a href={route('publications')}>Publications</a><a href={route('projects')}>Projects</a><a href={route('blogs')}>Blog</a><a href={route('contact')}>Contact</a><a href="#main">Back to top ↑</a></footer>
+</div>

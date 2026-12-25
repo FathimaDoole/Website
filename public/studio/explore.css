@@ -1,0 +1,91 @@
+body{
+ background-color:#0b2043;
+ background-size:100% min(75vw,1500px);
+ background-repeat:no-repeat;
+}
+.explore{
+ position:relative;
+ background:radial-gradient(ellipse at 10% 35%,#21447c66,transparent 38%),radial-gradient(ellipse at 95% 70%,#442d7966,transparent 35%),#0b2043;
+ font-size:clamp(16px,1.38cqw,24px);
+ padding:0 6.2% 2em;
+}
+.explore:before{content:'';position:absolute;inset:-1.9cqw 0 100%;background:linear-gradient(transparent,#0b2043)}
+.chapter{padding:3.5em 0;scroll-margin:2em}
+.chapter+.chapter{border-top:1px solid #adc8fe30}
+.explore small{color:#b5c8ff;font-size:max(12px,.7em);letter-spacing:.13em}
+.explore h2{font-size:clamp(32px,3.4cqw,64px);letter-spacing:-.05em;line-height:1.09;margin:.25em 0 .85em;color:#f3f4ff;text-wrap:balance}
+.explore h3{font-size:1.32em;line-height:1.22;letter-spacing:-.03em;margin:.55em 0}
+.explore p{font:.87em/1.7 Pop,sans-serif;color:#d1dcf4;letter-spacing:-.01em;margin:.6em 0 1em}
+.explore a:not(.pill),.more{color:var(--ice);font-size:.86em;font-weight:700}
+.explore a:not(.pill):hover,.more:hover{text-decoration:underline;text-underline-offset:.28em}
+.explore .heading,.sources{display:flex;gap:1em;justify-content:space-between;align-items:baseline}
+.heading>a{flex:none;align-self:center}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1em}
+.timeline article{padding:1.7em 1.4em 0 0;position:relative;border-top:1px solid #86abfa88}
+.timeline article:before{content:'';position:absolute;width:.64em;height:.64em;top:-.35em;border-radius:50%;background:var(--ice);box-shadow:0 0 1em #529cff,0 0 0 .32em #82aaff21}
+.timeline article:nth-child(2):before{background:#c3b1ff}
+.timeline article:last-child:before{background:var(--iris)}
+.timeline b{color:#ccbfff;font-size:.88em}
+.timeline p{max-width:36ch;margin-bottom:0}
+#impact{padding:0;border:0}
+.impact,.labstage,.studies article,.connect{border:var(--edge);border-radius:1.3em;background:radial-gradient(ellipse at 10% 0%,#346fbd66,transparent 66%),linear-gradient(122deg,#123466,#142950 60%,#3f3479);box-shadow:inset 0 1px 1px #aff2ff33}
+.impact{padding:2em;display:grid;grid-template-columns:1fr 2fr;align-items:center}
+.impact h2{font-size:1.38em;margin:.4em 0 .5em}
+.impact p{font-size:.72em;margin:0}
+.impact dl{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.impact dl div{display:flex;flex-direction:column-reverse;border-left:1px solid #a7c4ff55}
+.impact dd{margin:0;font-size:2.5em;letter-spacing:-.06em;font-weight:700;color:#b9e7ff;font-variant-numeric:tabular-nums}
+.impact dt{font-size:.79em}
+#lab{border-top:0}
+.labstage,.studies,.voices,.ask{display:grid;grid-template-columns:1fr 1fr;gap:1.6em}
+.labstage{overflow:hidden;background:radial-gradient(ellipse at 10% 50%,#2a548b,transparent 55%),linear-gradient(150deg,#211a50,#122850 78%);align-items:center}
+.labstage>div+div{padding:2em 2em 2em 0}
+.labstage article+article{border-top:1px solid #aacaff45;margin-top:1.5em;padding-top:1.5em}
+.render{position:relative;min-width:0}
+.render canvas{display:block;width:100%;height:auto}
+.render span{display:block;text-align:center;color:#b8cae8;font-size:.7em;letter-spacing:.05em}
+.studies article{padding:1.8em;display:flex;flex-direction:column;background:linear-gradient(145deg,#2e4278,#102953)}
+.studies article+article{background:linear-gradient(150deg,#393270,#102953)}
+.studies .sources{margin-top:auto;padding-top:1em}
+.explore h3 a:not(.pill){color:inherit;font-size:inherit}
+.explore summary{cursor:pointer;list-style:none;position:relative;padding:1.2em 2em 1.2em 0}
+.explore summary::-webkit-details-marker{display:none}
+.explore summary:after{content:'+';position:absolute;right:.2em;color:var(--ice);font-size:1.3em;top:50%;transform:translateY(-50%)}
+.explore details[open]>summary:after{content:'−'}
+.explore details,.story{border-bottom:1px solid #b6d5ff42}
+.methods summary{display:grid;grid-template-columns:40% 1fr;align-items:center}
+.methods summary strong{font-size:1.18em}
+.methods summary span{font-size:.88em;color:#c3d4f9}
+.explore details[open]{padding-bottom:1.5em}
+.methods details div{max-width:44em}
+.methods h3{font-size:1em;margin:0;color:var(--ice)}
+.explore a.story{display:grid;grid-template-columns:22% 1fr 1.5em;align-items:center;gap:1em;padding:1.35em 0;font-size:1.08em;color:white}
+.story span{color:var(--ice)}
+.chapter.voices{border-top:0;gap:3em;padding-top:1em}
+.voices article{padding-left:1.6em;border-left:2px solid #81bcff}
+.voices article+article{border-color:#ba90fb}
+.voices h2{font-size:1.7em;margin-bottom:.6em}
+.ask{grid-template-columns:1fr 1.5fr;gap:3em}
+.ask h2{margin-bottom:.4em}
+.ask form label,.ask summary{font-weight:bold}
+.query{display:flex;gap:.6em;align-items:center;margin:1em 0}
+.query input{margin:0;min-width:0;font-size:.92em}
+.ask #reply:empty{display:none}
+.ask .more{margin-top:1.5em}
+.explore .connect{text-align:center;margin-bottom:2.5em;padding-inline:1em;border:var(--edge);background:radial-gradient(ellipse at 85% 115%,#8451cc88,transparent 50%),radial-gradient(ellipse at 6% 0,#3c83e766,transparent 60%),#142d59}
+.connect h2{margin-bottom:.4em}.connect p{max-width:52ch;margin:0 auto 1.6em}
+.explore footer a:not(.pill){font-size:1em}
+.explore [hidden]{display:none}
+@media(max-width:900px){
+body{background-size:100% 1400px}
+.explore{font-size:17px;padding:0 5% 2em}
+.chapter{padding:2.4em 0}.heading{flex-wrap:wrap;margin-bottom:1.4em}
+.heading h2{margin-bottom:0}.timeline,.impact,.labstage,.studies,.ask,.voices{grid-template-columns:1fr}
+.timeline article{border-left:1px solid #75acff99;border-top:0;padding:0 0 2em 1.5em}
+.timeline article:before{left:-.35em;top:.2em}.timeline article:last-child{padding-bottom:0}
+.timeline p{max-width:100%}.impact{padding:1.5em}.impact dl{grid-template-columns:1fr 1fr;gap:1em;margin-bottom:0}
+.impact dl div{border:0}.impact dd{font-size:2em}
+.labstage>div+div{padding:0 1.4em 1.7em}.render{padding-top:1.2em}
+.methods summary,.explore a.story{display:block}.methods summary span{display:block;margin-top:.4em}.story small{margin-bottom:.55em}.story span{margin-left:.45em}
+.chapter.voices,.ask{gap:1.5em}.ask .query{flex-wrap:wrap}.ask .pill{height:3.2em}.studies article{padding:1.3em}
+}

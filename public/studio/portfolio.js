@@ -66,7 +66,7 @@ addEventListener('hashchange',route);route()
 let queued=false
 function motion(){
  queued=false
- const travel=document.documentElement.scrollHeight-innerHeight,p=travel>0?Math.min(1,Math.max(0,scrollY/travel)):0
+ const travel=Math.min(document.documentElement.scrollHeight-innerHeight,$(".hero")?.offsetHeight||innerHeight),p=travel>0?Math.min(1,Math.max(0,scrollY/travel)):0
  const zoom=reduced.matches||p===1?0:.035*Math.sin(Math.PI*p)
  if($('.art img'))$('.art img').style.transform=zoom?'scale('+(1+zoom)+')':'none'
 }
@@ -92,6 +92,9 @@ if($('.hero')&&new URLSearchParams(location.search).has('edit')){
  doc.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'))
  doc.querySelectorAll('[data-icon]').forEach(el=>el.replaceChildren())
  doc.querySelector('.art img').removeAttribute('style')
+ doc.querySelectorAll('[data-total]').forEach(el=>el.textContent=el.dataset.total)
+ doc.querySelectorAll('.answers details').forEach(el=>{el.open=false;el.hidden=false})
+ if(doc.querySelector('#reply'))doc.querySelector('#reply').textContent=''
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html'}));a.download='index.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
  }
 }

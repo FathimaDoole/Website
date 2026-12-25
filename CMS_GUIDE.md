@@ -27,3 +27,9 @@ Run SITE_BASE=/ SITE_URL=https://fathimadoole.com npm run build for the custom d
 The production build generates robots.txt and sitemap.xml. Keep the descriptions in src/lib/discovery.ts and public biography in sync with job or affiliation changes. Research briefs use source identifiers from src/content/briefs.json. Each new brief creates a page, search result and sitemap entry. Only add published evidence with verified author attribution.
 
 Run SITE_BASE=/ SITE_URL=https://fathimadoole.com npm run build and then node src/check-discovery.mjs to check metadata. The visual editor uses browser-local storage. Browser drafts never change indexed content.
+
+## Homepage chapters
+
+The opening frame uses home.json. Edit the dated Scholar counts, methods and prepared questions in src/content/explore.json. Verify the date and all counts together when refreshing the snapshot. Research records count the entries in scholar.json, which include abstracts. Visit the homepage sections using #journey, #impact, #lab, #papers, #methods, #writing and #ask.
+
+The question search ranks prepared answers in the browser and sends no query to a model or server. Keep each source link aligned with its answer. The lipid illustration is conceptual and has no experimental values.

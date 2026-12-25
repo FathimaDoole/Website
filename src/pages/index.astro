@@ -1,4 +1,5 @@
 ---
+import Explore from "../components/Explore.astro";
 import Site from '../layouts/Site.astro';
 import h from '../content/home.json';
 import {route,upload} from '../lib/content';
@@ -21,4 +22,5 @@ import {route,upload} from '../lib/content';
 <div class="summary"><small data-edit>Featured project</small><h2 data-edit>{h.featuredTitle}</h2><p data-edit>{h.featuredDescription}</p><a class="pill primary arrow" href={route("projects")+"#membraneiq"} data-edit>See Project</a></div>
 <div class="stats"><div><i data-icon="layers"></i><b data-edit>3</b><span data-edit>Invention<br>Disclosures</span></div><div><a href={route("publications")}><i data-icon="paper"></i><b data-edit>10+</b><span data-edit>Publications<br>&amp; Studies</span></a></div><div><a href={route("cv")}><i data-icon="people"></i><b data-edit>3+</b><span data-edit>Years of<br>Experience</span></a></div></div>
 </section>
+<Explore slot="below"/>
 </Site>

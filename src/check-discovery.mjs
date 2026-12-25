@@ -30,3 +30,7 @@ for(const url of pages){
 assert(read('index.html').includes('3+</b><span data-edit>Years of'))
 assert(!read('index.html').includes('15+</b>'))
 console.log('Discovery checks passed for '+pages.length+' public pages.')
+const home=read('index.html')
+for (const id of ['journey','impact','lab','papers','methods','writing','ask']) assert(home.includes('id="'+id+'"'))
+assert.equal((home.match(/<details data-terms=/g)||[]).length,10)
+assert(home.includes('/studio/explore.js') && home.includes('/studio/explore.css'))
