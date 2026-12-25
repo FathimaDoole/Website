@@ -122,7 +122,7 @@ if($('.hero')&&new URLSearchParams(location.search).has('edit')){
  el.contentEditable='plaintext-only';el.dataset.edit=''
  el.addEventListener('input',()=>bar.querySelector('span').textContent=' Unsaved')
  })
- $('main').addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})
+ $('.canvas').addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()})
  bar.querySelector('button').onclick=()=>{try{localStorage.setItem(key,JSON.stringify(fields.map(el=>el.innerText)));bar.querySelector('span').textContent=' Saved'}catch{bar.querySelector('span').textContent=' Storage unavailable. Export HTML instead.'}}
  bar.querySelectorAll('button')[1].onclick=()=>{
  const doc=document.documentElement.cloneNode(true);doc.querySelector('.editor').remove()

@@ -119,8 +119,8 @@ input::placeholder,textarea::placeholder{color:var(--silver)}
 .inside:has(#collaborators) section>h2{padding-top:1.1em;border-top:var(--edge);margin-bottom:1em}
 .inside:has(#collaborators) .collection h2,.inside:has(#collaborators) section>h2,.records strong{font-family:Georgia,serif;font-weight:400;letter-spacing:-.015em}
 .inside:has(#collaborators) section>h2{font-size:1.95em}
-main:has(nav a:nth-child(5)[aria-current]) .collection .glass{background:#112d4c;border-radius:.85em;box-shadow:none}
-main:has(nav a:nth-child(5)[aria-current]) .collection h2{font:normal 1.65em/1.22 Georgia,serif}
-main:has(nav a:nth-child(4)[aria-current]) .collection small{color:var(--iris)}
-main:has(nav a:nth-child(6)[aria-current]) .collection .glass{background:var(--oxford);box-shadow:none}
+.canvas:has(nav a:nth-child(5)[aria-current]) .collection .glass{background:#112d4c;border-radius:.85em;box-shadow:none}
+.canvas:has(nav a:nth-child(5)[aria-current]) .collection h2{font:normal 1.65em/1.22 Georgia,serif}
+.canvas:has(nav a:nth-child(4)[aria-current]) .collection small{color:var(--iris)}
+.canvas:has(nav a:nth-child(6)[aria-current]) .collection .glass{background:var(--oxford);box-shadow:none}
 .guide code{color:var(--silver)}

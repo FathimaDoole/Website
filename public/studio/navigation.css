@@ -1,0 +1,62 @@
+/* Keep the original frame dimensions while the navigation spans the whole page. */
+html{scroll-padding-top:clamp(74px,5.8vw,108px)}
+.canvas{overflow:clip;display:flow-root}
+.canvas::before{content:"";display:block;height:1.7em;font-size:1.38121547cqw}
+.canvas>main{margin-top:-.2em;padding-top:4.2em}
+.nav-rail{position:sticky;top:0;z-index:8;height:0;font-size:1.38121547cqw;margin-inline:1.7em 1.65em}
+.nav-rail header{position:relative;margin:0;padding-inline:2.6em 1.55em;background:linear-gradient(108deg,#0b294cbf,#142a50ce 60%,#282d56bf);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 -1px #93c6ff19}
+.nav-rail.compact header{height:max(58px,3.45em);background:#0a1f3bed;box-shadow:0 7px 24px #0003,inset 0 -1px #88bdff40;border-radius:0 0 1em 1em}
+.nav-rail .brand{gap:.65em;white-space:nowrap}
+.nav-rail .tools{gap:.75em}
+.nav-rail .tools a[href="#search"],.menu-toggle{width:42px;height:44px;align-items:center;justify-content:center;border-radius:50%}
+.nav-rail .tools a[href="#search"]{display:flex}
+.nav-rail .tools a[href="#search"]:hover,.menu-toggle:hover{background:#b0def615}
+.menu-toggle{display:none}
+.nav-rail :focus-visible{outline-offset:-2px}
+#primary-nav{font-size:clamp(14px,.89em,22px);gap:.12em;position:relative;isolation:isolate}
+#primary-nav a{padding:.65em 1.02em;white-space:nowrap;border-radius:2em}
+#primary-nav a[aria-current]{color:white;font-weight:700}
+#primary-nav[data-ready] a{background:none;box-shadow:none}
+#primary-nav:before{content:"";position:absolute;pointer-events:none;z-index:-1;left:0;top:0;width:var(--width,0px);height:var(--height,0px);transform:translate(var(--x,0px),var(--y,0px));border-radius:2em;opacity:var(--visible,0);background:linear-gradient(115deg,#51dafe38,#878dfc3d 70%,#ca9cff44);box-shadow:inset 0 0 0 1px #9fe7ff6b,0 0 17px #708bfc32}
+@media(min-width:901px) and (max-width:1110px){
+ .nav-rail header{padding-inline:1.4em}
+ #primary-nav a{padding-inline:.76em}
+ .nav-rail .tools{gap:.25em}
+}
+@media(max-width:900px){
+ .canvas::before{font-size:clamp(16px,2.8cqw,20px);height:calc(.6em + 2px)}
+ .nav-rail{font-size:clamp(16px,2.8cqw,20px);margin-inline:calc(.6em + 2px);height:auto;position:relative}
+ .canvas>main{margin-top:0}
+ .nav-rail header{padding:.55em .8em;gap:.25em;background:#0d2749;border-radius:1.25em 1.25em 0 0}
+ .nav-rail.enhanced{position:sticky;height:0}
+ .nav-rail.enhanced~main{margin-top:-2px;padding-top:4em}
+ .enhanced header{height:4em;flex-wrap:nowrap}
+ .enhanced.compact header{height:3.45em;min-height:54px}
+ .nav-rail .brand{gap:.5em;font-size:clamp(14px,3.7vw,19px)}
+ .nav-rail .tools{margin-left:auto;gap:.2em}
+ .enhanced .menu-toggle{display:flex;order:2;flex-shrink:0}
+ .menu-toggle[aria-expanded=true]{background:#a5cffe22;color:var(--ice)}
+ .menu-toggle[aria-expanded=true] svg{transform:rotate(90deg)}
+ .menu-toggle[aria-expanded=true] path{d:path("M5 5L19 19M19 5L5 19")}
+ .enhanced #primary-nav{display:none;position:absolute;left:0;right:0;width:100%;top:calc(100% + 6px);border-radius:1em;background:#0d2545;box-shadow:0 16px 36px #020f2d70,inset 0 0 0 1px #80c6f34d;max-height:calc(100dvh - 105px);overflow:auto;font-size:16px;padding:.6em}
+ .enhanced .menu-toggle[aria-expanded=true]+nav#primary-nav{display:grid;grid-template-columns:1fr;gap:.2em}
+ #primary-nav a{padding:.78em 1em}
+ .nav-rail:not(.enhanced) #primary-nav{flex-wrap:wrap}
+}
+@media(max-width:480px){
+ .nav-rail header{padding-inline:.45em;gap:.1em}
+ .nav-rail .tools .pill{padding-inline:.75em;height:3em;font-size:12px}
+ .nav-rail .tools .pill:after{display:none}
+}
+@media(max-width:370px){
+ .nav-rail .brand b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(prefers-reduced-motion:no-preference){
+ .nav-rail header{transition:height .24s ease,background-color .2s,border-radius .2s}
+ #primary-nav[data-ready]:before{transition:transform .26s cubic-bezier(.2,.75,.25,1),width .24s,opacity .16s}
+ .menu-toggle svg{transition:transform .2s}
+ .enhanced .menu-toggle[aria-expanded=true]+nav{animation:reveal-menu .18s ease-out}
+ @keyframes reveal-menu{from{opacity:0;transform:translateY(-5px)}}
+}
+@media(forced-colors:active){#primary-nav a[aria-current]{outline:2px solid LinkText}}
+@media print{.nav-rail{display:none}.canvas>main{padding-top:0}}

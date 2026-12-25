@@ -9,7 +9,8 @@ const url=(slug='')=>new URL(route(slug),site).href;
 const canonical=new URL(Astro.url.pathname,site).href;
 const [heading,summary]=data[active] && canonical===url(active) ? data[active] : [title+' | Fathima Doole',description];
 const article=articles.find(a=>canonical===url('blogs/'+a.slug));
-const image=new URL(upload(article?.cover)||upload(home.photo)||route()+'uploads/portrait.png',site).href;
+const project=active==='projects'&&canonical!==url('projects')?Astro.url.pathname.split('/').filter(Boolean).pop():undefined;
+const image=project?new URL(route()+'uploads/projects/'+(project==='materialiq'?'materialiq-connect':project)+'.webp',site).href:new URL(upload(article?.cover)||upload(home.photo)||route()+'uploads/portrait.png',site).href;
 const person={
  '@type':'Person','@id':url('about')+'#person',name:home.name,alternateName:'Fathima T. Doole',honorificSuffix:'PhD',
  url:url('about'),jobTitle:'Senior Scientist',description:data[''][1],
@@ -19,7 +20,7 @@ const person={
  sameAs:['https://www.linkedin.com/in/fathimadoole/','https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en','https://github.com/FathimaDoole']
 };
 const profile=active==='about',webId=url()+'#website';
-const kind=article?'WebPage':profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
+const kind=article||project?'WebPage':profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
 const list=active==='publications'?records:canonical===url('blogs')?articles.map(a=>({title:a.title,url:url('blogs/'+a.slug)})):null;
 const primary=article?{'@type':'BlogPosting',headline:article.title,description:article.summary,datePublished:article.date,image,author:{'@id':person['@id']},url:canonical}:profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
 const graph=[
@@ -37,7 +38,7 @@ const graph=[
 <meta property="og:type" content={article?'article':profile?'profile':'website'}/>
 <meta property="og:title" content={heading}/><meta property="og:description" content={summary}/>
 <meta property="og:url" content={canonical}/><meta property="og:site_name" content="Fathima Doole, PhD"/>
-<meta property="og:image" content={image}/><meta property="og:image:alt" content={article?.coverAlt||home.photoAlt}/>
+<meta property="og:image" content={image}/><meta property="og:image:alt" content={project?title:article?.coverAlt||home.photoAlt}/>
 <meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content={heading}/><meta name="twitter:description" content={summary}/><meta name="twitter:image" content={image}/>
 <script is:inline type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}/>
 </>}
