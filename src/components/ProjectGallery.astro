@@ -1,13 +1,13 @@
 ---
 import ProjectPreview from './ProjectPreview.astro';
 import {groups} from '../lib/projects';
-import {route,safeLink} from '../lib/content';
+import {route} from '../lib/content';
 ---
  {groups.map(group=><section id={group.id} class="suite" aria-label={group.name}>
  <h2>{group.id==='materialiq'?<a class="project-title" href={route('projects/materialiq')}>{group.name}</a>:group.name}</h2>
  {group.id==='materialiq'&&<p class="overview">Six planned modules connect instrument files to scientific analysis. Switch views to explore each concept with sample data.</p>}
  <div class="gallery">
- {group.cards.map(({id,tag,tabs,areas,title,body,area,accent,url,label})=>
+ {group.cards.map(({id,tag,tabs,areas,title,body,area,accent})=>
  <article class="project glass" id={id} style={{'--accent':accent}}>
    <a class="cover-link" href={route('projects/'+id)} aria-label={'View '+title+' summary'}><img class="cover"  src={route()+'uploads/projects/'+id+'.webp'} width="762" height="248" alt="" loading="lazy"/></a>
    <small>{area}</small><h3><a class="project-title" href={route('projects/'+id)}>{title}</a></h3>
@@ -15,7 +15,6 @@ import {route,safeLink} from '../lib/content';
    <a class="read" href={route('projects/'+id)} aria-label={'Read '+title+' summary'}>Read summary →</a>
    <ProjectPreview {id} {tag} {tabs} {title} {accent}/>
    <ul>{areas.map(a=><li>{a}</li>)}</ul>
-   {url&&<a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a>}
  </article>)}
  </div>
  {group.id==='materialiq'&&<div class="suite-actions">
@@ -45,7 +44,6 @@ import {route,safeLink} from '../lib/content';
 .project .story-copy{margin:0 0 1.25em;font-size:max(15px,.92em);line-height:1.6}
 .story-copy strong{display:block;color:var(--white);font:700 1.08em/1.34 DM,sans-serif;margin-bottom:.48em}
 .project :global(.screen){margin-top:auto}
-#other-projects ul{margin-top:1em}
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45em 1em;padding:0;margin:0 0 1.7em;color:var(--accent);font-size:.82em}
 li:before{content:'·';font-weight:700;margin-right:.3em}
 .project .pill{margin-top:auto}

@@ -1,4 +1,5 @@
 ---
+import {profiles,spotlight,documents} from '../lib/identity';
 import ProfessionalCV from "../components/ProfessionalCV.astro";
 import ContactForm from "../components/ContactForm.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
@@ -24,11 +25,14 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 {id==='cv'&&<a class="pill" href={route('contact')}>Contact Fathima</a>}
 {id!=='contact'&&id!=='cv'&&safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
 {id!=='cv'&&upload(s.document)&&<a class="pill" href={upload(s.document)}>View PDF</a>}
+{['about','publications','research'].includes(id)&&<a class="pill" href={profiles.ResearchGate} rel="me noopener noreferrer" target="_blank">ResearchGate ↗</a>}
 {links.map(l=><a class="pill" href={route(l)}>{sections.find(t=>t.slug===l)?.title}</a>)}
 </div></div>
 {(upload(s.image)||id==='about')&&<img src={upload(s.image)||route()+'uploads/portrait.png'} alt={s.imageAlt||'Illustration of Fathima Doole'}/>}
 </div>
- {id==='about'&&<Recognition/>}
+ {id==='about'&&<><section class="briefing sources"><h2>Research identity</h2>
+<p>My papers appear under <strong>Fathima T. Doole</strong>. For the author list and DOI, follow the original study links in my research summaries.</p>
+<div class="actions"><a href={spotlight}>University of Arizona graduate spotlight ↗</a><a href={profiles['Google Scholar']}>Google Scholar ↗</a><a href={route('publications')}>Publication index →</a></div></section><Recognition/></>}
  {id==='about'&&<div class="collection">{profile.experience.map(([time,title,body])=><article class="glass"><small>{time}</small><h2>{title}</h2><p>{body}</p></article>)}</div>}
 {id==='cv'&&<ProfessionalCV/>}
 {id==='projects'&&<><ProjectGallery/>
@@ -130,6 +134,10 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
     #collaborators small{font-size:.71em}
   }
 </style>
+{id==='learning-hub'&&<details class="briefing reference"><summary>Research and profile notes in Markdown</summary>
+<p>Read individual Markdown files, or open the combined plain-text reference. Each includes links to the relevant work.</p>
+<div class="records">{Object.entries(documents).map(([id,label])=><a href={route()+id+'.md'}><small>MD</small><strong>{label}</strong><span>↗</span></a>)}<a href={route()+'llms-full.txt'}><small>TXT</small><strong>Combined reference</strong><span>↗</span></a></div></details>}
+<style>.reference{margin-top:2em}.reference summary{cursor:pointer;font-weight:bold;color:var(--ice);padding:1em 0}.sources .actions{gap:1em 1.6em}</style>
 {id==='learning-hub'&&<section class="briefing"><h2>How should I evaluate a scientific AI prediction?</h2><p>Start with the experimental record. What was measured, what was inferred and what data were held back for testing? Look for a comparison against a simple baseline and a clear description of where the model has not been tested.</p><a class="row" href={route('projects')}>Explore MembraneIQ and MaterialIQ</a></section>}
 {['research','publications'].includes(id)&&<section>
 <h2>{id==='research'?'Selected work':'Publication index'}</h2>

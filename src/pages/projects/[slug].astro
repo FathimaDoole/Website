@@ -32,7 +32,6 @@ const previews=suite?modules:[item!];
 </section>
 <div class="actions">
 {!suite&&item?.tag==='Demo'&&<a class="pill" href={route('projects/materialiq')}>MaterialIQ overview</a>}
-{slug==='scienceportfolio'&&<a class="pill arrow" href={item?.url}>View source</a>}
 <a class="pill primary arrow" href={route('contact')}>Discuss {title}</a>
 {slug==='membraneiq'&&<a class="pill" href={route('research/lipid-membrane-elasticity')}>Related research</a>}
 </div>

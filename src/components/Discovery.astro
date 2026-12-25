@@ -1,5 +1,6 @@
 ---
 import {route,upload,articles} from '../lib/content';
+import {profiles,spotlight,documents} from '../lib/identity';
 import {data} from '../lib/discovery';
 import home from '../content/home.json';
 import records from '../content/scholar.json';
@@ -7,7 +8,7 @@ const {active,title,description,study}=Astro.props;
 const site=Astro.site!;
 const url=(slug='')=>new URL(route(slug),site).href;
 const canonical=new URL(Astro.url.pathname,site).href;
-const [heading,summary]=data[active] && canonical===url(active) ? data[active] : [title+' | Fathima Doole',description];
+const [heading,summary]=data[active] && canonical===url(active) ? data[active] : [title+(active==='projects'?' · Scientific tools':'')+' | Fathima Doole',description];
 const article=articles.find(a=>canonical===url('blogs/'+a.slug));
 const project=active==='projects'&&canonical!==url('projects')?Astro.url.pathname.split('/').filter(Boolean).pop():undefined;
 const image=project?new URL(route()+'uploads/projects/'+(project==='materialiq'?'materialiq-connect':project)+'.webp',site).href:new URL(upload(article?.cover)||upload(home.photo)||route()+'uploads/portrait.png',site).href;
@@ -17,23 +18,33 @@ const person={
  worksFor:{'@type':'Organization',name:'Eurofins PSS Insourcing Solutions'},
  alumniOf:{'@type':'CollegeOrUniversity',name:'University of Arizona'},
  knowsAbout:['Analytical chemistry','Pharmaceutical formulation','Drug dissolution','Lipid membrane biophysics','Solid-state NMR','AI in biopharma'],
- sameAs:['https://www.linkedin.com/in/fathimadoole/','https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en','https://github.com/FathimaDoole']
+ sameAs:Object.values(profiles),subjectOf:{'@type':'Article',url:spotlight,name:'Spotlight on CBC Graduate Fathima Doole'},
+ hasCredential:{'@type':'EducationalOccupationalCredential',name:'PhD in Chemistry',credentialCategory:'Doctorate',recognizedBy:{'@type':'CollegeOrUniversity',name:'University of Arizona'}},
+ mainEntityOfPage:{'@id':url('about')+'#page'}
 };
 const profile=active==='about',webId=url()+'#website';
 const kind=article||project?'WebPage':profile?'ProfilePage':active==='contact'?'ContactPage':['publications','blogs','projects','research'].includes(active)&&!study?'CollectionPage':'WebPage';
 const list=active==='publications'?records:canonical===url('blogs')?articles.map(a=>({title:a.title,url:url('blogs/'+a.slug)})):null;
-const primary=article?{'@type':'BlogPosting',headline:article.title,description:article.summary,datePublished:article.date,image,author:{'@id':person['@id']},url:canonical}:profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
+const primary=article?{'@type':'BlogPosting',headline:article.title,description:article.summary,datePublished:article.date,image,author:{'@id':person['@id']},mainEntityOfPage:canonical,url:canonical}:profile?person:list?{'@type':'ItemList',itemListElement:list.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:p.url}))}:undefined;
+const parent=article||study||project;
+const crumbs=active && active!=='missing' ? {'@type':'BreadcrumbList','@id':canonical+'#breadcrumbs',itemListElement:[
+ ['Home',url()],...(parent?[[active==='blogs'?'Blog':active[0].toUpperCase()+active.slice(1),url(active)]]:[]),[title,canonical]
+].map(([name,item],i)=>({'@type':'ListItem',position:i+1,name,item}))}:null;
+const work=project?{'@type':'CreativeWork','@id':canonical+'#project',name:title,description,url:canonical,image,creator:{'@id':person['@id']}}:null;
 const graph=[
+ ...crumbs?[crumbs]:[],
  {'@type':'WebSite','@id':webId,name:'Fathima Doole, PhD',url:url(),publisher:{'@id':person['@id']}},
  ...profile?[]:[person],
  {'@type':kind,'@id':canonical+'#page',url:canonical,name:heading,description:summary,inLanguage:'en',isPartOf:{'@id':webId},
- mainEntity:primary,about:study?{'@type':'ScholarlyArticle',name:study.paper,url:'https://doi.org/'+study.doi,identifier:study.doi,datePublished:study.date,isPartOf:{'@type':'Periodical',name:study.venue}}:{'@id':person['@id']}}
+ breadcrumb:crumbs?{'@id':crumbs['@id']}:undefined,mainEntity:work||primary,about:study?{'@type':'ScholarlyArticle','@id':'https://doi.org/'+study.doi,headline:study.paper,name:study.paper,sameAs:'https://pubmed.ncbi.nlm.nih.gov/'+study.pmid+'/',author:{'@id':person['@id']},url:'https://doi.org/'+study.doi,identifier:study.doi,datePublished:study.date,isPartOf:{'@type':'Periodical',name:study.venue}}:{'@id':person['@id']}}
 ];
 ---
 <title>{heading}</title><meta name="description" content={summary}/>
 <meta name="author" content={home.name}/>
 {active==='missing'?<meta name="robots" content="noindex"/>:<>
-<link rel="canonical" href={canonical}/>
+<link rel="help" type="text/plain" href={route()+'llms.txt'} title="Portfolio reference index"/>
+{active===''&&Object.entries(documents).map(([id,label])=><link rel="related" type="text/markdown" href={route()+id+'.md'} title={label}/>)}
+<link rel="canonical"  href={canonical}/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <meta property="og:type" content={article?'article':profile?'profile':'website'}/>
 <meta property="og:title" content={heading}/><meta property="og:description" content={summary}/>

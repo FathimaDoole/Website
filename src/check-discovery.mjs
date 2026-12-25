@@ -34,3 +34,31 @@ const home=read('index.html')
 for (const id of ['journey','impact','lab','papers','methods','writing','ask']) assert(home.includes('id="'+id+'"'))
 assert.equal((home.match(/<details data-terms=/g)||[]).length,JSON.parse(readFileSync('src/content/explore.json','utf8')).questions.length)
 assert(home.includes('/studio/explore.js') && home.includes('/studio/explore.css'))
+
+const full=read('llms-full.txt')
+const directory=read('llms.txt')
+for(const id of ['profile','research','publications','projects','expertise','awards','faq']){
+ const file=id+'.md'
+ assert(directory.includes('https://fathimadoole.com/'+file))
+ const text=read(file)
+ assert(full.includes(text.slice(text.indexOf('## '),text.lastIndexOf('\n\n'))),file)
+}
+for(const file of [directory,full]){
+ assert(!/undefined|\[object Object\]|localhost|chatgpt\.site|@gmail\.com/i.test(file))
+ for(const [,path] of file.matchAll(/\]\(https:\/\/fathimadoole\.com\/([^#?)]*)/g)){
+  if(path.endsWith('/')||!path)assert(pages.includes('https://fathimadoole.com/'+path),path)
+  else assert(read(path).length>0,path)
+ }
+}
+const questions=JSON.parse(readFileSync('src/content/explore.json','utf8')).questions
+for(const [q,,answer] of questions)assert(full.includes(q)&&full.includes(answer),q)
+for(const url of pages){
+ const html=read(new URL(url).pathname.slice(1)+'index.html')
+ const graph=JSON.parse(html.match(/type="application\/ld\+json">([^<]+)<\/script>/)[1])['@graph']
+ const page=graph.find(x=>x['@id']===url+'#page')
+ const person=graph.find(x=>x['@type']==='Person')||page.mainEntity
+ assert(person.sameAs.includes('https://www.researchgate.net/profile/Fathima-Doole'))
+ if(url!=='https://fathimadoole.com/')assert(graph.find(x=>x['@type']==='BreadcrumbList').itemListElement.at(-1).item===url)
+ assert(!/careerbuilder|scienceportfolio|other-projects/i.test(html),url)
+}
+console.log('Knowledge files, profile links, breadcrumbs and '+questions.length+' answers passed')

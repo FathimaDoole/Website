@@ -1,11 +1,44 @@
 {
- "materialiq":["MaterialIQ","How much of a measurement survives the trip from an instrument to a report?","MaterialIQ is a planned suite of six tools for scientists who need to compare measurements from different instruments while keeping the original files close at hand.","Imagine two batches of the same powder that behave differently when heated. A scientist could compare their thermal curves, check for differences in the diffraction patterns and trace both observations back to the same sample ID. Explore the six concepts below using illustrative data."],
- "materialiq-connect":["MaterialIQ Connect","A peak in a report catches your eye. Which instrument file did it come from?","MaterialIQ Connect would keep sample IDs, units and acquisition details attached to the measurements as they move into specialist tools.","Follow Scan.xrdml in the preview. The Imports view routes the file to CrystalIQ. File details shows that the scan belongs to DEMO-001 and that its axes are diffraction angle and counts. That context makes it possible to check the plot against its source."],
- "membraneiq":["MembraneIQ","How much can a change in lipid packing tell us about the flexibility of a membrane?","I’m developing MembraneIQ to explore how the motion of individual lipid chains relates to the mechanical properties of an entire bilayer. The starting point is solid-state NMR.","In the preview, switch from the curved bilayer to Chain order. Each bar represents a position along a lipid chain. The falling bars near the end suggest greater freedom of motion in this example. The research question is how well these profiles can predict bending stiffness when tested against independent measurements."],
- "crystaliq":["CrystalIQ","Two powders share a chemical formula. Do their molecules stack the same way?","CrystalIQ would help scientists compare X-ray diffraction scans for signs of different crystal structures. Peak positions provide a starting point for that comparison.","The example scan has its strongest peaks at 12° and 15°. Open Peak list to check their positions. With a second sample, a scientist could look for peaks that appear or disappear, then review the scan settings before drawing conclusions about the crystal phase."],
- "chromaiq":["ChromaIQ","If a chromatographic peak doubles in height, does its area double too?","ChromaIQ would put the HPLC trace and its integrated peak areas side by side. Scientists could check how peak width and the choice of integration boundaries affect the reported signal.","In the sample run, the peak at 4.6 minutes contributes 62% of the integrated area. Compare it with the two smaller peaks. A broad peak can contribute more signal than its height suggests, and translating area into concentration requires calibration."],
- "spectraiq":["SpectraIQ","What could a second instrument tell you about the same sample?","SpectraIQ would bring mass spectra, Raman measurements and infrared spectra into one workspace. Each technique gives a different clue to molecular identity.","Switch from Mass spectrum to Raman in the demo. The first view groups ions by mass-to-charge ratio. The second shows signals associated with molecular vibrations. A scientist could compare each with a reference spectrum to see where the evidence agrees and where another measurement would help."],
- "thermaliq":["ThermalIQ","A sample absorbs heat. Did it melt, lose water or undergo another change?","ThermalIQ would help scientists compare heat flow from differential scanning calorimetry with mass changes from thermogravimetric analysis.","In the preview, look for the strongest feature in the DSC trace and switch to TGA. The largest drop in mass happens later in this example. That timing gives the scientist a reason to investigate the two events separately."],
- "careerbuilder":["CareerBuilder","Which résumé went to which team, and what did I promise to send next?","I built CareerBuilder to keep the role, the application materials and the next action together throughout a job search.","In the sample tracker, a formulation scientist role has reached the interview stage. Switch to Next steps and the task becomes preparing a case study. The same view makes it easy to spot applications that need a follow-up."],
- "scienceportfolio":["Science portfolio","How can someone follow a scientific question from a published paper to a software prototype?","I built this open-source portfolio to connect my research, writing and projects. A reader interested in membrane stiffness can move from a study of lipid packing to the MembraneIQ preview and see how the measurements might appear in a working tool.","The site uses Astro components and editable content files. The preview lets you try the path from the homepage to research, and the source code shows how the publication records and project cards fit together."]
+  "materialiq": [
+    "MaterialIQ",
+    "How much of a measurement survives the trip from an instrument to a report?",
+    "MaterialIQ is a planned suite of six tools for scientists who need to compare measurements from different instruments while keeping the original files close at hand.",
+    "Imagine two batches of the same powder that behave differently when heated. A scientist could compare their thermal curves, check for differences in the diffraction patterns and trace both observations back to the same sample ID. Explore the six concepts below using illustrative data."
+  ],
+  "materialiq-connect": [
+    "MaterialIQ Connect",
+    "A peak in a report catches your eye. Which instrument file did it come from?",
+    "MaterialIQ Connect would keep sample IDs, units and acquisition details attached to the measurements as they move into specialist tools.",
+    "Follow Scan.xrdml in the preview. The Imports view routes the file to CrystalIQ. File details shows that the scan belongs to DEMO-001 and that its axes are diffraction angle and counts. That context makes it possible to check the plot against its source."
+  ],
+  "membraneiq": [
+    "MembraneIQ",
+    "How much can a change in lipid packing tell us about the flexibility of a membrane?",
+    "I’m developing MembraneIQ to explore how the motion of individual lipid chains relates to the mechanical properties of an entire bilayer. The starting point is solid-state NMR.",
+    "In the preview, switch from the curved bilayer to Chain order. Each bar represents a position along a lipid chain. The falling bars near the end suggest greater freedom of motion in this example. The research question is how well these profiles can predict bending stiffness when tested against independent measurements."
+  ],
+  "crystaliq": [
+    "CrystalIQ",
+    "Two powders share a chemical formula. Do their molecules stack the same way?",
+    "CrystalIQ would help scientists compare X-ray diffraction scans for signs of different crystal structures. Peak positions provide a starting point for that comparison.",
+    "The example scan has its strongest peaks at 12° and 15°. Open Peak list to check their positions. With a second sample, a scientist could look for peaks that appear or disappear, then review the scan settings before drawing conclusions about the crystal phase."
+  ],
+  "chromaiq": [
+    "ChromaIQ",
+    "If a chromatographic peak doubles in height, does its area double too?",
+    "ChromaIQ would put the HPLC trace and its integrated peak areas side by side. Scientists could check how peak width and the choice of integration boundaries affect the reported signal.",
+    "In the sample run, the peak at 4.6 minutes contributes 62% of the integrated area. Compare it with the two smaller peaks. A broad peak can contribute more signal than its height suggests, and translating area into concentration requires calibration."
+  ],
+  "spectraiq": [
+    "SpectraIQ",
+    "What could a second instrument tell you about the same sample?",
+    "SpectraIQ would bring mass spectra, Raman measurements and infrared spectra into one workspace. Each technique gives a different clue to molecular identity.",
+    "Switch from Mass spectrum to Raman in the demo. The first view groups ions by mass-to-charge ratio. The second shows signals associated with molecular vibrations. A scientist could compare each with a reference spectrum to see where the evidence agrees and where another measurement would help."
+  ],
+  "thermaliq": [
+    "ThermalIQ",
+    "A sample absorbs heat. Did it melt, lose water or undergo another change?",
+    "ThermalIQ would help scientists compare heat flow from differential scanning calorimetry with mass changes from thermogravimetric analysis.",
+    "In the preview, look for the strongest feature in the DSC trace and switch to TGA. The largest drop in mass happens later in this example. That timing gives the scientist a reason to investigate the two events separately."
+  ]
 }

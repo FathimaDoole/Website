@@ -35,20 +35,6 @@
       "Which peaks stand out in a diffraction scan? MaterialIQ reads instrument exports and keeps the original signal alongside each result.",
       "contact",
       "Discuss this project"
-    ],
-    [
-      "Career development · Personal project",
-      "CareerBuilder",
-      "Which résumé did I send, and who needs a follow-up? CareerBuilder keeps each role, application and next step together.",
-      "contact",
-      "Discuss CareerBuilder"
-    ],
-    [
-      "Open source · Web development",
-      "Science portfolio",
-      "How does a research paper become a working tool? Follow the science from a publication to a project, or explore the code behind this site.",
-      "https://github.com/FathimaDoole/Website",
-      "View source"
     ]
   ]
 }

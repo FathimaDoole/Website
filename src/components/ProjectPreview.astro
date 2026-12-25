@@ -1,7 +1,4 @@
 ---
-import home from '../content/home.json';
-import briefs from '../content/briefs.json';
-import {route} from '../lib/content';
 const {id,tag,tabs,title,accent}=Astro.props;
 // Synthetic traces for the illustrative UI only.
 const peaks=[[2.1,.19,21],[4.6,.56,62],[7.3,.15,17]];
@@ -18,7 +15,6 @@ const files=[['Scan.xrdml','CrystalIQ'],['Run.cdf','ChromaIQ'],['Sample.mzML','S
 const counts=[2,3,8,3,2,10,4,2];
 const points=counts.map((n,i)=>[34+56*i,125-10*n]);
 const order=[.23,.229,.22,.225,.206,.204,.194,.191,.168,.163,.139,.128,.107,.08,.047];
-const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analytical Chemist','Applied','Schedule follow-up'],['Research Associate','Saved','Tailor résumé']];
 ---
    <div class="screen" data-project-preview style={{'--accent':accent}}>
      <div class="bar">
@@ -74,9 +70,6 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
          <div><strong>Peak 01</strong><span>12°</span><em>8</em></div>
          <div><strong>Peak 02</strong><span>15°</span><em>10</em></div>
        </div>}
-       {id==='careerbuilder' && <div class="lines">{roles.map(row=><div><strong>{row[0]}</strong><em>{row[j+1]}</em></div>)}</div>}
-       {id==='scienceportfolio' && j===0 && <a class="mini" href={route()}><img loading="lazy" src={route()+'uploads/portrait.png'} alt=""/><span>FD　{home.name}</span><strong>{home.headline}</strong></a>}
-       {id==='scienceportfolio' && j===1 && <div class="lines">{briefs.map(b=><a href={route('research/'+b.slug)}>{b.title} ↗</a>)}</div>}
      </div>)}
    </div>
 
@@ -111,9 +104,5 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
 .lines em{color:var(--accent);font-style:normal;text-align:right}
 .lines em:before{content:'';display:inline-block;width:.48em;height:.48em;border-radius:50%;margin-right:.45em;background:currentColor}
 .lines span{color:#b7cee4}
-.mini{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:.8em;padding-left:6%;background:#0c2852}
-.mini img{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;mask-image:linear-gradient(to right,transparent 4%,black 28%);z-index:-1}
-.mini span{font-size:clamp(11px,2.7cqw,15px);color:#bce3ff}
-.mini strong{white-space:pre-line;font-size:4.45cqw;letter-spacing:-.045em;line-height:1.1}
 @container(max-width:355px){.bar,.bar div{flex-wrap:wrap}.bar span{width:100%;padding-left:.4em}.bar button{padding:.4em .5em}.view text{font-size:16px}.bar button{min-height:40px}.mini strong{font-size:4.6cqw}.lines div{gap:.6em}.lines{padding:0 3%}}
 </style>

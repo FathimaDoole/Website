@@ -8,7 +8,7 @@ import {sections,route,articles} from '../lib/content';
 import studies from '../content/scholar.json';
 const {title,description=home.seo,study,active='missing'}=Astro.props;
 const nav=[['','Home'],['about','About'],['research','Research'],['projects','Projects'],['blogs','Blog'],['contact','Contact']];
-const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),...sections.map(s=>[s.title,route(s.slug),s.text]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MaterialIQ',route('projects')+'#materialiq','Scientific instrument data and analysis'],...modules.map(m=>[m.title,route('projects')+'#'+m.id,[m.area,...m.areas].join(' · ')]),['CareerBuilder',route('projects')+'#careerbuilder','']];
+const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),...sections.map(s=>[s.title,route(s.slug),s.text]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MaterialIQ',route('projects/materialiq'),'Scientific instrument data and analysis'],...modules.map(m=>[m.title,route('projects/'+m.id),[m.area,...m.areas].join(' · ')])];
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -30,4 +30,4 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
-<script is:inline src={route()+'studio/portfolio.js?v=nav1'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=verse2"}></script>}<script is:inline defer src={route()+"studio/ambient.js"} data-section={active || "home"}></script></body></html>
+<script is:inline src={route()+'studio/portfolio.js?v=nav1'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=questions3"}></script>}<script is:inline defer src={route()+"studio/ambient.js"} data-section={active || "home"}></script></body></html>

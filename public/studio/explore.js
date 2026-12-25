@@ -21,7 +21,7 @@
  const starters=['What is MembraneIQ','research interests','résumé','contact']
  const groups=[
    ['try MembraneIQ','What is MembraneIQ','lipid bilayer','projects','use AI','lipid chain'],
-   ['MaterialIQ','CareerBuilder','projects','website code'],
+   ['MaterialIQ','CrystalIQ','ChromaIQ','SpectraIQ','ThermalIQ'],
    ['main research','study about membranes','supervised','publications','cited','FDA'],
    ['earn her PhD','awards','grants','certifications','mentor students'],
    ['experience','résumé','active ingredient','polymer','contact'],
@@ -75,12 +75,14 @@
    return d[b.length]<=limit ? .64 : 0
  }
  function match(query){
-   const exact=index.find(r=>normalize(r.title)===normalize(query))
-   if(exact)return exact
    const words=tokens(query).filter(w=>!['fathima','doole','fatima'].includes(w))
    if(!words.length)return /fath?ima|doole|who are you/i.test(query)?byTitle('Who is'):null
    const has=w=>words.includes(w)
-   if(has('membraneiq')||current?.title.includes('MembraneIQ')&&!has('materialiq')&&!has('careerbuilder')&&/\b(it|this|demo|try|access)\b/i.test(query)){
+   const exact=index.find(r=>normalize(r.title).replace(/[^a-z0-9]/g,'')===normalize(query).replace(/[^a-z0-9]/g,''))
+   if(exact)return exact
+   if(has('researchgate')||has('gate')&&has('research'))return byTitle('ResearchGate')
+   if(has('materialiq')&&has('connect'))return byTitle('MaterialIQ Connect')
+   if(has('membraneiq')||current?.title.includes('MembraneIQ')&&!has('materialiq')&&/\b(it|this|demo|try|access)\b/i.test(query)){
      if(words.some(w=>['try','demo','access','available','release','price','beta'].includes(w)))return byTitle('try MembraneIQ')
      if(has('membraneiq'))return byTitle('What is MembraneIQ')
    }
@@ -91,7 +93,7 @@
    if(/\b(where does .*work|where .*working|current (job|position|role|employer)|work experience|years of experience)\b/i.test(query)||words.length===1&&has('work'))return byTitle('experience')
    if(words.length===1&&has('ai'))return byTitle('use AI')
    if(has('materialiq'))return byTitle('What is MaterialIQ')
-   if(has('careerbuilder'))return byTitle('What is CareerBuilder')
+
    if(has('research')&&words.length===1)return byTitle('main research')
    if(has('contact')||has('email'))return byTitle('contact')
    let score=0,best=null
