@@ -14,17 +14,28 @@ nav{font-size:.77em;gap:.25em;font-weight:500}nav a{padding:.65em 1.45em}nav a:f
 .tools .pill,.summary .pill{height:2.62em;padding:0 1.32em}
 .hero{position:relative;min-height:24em}.art{position:absolute;right:-1.55em;top:0;bottom:-2em;width:41.25em;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 11%),linear-gradient(to bottom,transparent,#000 3%,#000 91%,transparent);mask-composite:intersect}
 .portrait-frame{position:relative;transform-origin:40% 23%}
-.science-motion{
+.science-motion,.portrait-frame::after{
  /* The source's first 104 of 1888 pixels contain stray lettering. */
  position:absolute;top:0;right:0;width:94.4915%;height:100%;object-fit:fill;
  pointer-events:none;opacity:0;
+ /* Exclude the face, scarf and shoulder even at peak brightness. */
+ clip-path:polygon(0 0,23% 0,23% 45%,22.8% 57%,28% 63%,28% 100%,0 100%,0 0,
+  100% 0,100% 100%,60% 100%,62% 90%,76% 75%,80% 64%,80% 0,100% 0);
  mask-image:
-  radial-gradient(ellipse 12.7% 24% at 10% 56%,black 76%,transparent),
-  radial-gradient(ellipse 14.8% 29% at 93.65% 32%,black 83%,transparent),
+  radial-gradient(ellipse 16% 28% at 8.5% 55%,black 84%,transparent),
+  radial-gradient(ellipse 15% 26% at 95% 32%,black 66%,transparent),
   radial-gradient(ellipse 30.7% 23% at 90.48% 85%,black 85%,transparent),
   radial-gradient(ellipse 26.46% 14% at 84.13% 98%,black 84%,transparent);
 }
-@media(prefers-reduced-motion:reduce){.science-motion{display:none}}
+.science-motion{filter:saturate(1.22) brightness(1.1) contrast(1.06)}
+.portrait-frame::after{
+ content:"";opacity:var(--light,0);mix-blend-mode:screen;
+ background:
+  radial-gradient(ellipse 9% 14% at var(--bond) var(--atom),#a9ffffaf,#22bdff60 41%,transparent),
+  radial-gradient(ellipse 13% 13% at 91% var(--strand),#f4d3ffb0,#9851ff77 40%,transparent),
+  radial-gradient(ellipse 10% 16% at var(--wave) var(--crest),#ffd4ffcd,#dc60ff60 46%,transparent);
+}
+@media(prefers-reduced-motion:reduce){.science-motion,.portrait-frame::after{display:none}}
 .art img{width:100%;display:block;transform-origin:40% 23%;clip-path:polygon(0 0,0 18%,7% 18%,7% 48%,0 48%,0 100%,100% 100%,100% 0)}
 .copy{position:relative;width:28em;padding:3.25em 0 2.7em 1.45em}
 .eyebrow,small{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#c7d8ff;font-size:.9em}

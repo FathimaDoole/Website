@@ -65,47 +65,66 @@ dialog.onclick=e=>{if(e.target===dialog&&!dialog.matches(':hover'))dismiss()}
 addEventListener('hashchange',route);route()
 const portrait=$('.portrait-frame'),clip=$('.science-motion')
 const scrubEnabled=clip && !navigator.connection?.saveData &&
- (CSS.supports('mask-image','radial-gradient(black, transparent)') ||
- CSS.supports('-webkit-mask-image','radial-gradient(black, transparent)'))
-if(scrubEnabled){
- clip.addEventListener('loadeddata',queue)
- clip.addEventListener('seeked',queue)
- clip.addEventListener('error',()=>{clip.style.opacity='0'})
-}
-let queued=false
-function motion(){
- queued=false
- const travel=Math.min(document.documentElement.scrollHeight-innerHeight,$(".hero")?.offsetHeight||innerHeight),p=travel>0?Math.min(1,Math.max(0,scrollY/travel)):0
- const zoom=reduced.matches||p===1?0:.035*Math.sin(Math.PI*p)
- if(!portrait)return
- portrait.style.transform=zoom?'scale('+(1+zoom)+')':'none'
- if(!scrubEnabled)return
- if(!zoom || clip.error || portrait.getBoundingClientRect().bottom<=0){
-  clip.style.opacity='0'
-  return
- }
- // Seek only after the previous frame is decoded, even on fast trackpad scrolls.
- if(!clip.src){
-  // A local blob also supports reverse seeking on hosts without byte ranges.
-  if(clip.dataset.loading)return
-  clip.dataset.loading='true'
-  fetch(clip.dataset.src).then(response=>{
-   if(!response.ok)throw Error('Motion unavailable')
-   return response.blob()
-  }).then(file=>{
-   clip.preload='auto'
-   clip.src=URL.createObjectURL(file)
-  }).catch(()=>{clip.style.opacity='0'})
-  return
- }
- if(clip.seeking || clip.readyState<2 || !Number.isFinite(clip.duration))return
- const progress=Math.min(1,scrollY/Math.max(1,portrait.offsetHeight*.6))
- const target=progress*Math.max(0,clip.duration-1/30)
- clip.style.opacity=Math.min(1,progress*10,(1-p)*8)
- if(Math.abs(clip.currentTime-target)>1/60)clip.currentTime=target
-}
+ CSS.supports('mask-image','radial-gradient(black, transparent)')
+let queued=false,progress=0,lastTick=0
 function queue(){if(!queued){queued=true;requestAnimationFrame(motion)}}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',queue);motion()
+
+async function prepareClip(){
+ if(reduced.matches || clip.dataset.loading || portrait.getBoundingClientRect().bottom<=0)return
+ clip.dataset.loading='true'
+ try{
+  // Local seeking also works on hosts that do not serve byte ranges.
+  const response=await fetch(clip.dataset.src)
+  if(!response.ok)return
+  const file=await response.blob()
+  clip.preload='auto'
+  clip.src=URL.createObjectURL(file)
+ }catch{ /* The original illustration stays visible offline. */ }
+}
+
+function motion(now){
+ queued=false
+ const box=portrait.getBoundingClientRect()
+ const travel=Math.min(document.documentElement.scrollHeight-innerHeight,box.height*.86)
+ if(reduced.matches || clip.error || travel<=0 || scrollY<=0 || box.bottom<=0){
+  progress=box.bottom<=0?1:0
+  lastTick=0
+  portrait.style.removeProperty('--light')
+  clip.style.opacity='0'
+  if(!reduced.matches && box.bottom>0)prepareClip()
+  return
+ }
+ prepareClip()
+ if(clip.readyState<2 || !Number.isFinite(clip.duration))return
+ // Ease through missed frames after large wheel deltas. Never delay document scroll.
+ const goal=Math.min(1,scrollY/travel)
+ const dt=lastTick?Math.min(64,now-lastTick):16
+ lastTick=now
+ const gap=goal-progress
+ const step=Math.min(.00042*dt,Math.abs(gap)*(1-Math.exp(-dt/170)))
+ progress=Math.abs(gap)<.001?goal:progress+Math.sign(gap)*step
+ if(progress!==goal)queue()
+ else lastTick=0
+ const opacity=Math.min(1,progress*16,box.bottom/(box.height*.16))
+ const target=progress*(clip.duration-1/24)
+ // Limit seeks to decoded frames. The light follows the actual movie time.
+ if(!clip.seeking && Math.abs(clip.currentTime-target)>1/48)clip.currentTime=target
+ const t=clip.currentTime/clip.duration
+ clip.style.opacity=opacity
+ portrait.style.setProperty('--light',opacity*(.52+.48*Math.sin(Math.PI*t)))
+ portrait.style.setProperty('--bond',(17-11*t)+'%')
+ portrait.style.setProperty('--atom',(40+25*t)+'%')
+ portrait.style.setProperty('--strand',(48-32*t)+'%')
+ portrait.style.setProperty('--wave',(64+37*t)+'%')
+ portrait.style.setProperty('--crest',(94-22*Math.sin(t*2))+'%')
+}
+if(scrubEnabled){
+ for(const event of ['loadeddata','seeked','error'])clip.addEventListener(event,queue)
+ addEventListener('scroll',queue,{passive:true})
+ addEventListener('resize',queue)
+ reduced.addEventListener('change',queue)
+ queue()
+}
 // Optional visual editing. Export a clean HTML file without runtime SVGs or editor controls.
 if($('.hero')&&new URLSearchParams(location.search).has('edit')){
  const bar=document.createElement('div');bar.className='editor'
