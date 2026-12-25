@@ -16,7 +16,7 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 <Discovery {title} {description} {active} {study}/>
 <link rel="preload" as="font" type="font/ttf" crossorigin="anonymous" href={route()+'studio/dm-sans700.ttf'}/>
 <link rel="stylesheet" href={route()+'studio/design.css?v=spacing1'}/>
-{active===""&&<link rel="stylesheet" href={route()+"studio/explore.css?v=verse1"}/> }
+{active===""&&<link rel="stylesheet" href={route()+"studio/explore.css?v=verse2"}/> }
 <link rel="stylesheet" href={route()+'studio/navigation.css'}/>
 </head><body><div class="canvas"><div class="nav-rail">
 <header><a class="brand" href={route()}><img src={route()+"studio/FD.svg?v=2"} width="180" height="100" alt="" style="width:2.95em;height:auto;display:block"/><b data-edit>{home.name}</b></a>
@@ -30,4 +30,4 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
-<script is:inline src={route()+'studio/portfolio.js?v=nav1'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=bilayer1"}></script>}<script is:inline defer src={route()+"studio/ambient.js"} data-section={active || "home"}></script></body></html>
+<script is:inline src={route()+'studio/portfolio.js?v=nav1'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=verse2"}></script>}<script is:inline defer src={route()+"studio/ambient.js"} data-section={active || "home"}></script></body></html>

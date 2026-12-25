@@ -190,6 +190,15 @@
    }
  }
  const film=root.querySelector('.render video')
+ const verse=root.querySelector('.verse')
+ if(verse && 'IntersectionObserver' in window){
+   const observer=new IntersectionObserver(([entry])=>{
+     if(!entry.isIntersecting)return
+     verse.classList.add('revealed')
+     observer.disconnect()
+   })
+   observer.observe(verse)
+ }
  const toggle=root.querySelector('.bilayer-toggle')
  let frame=0, elapsed=0, previous=0, paused=false, active=false, painted=false
  function sync(){
@@ -228,6 +237,8 @@
  }
  toggle.onclick=()=>{
    paused=!paused
+   verse?.classList.toggle('motion-paused',paused)
+   if(paused)verse?.classList.add('settled')
    toggle.textContent=paused?'Play motion':'Pause motion'
    sync()
  }
