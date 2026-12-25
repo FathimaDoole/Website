@@ -1,0 +1,66 @@
+---
+// FormSubmit's public alias, never the mailbox or activation URL.
+const alias = import.meta.env.PUBLIC_CONTACT_FORM_ID || '';
+const endpoint = /^[a-zA-Z0-9_-]{12,100}$/.test(alias) ? 'https://formsubmit.co/ajax/'+alias : '';
+---
+<article class="glass contact-card">
+  <h2>Send a message</h2>
+  {endpoint ? <>
+    <p>Tell me about your project, question or invitation. I’ll reply to the email address you provide.</p>
+    <form id="inquiry" method="post" action={endpoint}>
+      <label>Your name<input name="name" required autocomplete="name" maxlength="100" placeholder="Full name" /></label>
+      <label>Your email<input name="email" type="email" required autocomplete="email" maxlength="254" placeholder="you@example.com" /></label>
+      <label>Message<textarea name="message" required rows="5" maxlength="4000" placeholder="Hi Fathima, I’d like to discuss…"></textarea></label>
+      <input type="hidden" name="_subject" value="New inquiry from Fathima Doole’s portfolio"/>
+      <input hidden tabindex="-1" aria-hidden="true" name="_honey" autocomplete="off" style="display:none"/>
+      <p class="privacy">FormSubmit processes your message for email delivery. Please leave out confidential or patient information.</p>
+      <button type="submit" class="pill primary arrow">Send message</button>
+      <p role="status" id="notice"></p>
+    </form>
+  </> : <>
+    <p>Email delivery is awaiting activation. For now, send me a message on LinkedIn with your topic and preferred timeline.</p>
+    <a href="https://www.linkedin.com/in/fathimadoole/" class="pill primary arrow">Message on LinkedIn</a>
+  </>}
+</article>
+<style>
+  .contact-card label{display:block;font-size:.9em;font-weight:600;margin:1.2em 0}
+  .contact-card input,.contact-card textarea{font-weight:400;font-size:max(1em,16px);margin-top:.4em}
+  .contact-card .privacy{font-size:.78em;line-height:1.55}
+  #notice:empty{display:none}
+  button:disabled{opacity:.65;cursor:wait}
+</style>
+<script>
+  const form=document.querySelector<HTMLFormElement>('#inquiry')
+  if(form){
+    const notice=form.querySelector<HTMLElement>('#notice')!
+    const button=form.querySelector('button')!
+    form.addEventListener('submit',async event=>{
+      event.preventDefault()
+      if(button.disabled)return
+      for(const field of form.querySelectorAll<HTMLInputElement|HTMLTextAreaElement>('[required]')){
+        field.value=field.value.trim()
+      }
+      if(!form.reportValidity())return
+      const data=new FormData(form)
+      if(data.get('_honey'))return
+      const controller=new AbortController()
+      const timer=setTimeout(()=>controller.abort(),18000)
+      button.disabled=true
+      form.setAttribute('aria-busy','true')
+      notice.textContent='Sending…'
+      try{
+        const res=await fetch(form.action,{method:'POST',body:data,headers:{Accept:'application/json'},signal:controller.signal})
+        const reply=await res.json()
+        if(!res.ok||!(reply.success===true||reply.success==='true'))throw new Error('unconfirmed')
+        notice.textContent='Thank you. Your message was accepted for delivery.'
+        if(['name','email','message'].every(key=>data.get(key)===new FormData(form).get(key)))form.reset()
+      }catch{
+        notice.textContent='We couldn’t confirm delivery. Your message is still here. Please try again or contact me on LinkedIn.'
+      }finally{
+        clearTimeout(timer)
+        button.disabled=false
+        form.removeAttribute('aria-busy')
+      }
+    })
+  }
+</script>

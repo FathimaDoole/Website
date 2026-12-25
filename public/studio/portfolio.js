@@ -57,7 +57,6 @@ function route(){
  }
  if(id==='tour')tour()
 }
-if($('#copy'))$('#copy').onclick=async()=>{const box=$('textarea');if(!box.value.trim()){box.focus();return}try{await navigator.clipboard.writeText(box.value);$('#notice').textContent='Copied. Paste your message into LinkedIn to send it.'}catch{box.select();$('#notice').textContent='Use Ctrl+C or ⌘C to copy the selected message.'}}
 if($('#filter'))$('#filter').oninput=e=>{
  const term=e.target.value.trim().toLowerCase()
  for(const a of all('.records a'))a.hidden=!a.textContent.toLowerCase().includes(term)

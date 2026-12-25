@@ -1,4 +1,5 @@
 ---
+import ContactForm from "../components/ContactForm.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
 import Recognition from "../components/Recognition.astro";
 import briefs from '../content/briefs.json';
@@ -18,7 +19,7 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 <div><small>Fathima Doole · {id==='about'?'About':id==='blogs'?'Writing':s.title}</small>
 <h1>{s.title}</h1><p>{s.text}</p>
 <div class="actions">
-{safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
+{id!=='contact'&&safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
 {upload(s.document)&&<a class="pill" href={upload(s.document)}>View PDF</a>}
 {links.map(l=><a class="pill" href={route(l)}>{sections.find(t=>t.slug===l)?.title}</a>)}
 </div></div>
@@ -144,6 +145,6 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 <div class="records">{(id==='research'?selected:papers).map(p=><a href={p.url}><small>{p.year}</small><div><strong>{p.title}</strong><p>{p.venue}</p></div><span>↗</span></a>)}</div><p id="none" hidden>No matching records.</p>
 {id==='research'&&<a class="pill primary arrow" href={route('publications')}>All publications</a>}
 </section>}
-{id==='contact'&&<div class="collection"><article class="glass"><h2>Draft a message</h2><p>Copy your note, then paste it into LinkedIn to send it.</p><textarea aria-label="Message" rows="5" placeholder="Hi Fathima, I’d like to discuss…"></textarea><button class="pill" id="copy">Copy message</button><p id="notice" role="status"></p></article>
+{id==='contact'&&<div class="collection"><ContactForm/>
 <article class="glass"><h2>Professional profiles</h2><a class="row" href={s.link}>LinkedIn</a><a class="row" href="https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en">Google Scholar</a><a class="row" href="https://github.com/FathimaDoole">GitHub</a></article></div>}
 </section></Site>
