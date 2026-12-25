@@ -98,3 +98,15 @@ body{background-size:100% 1400px}
 .ask .answers details[open] summary{color:var(--ice)}
 .ask #reply{font-size:.9em}
 .ask #reply.answered{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.answers #suggestions{margin-top:1em}
+
+.render .verse{margin:1.2em 5% 1.6em;text-align:center;border-top:1px solid #a5ccff36;padding-top:1em}
+.verse blockquote{margin:0}
+.render .verse [lang=ar]{color:#a0efff;font:normal clamp(24px,2.1cqw,36px)/1.85 "Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;letter-spacing:normal;margin:0;text-wrap:balance}
+.render .verse [lang=en]{color:#f7f4ec;font:italic clamp(16px,1.24cqw,22px)/1.5 Georgia,serif;margin:.3em 0;text-wrap:balance}
+.render .verse figcaption a{display:inline-block;color:var(--iris);font:700 .8em DM,sans-serif;padding:.5em;letter-spacing:.045em}
+@supports (animation-timeline:view()){
+ @media(prefers-reduced-motion:no-preference){
+  .verse{animation:verse-in linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+  @keyframes verse-in{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ }
+}

@@ -3,54 +3,95 @@
     "id": "materialiq-connect",
     "title": "MaterialIQ Connect",
     "area": "Instrument integration",
-    "body": "Bring instrument exports into one workspace. Trace a measurement back to its original file, units and sample ID.",
-    "tabs": ["Imports", "File details"],
-    "areas": ["Raw files", "Metadata", "Traceability"],
+    "body": "Can you trace a result back to the instrument that produced it? MaterialIQ Connect would keep each measurement with its original file, sample ID and units. Select File details to see what travels with a diffraction scan.",
+    "tabs": [
+      "Imports",
+      "File details"
+    ],
+    "areas": [
+      "Raw files",
+      "Metadata",
+      "Traceability"
+    ],
     "accent": "#80d9ff"
   },
   {
     "id": "membraneiq",
     "title": "MembraneIQ",
     "area": "Membrane biophysics",
-    "body": "Explore how lipids pack together. Compare a bilayer model with chain order profiles derived from solid-state NMR.",
-    "tabs": ["Bilayer", "Chain order"],
-    "areas": ["NMR", "Lipid packing", "Elasticity"],
+    "body": "What makes one lipid membrane bend more easily than another? I’m developing MembraneIQ to connect solid-state NMR measurements with the way lipid chains pack together. Switch from the bilayer to the chain order profile to see the same question at two scales.",
+    "tabs": [
+      "Bilayer",
+      "Chain order"
+    ],
+    "areas": [
+      "NMR",
+      "Lipid packing",
+      "Elasticity"
+    ],
     "accent": "#c6b0ff"
   },
   {
     "id": "crystaliq",
     "title": "CrystalIQ",
     "area": "Crystal characterization",
-    "body": "Compare X-ray diffraction patterns across samples. Switch from the full scan to individual peak positions and intensities.",
-    "tabs": ["XRD scan", "Peak list"],
-    "areas": ["XRD", "Crystal phases", "Peaks"],
+    "body": "Can two samples of the same compound have different crystal structures? CrystalIQ would help scientists compare X-ray diffraction patterns for clues. Look for the two strongest peaks in this scan, then check their positions in the peak list.",
+    "tabs": [
+      "XRD scan",
+      "Peak list"
+    ],
+    "areas": [
+      "XRD",
+      "Crystal phases",
+      "Peaks"
+    ],
     "accent": "#67e7d1"
   },
   {
     "id": "chromaiq",
     "title": "ChromaIQ",
     "area": "Chromatography",
-    "body": "Inspect an HPLC chromatogram and see how much each peak contributes to the total signal. Compare retention times and peak areas.",
-    "tabs": ["HPLC", "Peak areas"],
-    "areas": ["Chromatography", "Integration"],
+    "body": "Does the tallest peak account for most of the signal? A peak’s width matters too. ChromaIQ would let scientists compare retention times and peak areas across HPLC runs. Try estimating the middle peak’s share before opening Peak areas.",
+    "tabs": [
+      "HPLC",
+      "Peak areas"
+    ],
+    "areas": [
+      "Chromatography",
+      "Integration"
+    ],
     "accent": "#ffbd93"
   },
   {
     "id": "spectraiq",
     "title": "SpectraIQ",
     "area": "Molecular spectroscopy",
-    "body": "Explore molecular fingerprints from mass spectrometry, FTIR and Raman measurements. Preview how a spectrum changes between techniques.",
-    "tabs": ["Mass spectrum", "Raman"],
-    "areas": ["MS", "FTIR", "Raman"],
+    "body": "What can two different spectra reveal about a molecule? A mass spectrum separates ions by mass-to-charge ratio. Raman spectroscopy reveals molecular vibrations. SpectraIQ would bring these views together with FTIR data to help compare samples.",
+    "tabs": [
+      "Mass spectrum",
+      "Raman"
+    ],
+    "areas": [
+      "MS",
+      "FTIR",
+      "Raman"
+    ],
     "accent": "#e8afff"
   },
   {
     "id": "thermaliq",
     "title": "ThermalIQ",
     "area": "Thermal analysis",
-    "body": "Follow a sample as it heats up. Compare changes in heat flow with the mass remaining at each temperature.",
-    "tabs": ["DSC", "TGA"],
-    "areas": ["Heat flow", "Mass loss", "Transitions"],
+    "body": "When a sample absorbs heat, does it also lose mass? ThermalIQ would pair heat flow with weight changes as a sample warms. Compare the DSC peak with the steps in the TGA curve to see whether the two events happen together.",
+    "tabs": [
+      "DSC",
+      "TGA"
+    ],
+    "areas": [
+      "Heat flow",
+      "Mass loss",
+      "Transitions"
+    ],
     "accent": "#ff9fb5"
   }
 ]
