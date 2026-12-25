@@ -48,25 +48,29 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   <h2 id="collaborator-heading">Research Collaborators</h2>
   <div class="collection">
     {[
-      {name:'Minkyu Kim',role:'Principal Investigator',school:'University of Arizona',photo:'kim.webp',
-       honor:'2022 NSF CAREER Award',source:'https://mse.engineering.arizona.edu/news-events/kim-wins-nsf-career-award',
-       bio:'Kim is an associate professor of materials science and biomedical engineering. His research on protein-based drug carriers draws on the way red blood cells squeeze through narrow vessels and recover their shape.',
-       profile:'https://www.mse.engineering.arizona.edu/faculty-staff/faculty/minkyu-kim',
-       work:'https://www.sciencedirect.com/science/article/pii/S2666542523000206',label:'Read our 2023 review',
-       note:'In the Kim Research Group, I studied how engineered proteins assemble and how they can carry antimicrobial peptides.'},
       {name:'Michael F. Brown',role:'Principal Investigator',school:'University of Arizona',photo:'brown.webp',
+       education:[['A.B. & Ph.D.','University of California, Santa Cruz','ucsc.png']],
        honor:'AAAS Fellow · Biophysical Society Avanti Award',source:'https://cbc.arizona.edu/michael-brown-research-publications',
        bio:'Brown is a professor of chemistry and biochemistry who uses NMR to study how lipids and proteins move in membranes. The American Association for the Advancement of Science elected him a fellow in 2012. He received the Avanti Award in 2014.',
        profile:'https://cbc.arizona.edu/person/michael-brown',
        work:'https://pubmed.ncbi.nlm.nih.gov/36219221/',label:'Read our 2022 review',
        note:'My doctoral work with Michael Brown connected membrane biophysics and solid-state NMR. We reviewed how cholesterol changes membrane stiffness.'},
+      {name:'Minkyu Kim',role:'Principal Investigator',school:'University of Arizona',photo:'kim.webp',
+       education:[['B.S.','Kyung Hee University','khu.png'],['Ph.D.','Duke University','duke.png']],
+       honor:'2022 NSF CAREER Award',source:'https://mse.engineering.arizona.edu/news-events/kim-wins-nsf-career-award',
+       bio:'Kim is an associate professor of materials science and biomedical engineering. His research on protein-based drug carriers draws on the way red blood cells squeeze through narrow vessels and recover their shape.',
+       profile:'https://www.mse.engineering.arizona.edu/faculty-staff/faculty/minkyu-kim',
+       work:'https://www.sciencedirect.com/science/article/pii/S2666542523000206',label:'Read our 2023 review',
+       note:'In the Kim Research Group, I studied how engineered proteins assemble and how they can carry antimicrobial peptides.'},
       {name:'Abhishek Singharoy',role:'Direct Research Supervisor',school:'Arizona State University',photo:'singharoy.png',
+       education:[['B.Sc.',"St. Xavier’s College, Kolkata",'sxc.png'],['Ph.D.','Indiana University Bloomington','iu.png']],
        honor:'2019 NSF CAREER Award',source:'https://news.asu.edu/20191112-sms-professor-tackles-life-atomic-level-nsf-career-award',
        bio:'Singharoy is an associate professor in the School of Molecular Sciences. He uses computer simulations to study how molecular machines in cell membranes convert energy, tracing the process down to individual atoms.',
        profile:'https://search.asu.edu/profile/3146260',
        work:'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2021-mrs-spring-meeting/2021-mrs-spring-meeting-3559599',label:'View our 2021 presentation',
        note:'I worked directly under Abhishek Singharoy. Our joint research included the design of artificial proteins to carry antimicrobial peptides.'},
       {name:'Rana Ashkar',role:'Research Collaborator',school:'Virginia Tech',photo:'ashkar.jpg',
+       education:[['B.Sc.','Lebanese University','lu.svg'],['Ph.D.','Indiana University Bloomington','iu.png']],
        honor:'2025 Sloan Research Fellow in Physics',source:'https://news.vt.edu/content/news_vt_edu/en/articles/2025/03/science-sloan-fellow.html',
        bio:'Ashkar is an associate professor of physics and a Patricia Caldwell Faculty Fellow. Her lab studies how the molecules in a cell membrane affect its flexibility. She was one of 126 researchers across all fields selected for a Sloan Research Fellowship in 2025.',
        profile:'https://www.phys.vt.edu/About/people/Faculty/RanaAshkar.html',
@@ -79,6 +83,12 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
         </a>
         <div><small>{person.role}</small><h3>{person.name}</h3><p>{person.school}</p></div>
       </div>
+      <dl class="degrees" aria-label="Education">
+        {person.education.map(([degree,university,logo])=><div>
+          <dt>{degree}</dt>
+          <dd><img src={route()+'uploads/universities/'+logo} alt="" width="68" height="48" loading="lazy"/>{university}</dd>
+        </div>)}
+      </dl>
       <a class="honor" href={person.source}>{person.honor} ↗</a>
       <p>{person.bio}</p>
       <h4>My work with {person.name}</h4>
@@ -96,11 +106,17 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   #collaborators h3{font-size:1.32em;margin:1.3em 0 .25em}
   #collaborators .faculty h3{margin:.24em 0;line-height:1.14}
   #collaborators .faculty p{font-size:.9em}
+  .degrees{display:flex;flex-wrap:wrap;align-content:center;gap:.9em;width:100%;margin:0 0 1.2em;padding:1em 0;border-block:var(--edge)}
+  .degrees>div{position:relative;flex:1 1 12.4em;padding-left:4.25em;box-sizing:border-box;min-height:3em;display:flex;flex-direction:column;justify-content:center}
+  .degrees dt{font-size:.8em;font-weight:700;color:var(--ice);letter-spacing:.04em}
+  .degrees dd{font-size:.86em;line-height:1.32;margin:.2em 0 0}
+  .degrees img{position:absolute;left:0;top:50%;transform:translateY(-50%);background:white;border-radius:8px;object-fit:contain;width:4.25em;height:3.15em;padding:4px;box-sizing:border-box}
+  @media(min-width:1100px){.degrees{min-height:6.5em}}
   #collaborators .honor{color:#bceaff;font-weight:700;line-height:1.45;margin:0 0 .6em;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#a0caff77}
   #collaborators .honor:hover{color:white}
   #collaborators h4{font-size:1em;margin-bottom:.4em}
   #collaborators article>p{margin-bottom:1.3em}
-  #collaborators .row:first-of-type{margin-top:auto}
+  #collaborators article>p+.row{margin-top:auto}
   @media(max-width:500px){
     #collaborators .faculty{gap:.75em;flex-wrap:wrap}
     #collaborators .faculty div{flex:1 1 140px}
