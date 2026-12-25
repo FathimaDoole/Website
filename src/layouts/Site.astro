@@ -26,7 +26,7 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 <script is:inline src={route()+'studio/navigation.js'}></script>
 <main id="main">
 <slot/>
-{Astro.props.expandedFooter?<PortfolioFooter active={active}/>:active!==''&&<footer>{sections.map(s=><a href={route(s.slug)}>{s.title}</a>)}</footer>}
+{active!==''&&<PortfolioFooter active={active}/>}
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>

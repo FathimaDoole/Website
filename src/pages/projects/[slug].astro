@@ -12,7 +12,7 @@ const modules=groups[0].cards;
 const item=projects.find(m=>m.id===slug);
 const previews=suite?modules:[item!];
 ---
-<Site title={title} description={description} active="projects" expandedFooter>
+<Site title={title} description={description} active="projects">
 <article class="inside detail">
 <a class="back" href={route('projects')+'#'+slug}>← Back to projects</a>
 <small>{item?.area||'Project summary'}</small>

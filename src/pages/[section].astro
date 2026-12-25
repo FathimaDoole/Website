@@ -14,7 +14,7 @@ const id=s.slug;
 const links=id==='about'?['cv','research','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
 const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol stiffening of lipid membranes$|from synthesis to membrane/i.test(p.title));
 ---
-<Site title={s.title} description={s.text} active={id} expandedFooter={['about','research','projects','blogs','contact'].includes(id)}>
+<Site title={s.title} description={s.text} active={id}>
 <section class="inside">
 <div class="intro">
 <div><small>Fathima Doole · {id==='cv'?'Curriculum vitae':id==='about'?'About':id==='blogs'?'Writing':s.title}</small>

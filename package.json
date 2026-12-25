@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node src/library-footer.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
