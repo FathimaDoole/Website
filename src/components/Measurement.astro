@@ -1,6 +1,7 @@
 <aside id="fd-choice" hidden aria-label="Analytics choices">
   <strong>Help improve this portfolio</strong>
-  <p>With your permission, Google Analytics uses cookies to measure visits, referral sources and engagement. Change your choice in the footer anytime. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses data</a></p>
+  <p>With your permission, Google Analytics measures visits and referrals. Microsoft Clarity creates heatmaps and session recordings of clicks and scrolling. Both use cookies. You can change your choice in the footer anytime.</p>
+  <p>Privacy information · <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google</a> · <a href="https://privacy.microsoft.com/privacystatement" target="_blank" rel="noopener noreferrer">Microsoft</a></p>
   <div><button type="button" value="no">Decline</button><button type="button" value="yes">Allow analytics</button></div>
 </aside>
 <style>
@@ -17,11 +18,16 @@
 (()=>{
   const panel=document.getElementById('fd-choice'), reopen=document.getElementById('fd-privacy');
   if(location.hostname!=='fathimadoole.com'||!reopen||new URLSearchParams(location.search).has('edit')) return;
-  const key='fd-analytics-v1', id='G-GR9LV2FKGK';
+  const key='fd-analytics-v2', id='G-GR9LV2FKGK';
   const canonical=document.querySelector('link[rel=canonical]')?.href;
   const eligible=canonical && new URL(canonical).pathname===location.pathname &&
     !/^\/contact\/?$/.test(location.pathname);
-  function read(){try{return localStorage.getItem(key)}catch{return null}}
+  // An earlier choice covered only Google. Keep refusals and ask again before enabling replay.
+  function read(){
+    try{
+      return localStorage.getItem(key) ?? (localStorage.getItem('fd-analytics-v1')==='no'?'no':null);
+    }catch{return null}
+  }
   let choice=read(), running=false;
   function gtag(){window.dataLayer.push(arguments)}
   function start(){
@@ -47,10 +53,13 @@
   }
   function stop(){
     window['ga-disable-'+id]=true;
-    if(running) gtag('consent','update',{analytics_storage:'denied'});
+    if(running){
+      gtag('consent','update',{analytics_storage:'denied'});
+      if(typeof window.clarity==='function') window.clarity('consentv2',{ad_Storage:'denied',analytics_Storage:'denied'});
+    }
     for(const pair of document.cookie.split(';')){
       const name=pair.trim().split('=')[0];
-      if(/^_ga($|_)/.test(name)) for(const scope of ['','; Domain=fathimadoole.com'])
+      if(/^_ga($|_)/.test(name)||['_clck','_clsk'].includes(name)) for(const scope of ['','; Domain=fathimadoole.com'])
         document.cookie=name+'=; Max-Age=0; Path=/'+scope;
     }
     if(running) location.reload();
