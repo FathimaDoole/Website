@@ -44,6 +44,33 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 {id==='blogs'&&<div class="collection">{[...articles.map(a=>({...a,url:route('blogs/'+a.slug)})),...posts].map(p=><a class="glass" href={p.url}><small>{p.date}</small><h2>{p.title}</h2><p>{p.summary}</p><b>{safeLink(p.url)?'Read on LinkedIn ↗':'Read article →'}</b></a>)}</div>}
 
  {['research','learning-hub'].includes(id)&&<div class="collection">{briefs.map(b=><a class="glass" href={route('research/'+b.slug)}><small>{b.label}</small><h2>{b.title}</h2><p>{b.answer}</p><b>Study summary & sources →</b></a>)}</div>}
+{id==='research'&&<section id="collaborators" aria-labelledby="collaborator-heading">
+  <h2 id="collaborator-heading">Research Collaborators</h2>
+  <div class="collection">
+    <article class="glass">
+      <small>University of Arizona</small>
+      <h3>Michael F. Brown</h3>
+      <p>Professor of Chemistry and Biochemistry</p>
+      <p>With Michael Brown, Teshani Kumarage and Rana Ashkar, I reviewed how cholesterol changes the stiffness of lipid membranes.</p>
+      <a class="row" href="https://pubmed.ncbi.nlm.nih.gov/36219221/">Read our 2022 review</a>
+      <a class="row" href="https://cbc.arizona.edu/person/michael-brown">Faculty profile</a>
+    </article>
+    <article class="glass">
+      <small>Virginia Tech</small>
+      <h3>Rana Ashkar</h3>
+      <p>Associate Professor of Physics</p>
+      <p>Rana Ashkar and I coauthored a study with colleagues across several institutions on how cholesterol affects a membrane’s ability to bend.</p>
+      <a class="row" href="https://pubmed.ncbi.nlm.nih.gov/40745155/">Read our 2025 study</a>
+      <a class="row" href="https://www.phys.vt.edu/About/people/Faculty/RanaAshkar.html">Faculty profile</a>
+    </article>
+  </div>
+</section>}
+<style>
+  #collaborators h3{font-size:1.32em;margin:.6em 0 .15em}
+  #collaborators p+p{margin:1em 0 1.3em}
+  #collaborators .row{width:100%}
+  #collaborators .row:first-of-type{margin-top:auto}
+</style>
 {id==='learning-hub'&&<section class="briefing"><h2>How should I evaluate a scientific AI prediction?</h2><p>Start with the experimental record. What was measured, what was inferred and what data were held back for testing? Look for a comparison against a simple baseline and a clear description of where the model has not been tested.</p><a class="row" href={route('projects')}>Explore MembraneIQ and MaterialIQ</a></section>}
 {['research','publications'].includes(id)&&<section>
 <h2>{id==='research'?'Selected work':'Publication index'}</h2>
