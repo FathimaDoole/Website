@@ -22,9 +22,9 @@ body{
 .heading>a{flex:none;align-self:center}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1em}
 .timeline article{padding:1.7em 1.4em 0 0;position:relative;border-top:1px solid #86abfa88}
-.timeline article:before{content:'';position:absolute;width:.64em;height:.64em;top:-.35em;border-radius:50%;background:var(--ice);box-shadow:0 0 1em #529cff,0 0 0 .32em #82aaff21}
+.timeline article:before{content:'';position:absolute;width:.64em;height:.64em;top:-.35em;border-radius:50%;background:var(--ice)}
 .timeline article:nth-child(2):before{background:#c3b1ff}
-.timeline article:last-child:before{background:var(--iris)}
+.timeline article[aria-current="step"]:before{background:#e1daff;box-shadow:0 0 0 .36em #aa90ff44,0 0 .85em .28em #996dffba,0 0 1.6em .45em #629dff61}
 .timeline b{color:var(--iris);font-size:.88em}
 .timeline p{max-width:36ch;margin-bottom:0}
 #impact{padding:0;border:0}
@@ -89,3 +89,13 @@ body{background-size:100% 1400px}
 .methods summary,.explore a.story{display:block}.methods summary span{display:block;margin-top:.4em}.story small{margin-bottom:.55em}.story span{margin-left:.45em}
 .chapter.voices,.ask{gap:1.5em}.ask .query{flex-wrap:wrap}.ask .pill{height:3.2em}.studies article{padding:1.3em}
 }
+.render .bilayer-toggle,#suggestions button{background:#122c4b;color:#b9e8ff;border:1px solid #77c4e577;border-radius:2em;font:inherit;padding:.48em .95em;cursor:pointer}
+.render .bilayer-toggle{margin-left:.6em;letter-spacing:normal;font-size:1.08em}
+#suggestions{display:flex;flex-wrap:wrap;gap:.5em;font-size:.83em}
+#suggestions[hidden]{display:none}
+#suggestions button:hover,.render .bilayer-toggle:hover{background:#265071}
+.ask>div{min-width:0}
+.ask .answers details[open]{background:#152f50;border-radius:1em;padding:1.1em;margin-top:.9em;border:1px solid #7ad6ff55}
+.ask .answers details[open] summary{color:var(--ice)}
+.ask #reply{font-size:.9em}
+.ask #reply.answered{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.answers #suggestions{margin-top:1em}

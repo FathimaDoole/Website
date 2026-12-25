@@ -15,7 +15,7 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <div class="explore">
 <section class="chapter" id="journey">
 <div class="heading"><div><small>Professional journey</small><h2 data-edit>From membranes to medicines</h2></div><a href={route('cv')}>View CV →</a></div>
-<div class="timeline">{timeline.map(([year,org,role,body])=><article><small>{year}</small><h3>{org}</h3><b>{role}</b><p>{body}</p></article>)}</div>
+<div class="timeline">{timeline.map(([year,org,role,body])=><article aria-current={year.includes("present")?"step":undefined}><small>{year}</small><h3>{org}</h3><b>{role}</b><p>{body}</p></article>)}</div>
 </section>
 <section class="chapter" id="impact">
 <div class="impact"><div><small>Research impact</small><h2>Research in numbers</h2><a href="https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en">Google Scholar ↗</a><p>Snapshot · {snapshot.date}</p></div>
@@ -25,7 +25,9 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <small>Frontier technology lab</small>
 <h2 data-edit>What can a measurement tell us?</h2>
 <div class="labstage">
-<div class="render"><canvas width="760" height="440" aria-label="Illustration of a curved lipid bilayer with two rows of polar head groups" role="img"></canvas><span>Lipid bilayer · Concept illustration</span></div>
+<div class="render"><canvas width="760" height="440" aria-label="Illustration of a curved lipid bilayer with two rows of polar head groups" role="img"></canvas>
+<video hidden muted playsinline loop preload="none" aria-hidden="true" data-src={route()+'studio/bilayer.mp4'}></video>
+<span>Lipid bilayer · Concept illustration <button type="button" class="bilayer-toggle" hidden>Pause motion</button></span></div>
 <div>{profile.projects.slice(0,2).map(([status,name,body],i)=><article><small>{status}</small><h3>{name}</h3><p>{i===0?'I’m developing a way to compare lipid formulations by tracing predictions about membrane structure back to experimental NMR spectra.':'The idea is to compare X-ray diffraction patterns across instruments while keeping the original measurement conditions in view.'}</p><a href={route('projects')+'#'+name.toLowerCase()}>Explore {name} →</a></article>)}</div>
 </div></section>
 <section class="chapter" id="papers">
@@ -45,8 +47,9 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <article><small>Education & mentorship</small><h2>PhD in Chemistry</h2><p>At the University of Arizona, I studied peptide-functionalized biomaterials. Today I use examples from the lab to explain how to interpret an experiment and where its conclusions stop.</p><a href={route('learning-hub')}>Visit the learning hub →</a></article>
 </section>
 <section class="chapter ask" id="ask">
-<div><small>Portfolio search</small><h2>Ask Fathima</h2><p>Search prepared answers about my work. Questions stay in your browser.</p></div>
-<div><form hidden><label for="question">What would you like to know?</label><div class="query"><input type="search" id="question" placeholder="Try “What is MembraneIQ?”" maxlength="240"/><button class="pill primary">Find answer</button></div></form>
+<div><small>Portfolio guide</small><h2>Ask Fathima</h2><p>Ask about my research, projects or experience. This guide uses prepared answers and keeps your questions in your browser.</p></div>
+<div><form hidden><label for="question">What would you like to know?</label><div class="query"><input type="search" id="question" placeholder="Try “What is MembraneIQ?”" maxlength="240"/><button class="pill primary">Ask →</button></div></form>
+<div id="suggestions" hidden></div>
 <p role="status" id="reply"></p>
 <div class="answers">{questions.map(([q,terms,answer,url,label])=><details data-terms={terms}><summary>{q}</summary><p>{answer}</p><a href={route(url)}>{label} →</a></details>)}</div>
 <button class="more" hidden>Show all questions</button></div>

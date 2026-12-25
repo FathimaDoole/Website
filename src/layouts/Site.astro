@@ -13,7 +13,7 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 <Discovery {title} {description} {active} {study}/>
 <link rel="preload" as="font" type="font/ttf" crossorigin="anonymous" href={route()+'studio/dm-sans700.ttf'}/>
 <link rel="stylesheet" href={route()+'studio/design.css'}/>
-{active===""&&<link rel="stylesheet" href={route()+"studio/explore.css"}/> }
+{active===""&&<link rel="stylesheet" href={route()+"studio/explore.css?v=bilayer1"}/> }
 </head><body><div class="canvas"><main id="main">
 <header><a class="brand" href={route()}><span>FD</span><b data-edit>{home.name}</b></a>
 <nav aria-label="Primary">{nav.map(([id,name])=><a href={route(id)} aria-current={id===active?'page':undefined}>{name}</a>)}</nav>
@@ -23,4 +23,4 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
-<script is:inline src={route()+'studio/portfolio.js'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js"}></script>}</body></html>
+<script is:inline src={route()+'studio/portfolio.js'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=bilayer1"}></script>}</body></html>
