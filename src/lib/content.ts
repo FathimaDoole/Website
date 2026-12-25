@@ -11,6 +11,6 @@ export const sections = [{id:'about',slug:'about',...about},{id:'research',slug:
 export const route = (slug = '') => import.meta.env.BASE_URL.replace(/\/$/,'') + '/' + (slug ? slug + '/' : '');
 export const upload = (value:string) => typeof value === 'string' && value.startsWith('/uploads/') && !value.includes('..') ? import.meta.env.BASE_URL.replace(/\/$/,'') + value : '';
 export const safeLink = (value:string) => /^https:\/\//i.test(value || '') ? value : '';
-export type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;published?:boolean};
+export type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;linkedinUrl?:string;published?:boolean};
 export const articles = Object.entries(import.meta.glob<Article>('../content/articles/*.json',{eager:true,import:'default'})).filter(([,a])=>a.published===true).map(([path,a])=>({...a,slug:path.split('/').pop()!.replace(/\.json$/,'')})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
 export const formatDate = (date?:string) => date ? new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date)) : '';

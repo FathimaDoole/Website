@@ -199,6 +199,7 @@ content:
       - { name: date, type: date }
       - { name: summary, type: text }
       - { name: body, label: Article text, type: text }
+      - { name: linkedinUrl, label: Original LinkedIn article URL, type: string }
       - { name: cover, type: image }
       - { name: coverAlt, label: Image description, type: string }
       - { name: published, label: Show on website, type: boolean, default: false }

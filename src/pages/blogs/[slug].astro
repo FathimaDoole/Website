@@ -3,6 +3,7 @@ import Site from '../../layouts/Site.astro';
 import {articles,route,upload,formatDate} from '../../lib/content';
 export function getStaticPaths(){return articles.map(a=>({params:{slug:a.slug},props:{article:a}}));}
 const {article:a}=Astro.props;
+const original = /^https:\/\/(www\.)?linkedin\.com\/pulse\/[^/?#]+/.test(a.linkedinUrl || '') ? a.linkedinUrl : null;
 const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
 ---
 <Site title={a.title} description={a.summary} active="blogs">
@@ -13,6 +14,7 @@ const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
   <p class="lead">{a.summary}</p>
   {upload(a.cover)&&<img src={upload(a.cover)} width="1280" height="720" alt={a.coverAlt||a.title}/>}
   {(a.body||'').split(/\n\n+/).map(paragraph=><p>{paragraph}</p>)}
+  {original&&<a class="pill primary original" href={original} target="_blank" rel="noopener noreferrer">Read more on LinkedIn <span aria-hidden="true">↗</span></a>}
   {next.slug!==a.slug&&<a class="next" href={route('blogs/'+next.slug)}><small>Read next</small>{next.title} →</a>}
 </article>
 </Site>
@@ -24,6 +26,7 @@ const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
   .reading p{white-space:pre-line;font-size:1rem;line-height:1.85;letter-spacing:0;margin:1.3em 0;color:#d5e4f4}
   .reading .lead{color:var(--white);font-size:1.08em;line-height:1.65}
   img{width:100%;height:auto;border-radius:.75em}
+  .original{font-size:.93rem;min-height:44px;margin-top:.35em}
   .next{border-top:var(--edge);margin-top:2em}
   .reading a:hover{text-decoration:underline}
 </style>
