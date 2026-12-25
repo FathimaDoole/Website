@@ -1,0 +1,9 @@
+{
+  "title": "Advancing Veterinary Diagnostics Through AI & Innovation",
+  "date": "2025-12-12",
+  "cover": "/uploads/blog/veterinary-ai-diagnostics.jpg",
+  "coverAlt": "Illustrated comparison of AI-assisted and conventional veterinary diagnostics.",
+  "summary": "A blood analyzer, an image classifier and a remote pathologist each answer different questions. Here’s how those roles fit together in a veterinary clinic.",
+  "body": "A clinic can measure a blood sample on site, scan a slide for visual patterns or send an image to a specialist. These are distinct steps, even when they appear on the same screen.\n\nIn-clinic analyzers such as those from IDEXX and VETSCAN can provide measurements during a visit. An imaging platform such as VETSCAN IMAGYST can help flag features in a sample for review. Sending a digital slide to a pathologist adds a human interpretation.\n\nThe distinction matters when evaluating a tool. Ask what it actually returns. Is it a measured value, a suggested classification or a specialist’s report? Each calls for a different kind of review before the veterinary team acts.",
+  "published": true
+}

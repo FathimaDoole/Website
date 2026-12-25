@@ -1,10 +1,10 @@
 ---
+import ProjectGallery from "../components/ProjectGallery.astro";
 import Recognition from "../components/Recognition.astro";
 import briefs from '../content/briefs.json';
 import Site from '../layouts/Site.astro';
-import {sections,route,upload,safeLink,articles} from '../lib/content';
+import {sections,route,upload,safeLink,articles,formatDate} from '../lib/content';
 import papers from '../content/scholar.json';
-import posts from '../content/linkedin.json';
 import profile from '../content/profile.json';
 export function getStaticPaths(){return sections.map(s=>({params:{section:s.slug},props:{section:s}}));}
 const {section:s}=Astro.props;
@@ -38,13 +38,21 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 </dl><h2>Experience & education</h2>
 {profile.experience.map(([time,title])=><p><strong>{title}</strong> · {time}</p>)}
 <div class="actions"><a class="pill primary arrow" href={route('contact')}>Professional inquiries</a><a class="pill" href={route('publications')}>Publications</a></div></section>}
-{id==='projects'&&<div class="collection">{profile.projects.map(([category,title,body,url,label])=><article class="glass" id={title.toLowerCase().replaceAll(' ','-')}><small>{category}</small><h2>{title}</h2><p>{body}</p><a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a></article>)}</div>}
-{id==='projects'&&<section class="briefing"><h2>Where does AI fit in membrane research?</h2>
-<p>Imagine comparing two lipid mixtures. A model predicts a difference in stiffness, but the measurements came from different temperatures. Before attributing the difference to composition, a scientist needs to see the sample conditions and the original spectra.</p>
-<p>That is the design goal for MembraneIQ. A physics-informed model should connect a prediction to the measurements behind it and flag comparisons that need more evidence. This work is in development.</p>
-<a class="row" href={route('research/lipid-membrane-elasticity')}>Read the membrane elasticity research</a></section>}
-{id==='blogs'&&<div class="collection">{[...articles.map(a=>({...a,url:route('blogs/'+a.slug)})),...posts].map(p=><a class="glass" href={p.url}><small>{p.date}</small><h2>{p.title}</h2><p>{p.summary}</p><b>{safeLink(p.url)?'Read on LinkedIn ↗':'Read article →'}</b></a>)}</div>}
-
+{id==='projects'&&<><ProjectGallery/>
+<section class="briefing">
+<details><summary>Where does AI fit in membrane research?</summary>
+<p>Two lipid mixtures may appear to differ in stiffness because they were measured at different temperatures. MembraneIQ aims to show a model’s prediction alongside the original spectra and sample conditions so scientists can judge whether the comparison is fair.</p>
+<a class="row" href={route('research/lipid-membrane-elasticity')}>Read the membrane elasticity research</a>
+</details></section></>}
+{id==='blogs'&&<div class="collection blog-grid">{articles.map(p=><a class="glass" href={route('blogs/'+p.slug)}>
+  {upload(p.cover)&&<img width="1280" height="720" loading="lazy" src={upload(p.cover)} alt={p.coverAlt||''}/>}
+  <small>{formatDate(p.date)}</small><h2>{p.title}</h2><p>{p.summary}</p><b>Read more →</b>
+</a>)}</div>}
+<style>
+  .blog-grid a{overflow:hidden}
+  .blog-grid img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#fff;border-radius:.55em;margin-bottom:1.4em}
+  .blog-grid a:hover b{text-decoration:underline}
+</style>
  {['research','learning-hub'].includes(id)&&<div class="collection">{briefs.map(b=><a class="glass" href={route('research/'+b.slug)}><small>{b.label}</small><h2>{b.title}</h2><p>{b.answer}</p><b>Study summary & sources →</b></a>)}</div>}
 {id==='research'&&<section id="collaborators" aria-labelledby="collaborator-heading">
   <h2 id="collaborator-heading">Research Collaborators</h2>

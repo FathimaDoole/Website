@@ -25,28 +25,28 @@
     [
       "Membrane biophysics · In development",
       "MembraneIQ",
-      "How does a change in lipid composition affect a membrane? MembraneIQ aims to connect solid-state NMR spectra to lipid-chain order profiles and structural models. The first goal is to let researchers compare formulations while keeping the underlying experimental evidence visible.",
-      "research",
-      "Related research"
+      "What makes one lipid membrane bend more easily than another? I’m building a way to trace predictions back to solid-state NMR measurements.",
+      "research/lipid-membrane-elasticity",
+      "Explore the research"
     ],
     [
-      "Materials characterization · Concept",
+      "Materials characterization · Prototype",
       "MaterialIQ",
-      "A proposed workspace for comparing measurements from different scientific instruments. The initial focus is X-ray diffraction, bringing patterns and acquisition details together so scientists can compare samples without losing the original context.",
+      "Which peaks stand out in a diffraction scan? MaterialIQ reads instrument exports and keeps the original signal alongside each result.",
       "contact",
       "Discuss this project"
     ],
     [
       "Career development · Personal project",
       "CareerBuilder",
-      "A workspace for organizing job opportunities, application materials and follow-ups throughout a career search.",
+      "Which résumé did I send, and who needs a follow-up? CareerBuilder keeps each role, application and next step together.",
       "contact",
-      "Ask about CareerBuilder"
+      "Discuss CareerBuilder"
     ],
     [
       "Open source · Web development",
       "Science portfolio",
-      "This portfolio brings my publications, writing and scientific projects together. Its Astro components and editable content are available on GitHub.",
+      "How does a research paper become a working tool? Follow the science from a publication to a project, or explore the code behind this site.",
       "https://github.com/FathimaDoole/Website",
       "View source"
     ]

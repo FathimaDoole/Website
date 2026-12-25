@@ -1,0 +1,9 @@
+{
+  "title": "AI, Digital Twins, and the New Reality of Dissolution Testing",
+  "date": "2026-01-11",
+  "cover": "/uploads/blog/digital-twins-dissolution.jpg",
+  "coverAlt": "A lab experiment paired with a digital model of a tablet.",
+  "summary": "Two batches of the same drug can dissolve at different rates. A digital twin can help a formulation team decide which particle properties to investigate first.",
+  "body": "Imagine a batch that dissolves more slowly after a change in milling. The drug is the same, but the particles may have changed shape. Which measurement would explain the difference?\n\nA tool like dissoLab lets researchers explore how particle structure affects the surface exposed to liquid. A different kind of model, such as GastroPlus, asks what might happen as a formulation moves through the digestive tract. The two models answer different questions.\n\nMachine learning can help prioritize combinations worth testing. The most useful prediction is one that suggests a specific experiment. If a model points to particle size, compare batches with measured size distributions and check whether the predicted change appears in the lab.",
+  "published": true
+}

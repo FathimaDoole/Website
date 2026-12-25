@@ -1,9 +1,8 @@
 ---
-import {route} from '../lib/content';
+import {route,articles,formatDate} from '../lib/content';
 import profile from '../content/profile.json';
 import papers from '../content/scholar.json';
 import briefs from '../content/briefs.json';
-import posts from '../content/linkedin.json';
 import shevoz from '../content/sections/shevoz.json';
 import {snapshot,methods,questions} from '../content/explore.json';
 const timeline=[
@@ -39,7 +38,7 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 </section>
 <section class="chapter" id="writing">
 <div class="heading"><div><small>Selected writing</small><h2>Biopharma Brief</h2></div><a href={route('blogs')}>All articles →</a></div>
-{posts.slice(0,3).map(p=><a class="story" href={p.url}><small>{p.date}</small><strong>{p.title}</strong><span>↗</span></a>)}
+{articles.slice(0,3).map(p=><a class="story" href={route('blogs/'+p.slug)}><small>{formatDate(p.date)}</small><strong>{p.title}</strong><span>→</span></a>)}
 </section>
 <section class="chapter voices">
 <article><small>SHEVOZ · Founder & host</small><h2>Story of a SheCEO</h2><p>{shevoz.text}</p><a href={route('shevoz')}>Explore SHEVOZ →</a></article>

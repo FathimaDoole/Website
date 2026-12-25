@@ -1,7 +1,29 @@
 ---
 import Site from '../../layouts/Site.astro';
-import {articles,route,upload} from '../../lib/content';
+import {articles,route,upload,formatDate} from '../../lib/content';
 export function getStaticPaths(){return articles.map(a=>({params:{slug:a.slug},props:{article:a}}));}
 const {article:a}=Astro.props;
+const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
 ---
-<Site title={a.title} description={a.summary} active="blogs"><article class="shell page"><p class="breadcrumb"><a href={route()}>Home</a> / <a href={route('blogs')}>Blogs</a></p><div class="page-heading"><p class="eyebrow">{a.date}</p><h1>{a.title}</h1><p class="lead">{a.summary}</p></div>{upload(a.cover)&&<img class="content-image article-cover" src={upload(a.cover)} alt={a.coverAlt||a.title} decoding="async"/>}<div class="prose">{a.body}</div></article></Site>
+<Site title={a.title} description={a.summary} active="blogs">
+<article class="shell reading">
+  <a class="back" href={route('blogs')}>← All articles</a>
+  <small>Fathima Doole · {formatDate(a.date)}</small>
+  <h1>{a.title}</h1>
+  <p class="lead">{a.summary}</p>
+  {upload(a.cover)&&<img src={upload(a.cover)} width="1280" height="720" alt={a.coverAlt||a.title}/>}
+  {(a.body||'').split(/\n\n+/).map(paragraph=><p>{paragraph}</p>)}
+  {next.slug!==a.slug&&<a class="next" href={route('blogs/'+next.slug)}><small>Read next</small>{next.title} →</a>}
+</article>
+</Site>
+<style>
+  .reading{margin:auto;max-width:46em}
+  .back,.next{display:block;color:var(--ice);font-weight:700}
+  .reading small{margin:2.2em 0 1em}
+  .reading h1{font:normal clamp(2rem,3.8vw,3.4rem)/1.13 Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
+  .reading p{white-space:pre-line;font-size:1rem;line-height:1.85;letter-spacing:0;margin:1.3em 0;color:#d5e4f4}
+  .reading .lead{color:var(--white);font-size:1.08em;line-height:1.65}
+  img{width:100%;height:auto;border-radius:.75em}
+  .next{border-top:var(--edge);margin-top:2em}
+  .reading a:hover{text-decoration:underline}
+</style>

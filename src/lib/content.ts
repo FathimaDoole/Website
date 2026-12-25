@@ -13,3 +13,4 @@ export const upload = (value:string) => typeof value === 'string' && value.start
 export const safeLink = (value:string) => /^https:\/\//i.test(value || '') ? value : '';
 export type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;published?:boolean};
 export const articles = Object.entries(import.meta.glob<Article>('../content/articles/*.json',{eager:true,import:'default'})).filter(([,a])=>a.published===true).map(([path,a])=>({...a,slug:path.split('/').pop()!.replace(/\.json$/,'')})).sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+export const formatDate = (date?:string) => date ? new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date)) : '';
