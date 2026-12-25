@@ -47,29 +47,52 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 {id==='research'&&<section id="collaborators" aria-labelledby="collaborator-heading">
   <h2 id="collaborator-heading">Research Collaborators</h2>
   <div class="collection">
-    <article class="glass">
-      <small>University of Arizona</small>
-      <h3>Michael F. Brown</h3>
-      <p>Professor of Chemistry and Biochemistry</p>
-      <p>With Michael Brown, Teshani Kumarage and Rana Ashkar, I reviewed how cholesterol changes the stiffness of lipid membranes.</p>
-      <a class="row" href="https://pubmed.ncbi.nlm.nih.gov/36219221/">Read our 2022 review</a>
-      <a class="row" href="https://cbc.arizona.edu/person/michael-brown">Faculty profile</a>
-    </article>
-    <article class="glass">
-      <small>Virginia Tech</small>
-      <h3>Rana Ashkar</h3>
-      <p>Associate Professor of Physics</p>
-      <p>Rana Ashkar and I coauthored a study with colleagues across several institutions on how cholesterol affects a membrane’s ability to bend.</p>
-      <a class="row" href="https://pubmed.ncbi.nlm.nih.gov/40745155/">Read our 2025 study</a>
-      <a class="row" href="https://www.phys.vt.edu/About/people/Faculty/RanaAshkar.html">Faculty profile</a>
-    </article>
+    {[
+      {name:'Minkyu Kim',role:'Principal Investigator',school:'University of Arizona',photo:'kim.webp',
+       profile:'https://www.mse.engineering.arizona.edu/faculty-staff/faculty/minkyu-kim',
+       work:'https://www.sciencedirect.com/science/article/pii/S2666542523000206',label:'Read our 2023 review',
+       note:'In the Kim Research Group, I studied how engineered proteins assemble and how they can carry antimicrobial peptides.'},
+      {name:'Michael F. Brown',role:'Principal Investigator',school:'University of Arizona',photo:'brown.webp',
+       profile:'https://cbc.arizona.edu/person/michael-brown',
+       work:'https://pubmed.ncbi.nlm.nih.gov/36219221/',label:'Read our 2022 review',
+       note:'My doctoral work with Michael Brown connected membrane biophysics and solid-state NMR. We reviewed how cholesterol changes membrane stiffness.'},
+      {name:'Abhishek Singharoy',role:'Direct Research Supervisor',school:'Arizona State University',photo:'singharoy.png',
+       profile:'https://search.asu.edu/profile/3146260',
+       work:'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2021-mrs-spring-meeting/2021-mrs-spring-meeting-3559599',label:'View our 2021 presentation',
+       note:'I worked directly under Abhishek Singharoy. Our joint research included the design of artificial proteins to carry antimicrobial peptides.'},
+      {name:'Rana Ashkar',role:'Research Collaborator',school:'Virginia Tech',photo:'ashkar.jpg',
+       profile:'https://www.phys.vt.edu/About/people/Faculty/RanaAshkar.html',
+       work:'https://pubmed.ncbi.nlm.nih.gov/40745155/',label:'Read our 2025 study',
+       note:'Rana Ashkar and I coauthored a study with colleagues across several institutions on how cholesterol affects a membrane’s ability to bend.'}
+    ].map(person=><article class="glass">
+      <div class="faculty">
+        <a href={person.profile} aria-label={person.name+' faculty profile'}>
+          <img loading="lazy" src={route()+'uploads/faculty/'+person.photo} alt={person.name} width="108" height="108"/>
+        </a>
+        <div><small>{person.role}</small><h3>{person.name}</h3><p>{person.school}</p></div>
+      </div>
+      <p>{person.note}</p>
+      <a class="row" href={person.work}>{person.label}</a>
+      <a class="row" href={person.profile}>Faculty profile &amp; photo source</a>
+    </article>)}
   </div>
+  <h3>Selected coauthors</h3>
+  <p class="prose">I also worked with Christopher Camp, Lauren Melcher and Anne Wertheimer on antimicrobial materials. My membrane research collaborators include Teshani Kumarage, Sudipta Gupta, Milka Doktorova and John Katsaras.</p>
 </section>}
 <style>
-  #collaborators h3{font-size:1.32em;margin:.6em 0 .15em}
-  #collaborators p+p{margin:1em 0 1.3em}
-  #collaborators .row{width:100%}
+  #collaborators .faculty{display:flex;align-items:center;gap:1em;margin-bottom:1.2em}
+  .faculty img{display:block;width:clamp(72px,8vw,108px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #a5ccffab}
+  #collaborators h3{font-size:1.32em;margin:1.3em 0 .25em}
+  #collaborators .faculty h3{margin:.24em 0;line-height:1.14}
+  #collaborators .faculty p{font-size:.9em}
+  #collaborators article>p{margin-bottom:1.3em}
   #collaborators .row:first-of-type{margin-top:auto}
+  @media(max-width:500px){
+    #collaborators .faculty{gap:.75em;flex-wrap:wrap}
+    #collaborators .faculty div{flex:1 1 140px}
+    #collaborators .faculty h3{font-size:1.16em}
+    #collaborators small{font-size:.71em}
+  }
 </style>
 {id==='learning-hub'&&<section class="briefing"><h2>How should I evaluate a scientific AI prediction?</h2><p>Start with the experimental record. What was measured, what was inferred and what data were held back for testing? Look for a comparison against a simple baseline and a clear description of where the model has not been tested.</p><a class="row" href={route('projects')}>Explore MembraneIQ and MaterialIQ</a></section>}
 {['research','publications'].includes(id)&&<section>

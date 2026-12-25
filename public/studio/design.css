@@ -78,3 +78,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5em;font-size:ma
 .briefing dt{font-weight:700;color:var(--ice);margin-top:1em}.briefing dd{margin:.25em 0}
 .briefing .actions{flex-wrap:wrap}.briefing a:not(.pill){color:var(--ice)}
 .stats a{display:block}.stats a:hover{color:var(--ice)}
+
+dialog:has(#film){width:min(94%,760px);padding:clamp(1rem,3vw,2rem)}
+#film{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#071733;border-radius:1em}
+#film-summary{font-size:1rem}
+#content details{line-height:1.5}
+#content summary{cursor:pointer;color:var(--ice);font-weight:700}
+#film-project{margin-top:1.3em}

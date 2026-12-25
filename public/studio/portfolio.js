@@ -16,21 +16,25 @@ for(const el of all('[data-icon]')){
 const dialog=$('dialog'),content=$('#content'),reduced=matchMedia('(prefers-reduced-motion:reduce)')
 const pages={
  search:['Search','<input aria-label="Search portfolio" type="search" placeholder="Search topics and projects"><div id="results"></div>'],
- tour:['MembraneIQ','<small id="step"></small><h3 id="scene"></h3><p id="story"></p><progress max="3"></progress><div><button class="pill" id="pause"></button><button class="pill primary" id="next">Next →</button></div>']
+ tour:['MembraneIQ',`
+  <video id="film" controls muted playsinline aria-describedby="film-summary" aria-label="MembraneIQ, three-second scientific illustration"></video>
+  <p id="film-summary">Can we predict how easily a lipid membrane bends? MembraneIQ aims to use solid-state NMR measurements to help scientists compare lipid formulations.</p>
+  <details><summary>How it works</summary>
+   <p>Solid-state NMR reveals how lipid chains move and align. MembraneIQ is exploring how those measurements relate to membrane structure and stiffness. The goal is to help researchers decide which mixtures to test next.</p>
+   <small>Concept visualization · No experimental data shown</small>
+  </details>
+  <a id="film-project" class="pill primary arrow">See Project</a>`]
 }
-let timer
+const siteRoot=new URL('../',document.currentScript.src)
 function tour(){
- const slides=[['Start with a question','How might a new lipid mixture change the way a membrane bends?'],['Measure molecular order','Solid-state NMR spectra give scientists clues about the motion of individual lipid chains.'],['Compare formulations','MembraneIQ aims to connect those measurements to models of membrane structure and mechanics.']]
- let i=0,playing=!reduced.matches
- function show(){
- clearTimeout(timer);$('#scene').textContent=slides[i][0];$('#story').textContent=slides[i][1];$('#step').textContent='Project introduction · '+(i+1)+' / 3';$('progress').value=i+1
- $('#next').textContent=i===2?'Replay':'Next →';$('#pause').hidden=i===2;$('#pause').textContent=playing?'Pause':'Play'
- if(playing&&i<2)timer=setTimeout(()=>{i++;show()},6000)
- }
- $('#next').onclick=()=>{i=(i+1)%3;show()};$('#pause').onclick=()=>{playing=!playing;show()};show()
+ const film=$('#film')
+ film.poster=new URL('uploads/lab.png',siteRoot)
+ film.src=new URL('uploads/membraneiq.mp4',siteRoot)
+ $('#film-project').href=new URL('projects/',siteRoot)
+ if(!reduced.matches)film.play().catch(()=>{ /* Native controls remain available. */ })
 }
+dialog.addEventListener('close',()=>$('#film')?.pause())
 function route(){
- clearTimeout(timer)
  const id=location.hash.slice(1)
  if(!Object.hasOwn(pages,id)){dialog.close();if(id==='home')scrollTo(0,0);return}
  $('#title').textContent=pages[id][0];content.innerHTML=pages[id][1]
@@ -59,7 +63,7 @@ if($('#filter'))$('#filter').oninput=e=>{
  for(const a of all('.records a'))a.hidden=!a.textContent.toLowerCase().includes(term)
  $('#none').hidden=!!$('.records a:not([hidden])')
 }
-function dismiss(){clearTimeout(timer);history.replaceState(null,'',location.pathname+location.search);dialog.close()}
+function dismiss(){history.replaceState(null,'',location.pathname+location.search);dialog.close()}
 $('.close').onclick=dismiss;dialog.oncancel=e=>{e.preventDefault();dismiss()}
 dialog.onclick=e=>{if(e.target===dialog&&!dialog.matches(':hover'))dismiss()}
 addEventListener('hashchange',route);route()
