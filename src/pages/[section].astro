@@ -86,7 +86,7 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
         <div><small>{person.role}</small><h3>{person.name}</h3><p>{person.school}</p></div>
       </div>
       <dl class="degrees" aria-label="Doctoral and postdoctoral training">
-        {person.education.map(([degree,university,logo])=><div>
+        {person.education.map(([degree,university,logo])=><div class:list={{basel:logo==='basel.svg'}}>
           <dt>{degree}</dt>
           <dd><img src={route()+'uploads/universities/'+logo} alt="" width="68" height="48" loading="lazy"/>{university}</dd>
         </div>)}
@@ -113,6 +113,9 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   .degrees dt{font-size:.8em;font-weight:700;color:var(--ice);letter-spacing:.04em}
   .degrees dd{font-size:.86em;line-height:1.32;margin:.2em 0 0}
   .degrees img{position:absolute;left:0;top:50%;transform:translateY(-50%);background:white;border-radius:8px;object-fit:contain;width:4.25em;height:3.15em;padding:4px;box-sizing:border-box}
+  /* University of Basel's English wordmark sits on its Uni Mint panel. */
+  .degrees>div.basel{padding-left:calc(6.1rem + .8em)}
+  .degrees .basel img{width:6.1rem;height:3.1rem;padding:7px;background:#A5D7D2;border-radius:5px}
   @media(min-width:901px){.degrees{min-height:13em;align-content:start}}
   #collaborators .honor{color:#bceaff;font-weight:700;line-height:1.45;margin:0 0 .6em;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#a0caff77}
   #collaborators .honor:hover{color:white}
