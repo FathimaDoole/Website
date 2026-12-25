@@ -41,6 +41,10 @@ const graph=[
 ---
 <title>{heading}</title><meta name="description" content={summary}/>
 <meta name="author" content={home.name}/>
+{active===""&&site.hostname==="fathimadoole.com"&&<>
+<meta name="google-site-verification" content="xlnm4lrr9-kUHVEq89qqQTVpA1k4Of71ecW75ObYlN0"/>
+<meta name="msvalidate.01" content="F848D4E64E7CA6FB9E298329AC01C48C"/>
+</>}
 {active==='missing'?<meta name="robots" content="noindex"/>:<>
 <link rel="help" type="text/plain" href={route()+'llms.txt'} title="Portfolio reference index"/>
 {active===''&&Object.entries(documents).map(([id,label])=><link rel="related" type="text/markdown" href={route()+id+'.md'} title={label}/>)}
