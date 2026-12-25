@@ -1,0 +1,54 @@
+{
+  "experience": [
+    [
+      "December 2024 – present",
+      "Senior Scientist · Eurofins PSS Insourcing Solutions",
+      "I develop analytical methods for extended-release injectables and study how excipients affect drug release. I use HPLC, UPLC, gas chromatography and size-exclusion chromatography to assess potency, impurities and polymer properties. I also support stability studies and method transfer."
+    ],
+    [
+      "December 2023 – December 2024",
+      "ORISE Postdoctoral Fellow · FDA",
+      "In St. Louis, I studied how the viscosity of fluids after a meal affects the disintegration and dissolution of immediate-release tablets. I combined dissolution experiments with UV-visible spectroscopy and HPLC to measure drug release."
+    ],
+    [
+      "2023 · University of Arizona",
+      "PhD in Chemistry",
+      "My dissertation examined antimicrobial peptide-functionalized biomaterials, from synthesis to membrane biophysics. That work led me to questions about lipid packing, cholesterol and the forces that shape a membrane."
+    ],
+    [
+      "August 2026 – present",
+      "Founder & host · SHEVOZ",
+      "On Story of a SheCEO, I talk with women building companies in science, healthcare and technology about the decisions that shaped their work."
+    ]
+  ],
+  "projects": [
+    [
+      "Membrane biophysics · In development",
+      "MembraneIQ",
+      "How does a change in lipid composition affect a membrane? MembraneIQ aims to connect solid-state NMR spectra to lipid-chain order profiles and structural models. The first goal is to let researchers compare formulations while keeping the underlying experimental evidence visible.",
+      "research",
+      "Related research"
+    ],
+    [
+      "Materials characterization · Concept",
+      "MaterialIQ",
+      "A proposed workspace for comparing measurements from different scientific instruments. The initial focus is X-ray diffraction, bringing patterns and acquisition details together so scientists can compare samples without losing the original context.",
+      "contact",
+      "Discuss this project"
+    ],
+    [
+      "Career development · Personal project",
+      "CareerBuilder",
+      "A workspace for organizing job opportunities, application materials and follow-ups throughout a career search.",
+      "contact",
+      "Ask about CareerBuilder"
+    ],
+    [
+      "Open source · Web development",
+      "Science portfolio",
+      "This portfolio brings my publications, writing and scientific projects together. Its Astro components and editable content are available on GitHub.",
+      "https://github.com/FathimaDoole/Website",
+      "View source"
+    ]
+  ]
+}

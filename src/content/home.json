@@ -1,15 +1,15 @@
 {
-  "name": "Fathima Doole, PhD",
+  "name": "Fathima Doole",
   "eyebrow": "SCIENTIST · INNOVATOR · EDUCATOR",
   "headline": "From Molecules to\nMeaningful Impact",
   "introduction": "Bridging biopharma, analytical science, and AI to solve real-world health and materials challenges.",
   "button": "Explore My Work",
   "seo": "Fathima Doole — science, innovation and impact.",
-  "photo": "",
-  "photoAlt": "",
+  "photo": "/uploads/portrait.png",
+  "photoAlt": "Illustrated scientist framed by molecules and a lipid bilayer",
   "featuredTitle": "MembraneIQ",
   "featuredDescription": "Predicting lipid membrane properties from solid-state NMR for smarter formulations.",
-  "featuredImage": "",
+  "featuredImage": "/uploads/lab.png",
   "focusAreas": [
     {
       "icon": "flask",
@@ -20,7 +20,7 @@
     {
       "icon": "chart",
       "title": "Analytical Development",
-      "description": "HPLC, LC/MS, cIEF, and method development",
+      "description": "HPLC, LC/MS, cIEF, and method validation",
       "destination": "about"
     },
     {

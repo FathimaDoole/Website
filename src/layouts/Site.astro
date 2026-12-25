@@ -1,17 +1,24 @@
 ---
 import home from '../content/home.json';
-import {sections,route} from '../lib/content';
-import '../styles/site.css';
-const {title,description=home.seo,active=''}=Astro.props;
-const links=[{slug:'',title:'Home'},...sections];
+import {sections,route,articles} from '../lib/content';
+import posts from '../content/linkedin.json';
+import studies from '../content/scholar.json';
+const {title,description=home.seo,active='missing'}=Astro.props;
+const nav=[['','Home'],['about','About'],['research','Research'],['projects','Projects'],['blogs','Blog'],['contact','Contact']];
+const records=[...sections.map(s=>[s.title,route(s.slug),s.text]),...posts.map(p=>[p.title,p.url,p.summary]),...studies.map(p=>[p.title,p.url,p.venue]),...articles.map(p=>[p.title,route('blogs/'+p.slug),p.summary]),['MembraneIQ',route('projects')+'#membraneiq','NMR lipid membranes'],['MaterialIQ',route('projects')+'#materialiq','XRD'],['CareerBuilder',route('projects')+'#careerbuilder','']];
 ---
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content={description}/><meta name="theme-color" content="#0a183a"/><title>{title} | {home.name}</title>{Astro.site && <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site).href}/>}</head>
-<body class:list={[active === "" && "home-page"]}><a class="skip" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell header-inner"><a class="brand" href={route()} aria-label="Homepage"><span class="brand-mark">FD</span><span class="brand-name">{home.name}</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu <span aria-hidden="true">☰</span></button><nav id="site-nav" aria-label="Main navigation">{links.map(l=><a href={route(l.slug)} aria-current={active===l.slug?'page':undefined}>{l.title}</a>)}</nav></div></header>
-<main id="main"><slot/></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><strong>{home.name}</strong><p>Science · Innovation · Impact</p></div><div><a href={route('contact')}>Contact</a> · <a href="https://app.pagescms.org/">Content editor</a></div></div></footer>
-<script>
-const toggle=document.querySelector<HTMLButtonElement>('.menu-toggle');const nav=document.querySelector<HTMLElement>('#site-nav');
-if(toggle&&nav){toggle.hidden=false;nav.classList.add('enhanced');const close=()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');};toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&toggle.getAttribute('aria-expanded')==='true'){close();toggle.focus();}});nav.addEventListener('click',e=>{if((e.target as Element).closest('a'))close();});}
-</script></body></html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{active==="about"?"About":title} | Fathima Doole, PhD</title><meta name="description" content={description}/>
+<link rel="canonical" href={new URL(Astro.url.pathname,Astro.site)}/>
+<link rel="stylesheet" href={route()+'studio/design.css'}/>
+</head><body><div class="canvas"><main id="main">
+<header><a class="brand" href={route()}><span>FD</span><b data-edit>{home.name}</b></a>
+<nav aria-label="Primary">{nav.map(([id,name])=><a href={route(id)} aria-current={id===active?'page':undefined}>{name}</a>)}</nav>
+<div class="tools"><a href="#search" aria-label="Search" data-icon="search"></a><a href={route("contact")} class="pill primary arrow" data-edit>Get in Touch</a></div></header>
+<slot/>
+{active!==''&&<footer>{sections.map(s=><a href={route(s.slug)}>{s.title}</a>)}</footer>}
+</main></div>
+<dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
+<div hidden id="directory">{records.map(([name,url,terms])=><a class="row" href={url} data-terms={terms}>{name}</a>)}</div>
+<script is:inline src={route()+'studio/portfolio.js'}></script></body></html>

@@ -9,3 +9,15 @@ All repository content is public, including drafts and uploaded files. Never add
 
 ## Navigation
 Homepage, About Me, Research, Publications, Blogs, Projects, SheVoz, Learning Hub, CV / Résumé, Contact. Use Blogs to edit the section introduction and Blog articles to create posts. Media is an editor utility, not a public navigation section. Publications, episodes and learning resources currently use section text and a single external link; structured lists are planned. The former Expertise content remains in the repository but is not displayed.
+
+## Portfolio content
+
+Use Pages CMS for homepage and section fields. The homepage editor at /?edit=1 only saves drafts in your browser and exports HTML for review. To publish, update the matching CMS fields or commit source changes to main. Never replace an Astro component with the exported document.
+
+- src/content/profile.json holds experience and project entries.
+- src/content/scholar.json contains a snapshot of the linked Google Scholar records, including abstracts. Update it manually as new records appear.
+- src/content/linkedin.json contains summaries and links to original articles. Local articles can still use the article collection.
+- public/studio contains typography, styles and scripts. public/uploads holds the source artwork.
+- The contact page drafts a message locally for LinkedIn. It does not store or submit messages.
+
+Run SITE_BASE=/ SITE_URL=https://fathimadoole.com npm run build for the custom domain.

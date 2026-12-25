@@ -1,10 +1,40 @@
 ---
 import Site from '../layouts/Site.astro';
 import {sections,route,upload,safeLink,articles} from '../lib/content';
+import papers from '../content/scholar.json';
+import posts from '../content/linkedin.json';
+import profile from '../content/profile.json';
 export function getStaticPaths(){return sections.map(s=>({params:{section:s.slug},props:{section:s}}));}
 const {section:s}=Astro.props;
+const id=s.slug;
+const links=id==='about'?['cv','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
+const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol stiffening of lipid membranes$|from synthesis to membrane/i.test(p.title));
 ---
-<Site title={s.title} description={s.text} active={s.slug}>
-<section class="shell page"><p class="breadcrumb"><a href={route()}>Home</a> / {s.title}</p><div class="page-heading"><p class="eyebrow">SCIENCE · INNOVATION · IMPACT</p><h1>{s.title}</h1></div><div class:list={[upload(s.image)&&'page-grid']}><div><div class="prose">{s.text}</div><div class="actions">{safeLink(s.link)&&<a class="cta" href={safeLink(s.link)}>{s.linkLabel||'Learn more'}</a>}{upload(s.document)&&<a class="cta" href={upload(s.document)}>View PDF</a>}</div></div>{upload(s.image)&&<img class="content-image" src={upload(s.image)} alt={s.imageAlt||s.title} decoding="async"/>}</div>
-{s.slug==='blogs'&&<section class="articles"><h2>Latest articles</h2>{articles.length===0?<p class="empty">New articles will appear here when published.</p>:<div class="cards">{articles.map(a=><a class="tile article-card" href={route('blogs/'+a.slug)}>{upload(a.cover)&&<img class="content-image" src={upload(a.cover)} alt={a.coverAlt||a.title} loading="lazy" decoding="async"/>}<time>{a.date}</time><h3>{a.title}</h3><p>{a.summary}</p><span class="more">Read article ↗</span></a>)}</div>}</section>}</section>
-</Site>
+<Site title={s.title} description={s.text} active={id}>
+<section class="inside">
+<div class="intro">
+<div><small>Fathima Doole · {id==='about'?'About':id==='blogs'?'Writing':s.title}</small>
+<h1>{s.title}</h1><p>{s.text}</p>
+<div class="actions">
+{safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
+{upload(s.document)&&<a class="pill" href={upload(s.document)}>View PDF</a>}
+{links.map(l=><a class="pill" href={route(l)}>{sections.find(t=>t.slug===l)?.title}</a>)}
+</div></div>
+{(upload(s.image)||id==='about')&&<img src={upload(s.image)||route()+'uploads/portrait.png'} alt={s.imageAlt||'Illustration of Fathima Doole'}/>}
+</div>
+{['about','cv'].includes(id)&&<div class="collection">{profile.experience.map(([time,title,body])=><article class="glass"><small>{time}</small><h2>{title}</h2><p>{body}</p></article>)}</div>}
+{id==='projects'&&<div class="collection">{profile.projects.map(([category,title,body,url,label])=><article class="glass" id={title.toLowerCase().replaceAll(' ','-')}><small>{category}</small><h2>{title}</h2><p>{body}</p><a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a></article>)}</div>}
+{['blogs','learning-hub'].includes(id)&&<div class="collection">{[...articles.map(a=>({...a,url:route('blogs/'+a.slug)})),...posts].map(p=><a class="glass" href={p.url}><small>{p.date}</small><h2>{p.title}</h2><p>{p.summary}</p><b>{safeLink(p.url)?'Read on LinkedIn ↗':'Read article →'}</b></a>)}</div>}
+{['research','publications'].includes(id)&&<section>
+{id==='research'&&<div class="collection">
+<article class="glass"><small>01 · Biophysics</small><h2>What makes a membrane stiff?</h2><p>Cholesterol changes how neighboring lipid chains pack together. I study how that change in molecular order relates to the energy required to bend the entire membrane.</p></article>
+<article class="glass"><small>02 · Biopharmaceutics</small><h2>How does viscosity affect drug release?</h2><p>A tablet can break apart without its active ingredient fully dissolving. Measuring both processes in fluids of different viscosities helps distinguish those steps.</p></article>
+</div>}
+<h2>{id==='research'?'Selected work':'Publication index'}</h2>
+{id==='publications'&&<input id="filter" type="search" placeholder="Filter by keyword, journal or year" aria-label="Filter publications"/>}
+<div class="records">{(id==='research'?selected:papers).map(p=><a href={p.url}><small>{p.year}</small><div><strong>{p.title}</strong><p>{p.venue}</p></div><span>↗</span></a>)}</div><p id="none" hidden>No matching records.</p>
+{id==='research'&&<a class="pill primary arrow" href={route('publications')}>All publications</a>}
+</section>}
+{id==='contact'&&<div class="collection"><article class="glass"><h2>Draft a message</h2><p>Copy your note, then paste it into LinkedIn to send it.</p><textarea aria-label="Message" rows="5" placeholder="Hi Fathima, I’d like to discuss…"></textarea><button class="pill" id="copy">Copy message</button><p id="notice" role="status"></p></article>
+<article class="glass"><h2>Professional profiles</h2><a class="row" href={s.link}>LinkedIn</a><a class="row" href="https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en">Google Scholar</a><a class="row" href="https://github.com/FathimaDoole">GitHub</a></article></div>}
+</section></Site>

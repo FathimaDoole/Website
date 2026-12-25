@@ -1,9 +1,9 @@
 {
-  "title": "Publications",
-  "text": "Selected publications and research outputs will be added here.",
+  "title": "Publications & abstracts",
+  "text": "Browse journal articles, conference contributions, book chapters and thesis work from my Google Scholar profile. Select a title to open its record.",
   "image": "",
   "imageAlt": "",
-  "link": "",
-  "linkLabel": "",
+  "link": "https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en",
+  "linkLabel": "Google Scholar",
   "document": ""
 }
