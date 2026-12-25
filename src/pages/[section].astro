@@ -49,18 +49,26 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   <div class="collection">
     {[
       {name:'Minkyu Kim',role:'Principal Investigator',school:'University of Arizona',photo:'kim.webp',
+       honor:'2022 NSF CAREER Award',source:'https://mse.engineering.arizona.edu/news-events/kim-wins-nsf-career-award',
+       bio:'Kim is an associate professor of materials science and biomedical engineering. His research on protein-based drug carriers draws on the way red blood cells squeeze through narrow vessels and recover their shape.',
        profile:'https://www.mse.engineering.arizona.edu/faculty-staff/faculty/minkyu-kim',
        work:'https://www.sciencedirect.com/science/article/pii/S2666542523000206',label:'Read our 2023 review',
        note:'In the Kim Research Group, I studied how engineered proteins assemble and how they can carry antimicrobial peptides.'},
       {name:'Michael F. Brown',role:'Principal Investigator',school:'University of Arizona',photo:'brown.webp',
+       honor:'AAAS Fellow · Biophysical Society Avanti Award',source:'https://cbc.arizona.edu/michael-brown-research-publications',
+       bio:'Brown is a professor of chemistry and biochemistry who uses NMR to study how lipids and proteins move in membranes. The American Association for the Advancement of Science elected him a fellow in 2012. He received the Avanti Award in 2014.',
        profile:'https://cbc.arizona.edu/person/michael-brown',
        work:'https://pubmed.ncbi.nlm.nih.gov/36219221/',label:'Read our 2022 review',
        note:'My doctoral work with Michael Brown connected membrane biophysics and solid-state NMR. We reviewed how cholesterol changes membrane stiffness.'},
       {name:'Abhishek Singharoy',role:'Direct Research Supervisor',school:'Arizona State University',photo:'singharoy.png',
+       honor:'2019 NSF CAREER Award',source:'https://news.asu.edu/20191112-sms-professor-tackles-life-atomic-level-nsf-career-award',
+       bio:'Singharoy is an associate professor in the School of Molecular Sciences. He uses computer simulations to study how molecular machines in cell membranes convert energy, tracing the process down to individual atoms.',
        profile:'https://search.asu.edu/profile/3146260',
        work:'https://www.mrs.org/meetings-events/annual-meetings/archive/meeting/presentations/view/2021-mrs-spring-meeting/2021-mrs-spring-meeting-3559599',label:'View our 2021 presentation',
        note:'I worked directly under Abhishek Singharoy. Our joint research included the design of artificial proteins to carry antimicrobial peptides.'},
       {name:'Rana Ashkar',role:'Research Collaborator',school:'Virginia Tech',photo:'ashkar.jpg',
+       honor:'2025 Sloan Research Fellow in Physics',source:'https://news.vt.edu/content/news_vt_edu/en/articles/2025/03/science-sloan-fellow.html',
+       bio:'Ashkar is an associate professor of physics and a Patricia Caldwell Faculty Fellow. Her lab studies how the molecules in a cell membrane affect its flexibility. She was one of 126 researchers across all fields selected for a Sloan Research Fellowship in 2025.',
        profile:'https://www.phys.vt.edu/About/people/Faculty/RanaAshkar.html',
        work:'https://pubmed.ncbi.nlm.nih.gov/40745155/',label:'Read our 2025 study',
        note:'Rana Ashkar and I coauthored a study with colleagues across several institutions on how cholesterol affects a membrane’s ability to bend.'}
@@ -71,6 +79,9 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
         </a>
         <div><small>{person.role}</small><h3>{person.name}</h3><p>{person.school}</p></div>
       </div>
+      <a class="honor" href={person.source}>{person.honor} ↗</a>
+      <p>{person.bio}</p>
+      <h4>My work with {person.name}</h4>
       <p>{person.note}</p>
       <a class="row" href={person.work}>{person.label}</a>
       <a class="row" href={person.profile}>Faculty profile &amp; photo source</a>
@@ -85,6 +96,9 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
   #collaborators h3{font-size:1.32em;margin:1.3em 0 .25em}
   #collaborators .faculty h3{margin:.24em 0;line-height:1.14}
   #collaborators .faculty p{font-size:.9em}
+  #collaborators .honor{color:#bceaff;font-weight:700;line-height:1.45;margin:0 0 .6em;text-decoration:underline;text-underline-offset:.22em;text-decoration-color:#a0caff77}
+  #collaborators .honor:hover{color:white}
+  #collaborators h4{font-size:1em;margin-bottom:.4em}
   #collaborators article>p{margin-bottom:1.3em}
   #collaborators .row:first-of-type{margin-top:auto}
   @media(max-width:500px){
