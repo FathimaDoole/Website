@@ -3,7 +3,7 @@ import {route} from '../lib/content'
 const report='https://cloud.google.com/resources/content/ai-agent-trends-2026';
 const bars=[['Customer service',49],['Security operations',46],['Technical support',45],['Product innovation',43]];
 ---
-<div class="feature">
+<div class="pharma-story">
 <p>Imagine opening a dissolution report on Monday morning. At 30 minutes, one batch has released 82% of the drug and the other has released 68%. Someone has circled the difference in red.</p>
 <p>My first question would be a small one. When did the clock start?</p>
 <p>If one file records the time the tablet entered the vessel and another records the time the autosampler started, we may be comparing two different moments. I’d check the timestamps before asking anyone to change the formulation.</p>
@@ -71,7 +71,7 @@ minutes.oninput=()=>{
 };
 </script>
 <style>
-.feature{line-height:1.75;color:#d5e4f4;overflow-wrap:anywhere}
+.pharma-story{display:block;min-width:0;line-height:1.75;color:#d5e4f4;overflow-wrap:anywhere}
 p,figure{margin:1.35em 0}h2{font-size:1.55em;line-height:1.24;color:white;margin-top:1.7em}
 video{width:100%;aspect-ratio:16/9;border-radius:12px;background:#081935}
 .panel{padding:clamp(1em,4vw,2em)}figcaption{font-size:.85em;line-height:1.55;margin-top:1em}
@@ -80,4 +80,5 @@ a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
 .bar{margin:1em 0;font-size:.94em}.bar b{float:right}.bar div{background:#061936;height:10px;margin-top:.4em;border-radius:8px}
 i{display:block;background:linear-gradient(90deg,#5be1ff,#b598ff);height:100%;border-radius:8px}
 li{margin:.85em 0}ul,ol{padding-left:1.15em}ol{list-style:none;counter-reset:step;padding:0}ol li{counter-increment:step;position:relative;margin:0 0 0 1em;padding:0 0 1.4em 2em;border-left:2px solid var(--ice)}ol li::before{content:counter(step);position:absolute;left:-1em;top:0;width:2em;line-height:2em;text-align:center;border-radius:50%;background:var(--ice);color:#071935;font-weight:bold}ol li:last-child{border-color:transparent;padding-bottom:0}ol li:last-child::before{background:#c6afff}ol strong{display:block}strong,output{color:white}label,output,input{display:block;width:100%;margin-top:1em}input{accent-color:#8ceaff;padding:0}
+@media(max-width:540px){.source{display:block}.source img{width:6em}.panel{padding:1em}}
 </style>

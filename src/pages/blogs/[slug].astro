@@ -15,7 +15,7 @@ const next=articles[(articles.findIndex(p=>p.slug===a.slug)+1)%articles.length];
   <h1>{a.title}</h1>
   <p class="lead">{a.summary}</p>
   {a.slug==='ai-agents-in-pharma'?<PharmaAgents/>:upload(a.cover)&&<img src={upload(a.cover)} width="1280" height="720" alt={a.coverAlt||a.title}/>}
-  {(a.body||'').split(/\n\n+/).map(paragraph=><p>{paragraph}</p>)}
+  {(a.body||'').split(/\n\n+/).filter(Boolean).map(paragraph=><p>{paragraph}</p>)}
   {original&&<a class="pill primary original" href={original} target="_blank" rel="noopener noreferrer">Read more on LinkedIn <span aria-hidden="true">↗</span></a>}
   <Byline/>
   {next.slug!==a.slug&&<a class="next" href={route('blogs/'+next.slug)}><small>Read next</small>{next.title} →</a>}
