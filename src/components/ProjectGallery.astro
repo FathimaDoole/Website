@@ -3,23 +3,42 @@ import profile from '../content/profile.json';
 import home from '../content/home.json';
 import briefs from '../content/briefs.json';
 import {route,safeLink} from '../lib/content';
-const previews = [
- {id:'membraneiq',tag:'Concept preview',tabs:['Bilayer','Chain order'],areas:['Solid-state NMR','Lipid packing','Membrane mechanics']},
- {id:'materialiq',tag:'Sample data',tabs:['XRD scan','Peak list'],areas:['Diffraction','Instrument exports','Sample history']},
- {id:'careerbuilder',tag:'Example roles',tabs:['Applications','Next steps'],areas:['Role tracking','Résumé versions','Follow-ups']},
- {id:'scienceportfolio',tag:'Site preview',tabs:['Home','Research'],areas:['Publications','Science writing','Open source']}
+import modules from '../content/materialiq.json';
+const other = profile.projects.slice(2).map(([area,title,body,url,label],i)=>({
+  title,body,url,label,area,
+  ...[
+    {id:'careerbuilder',tag:'Example roles',tabs:['Applications','Next steps'],areas:['Role tracking','Résumé versions','Follow-ups'],accent:'#cab6ff'},
+    {id:'scienceportfolio',tag:'Site preview',tabs:['Home','Research'],areas:['Publications','Science writing','Open source'],accent:'#8bdcff'}
+  ][i]
+}));
+const groups=[
+ {id:'materialiq',name:'MaterialIQ',cards:modules.map(m=>({...m,tag:'Demo',url:'',label:''}))},
+ {id:'other-projects',name:'Other projects',cards:other}
 ];
+// Synthetic traces for the illustrative UI only.
+const peaks=[[2.1,.19,21],[4.6,.56,62],[7.3,.15,17]];
+const bell=(x:number,c:number,w:number)=>Math.exp(-.5*((x-c)/w)**2);
+function trace(fn:(x:number)=>number){
+ return Array.from({length:391},(_,k)=>(35+k)+','+(125-88*fn(k/390)).toFixed(2)).join(' ');
+}
+const hplc=trace(x=>peaks.reduce((sum,[c,a])=>sum+1.7*a*bell(10*x,c,.11),0));
+const raman=trace(x=>.05+.3*bell(x,.16,.018)+.65*bell(x,.35,.009)+.22*bell(x,.49,.025)+.92*bell(x,.67,.013)+.42*bell(x,.85,.017));
+const dsc=trace(x=>.2+.12/(1+Math.exp(-100*(x-.24)))+.65*bell(x,.57,.034)-.13*bell(x,.79,.055));
+const tga=trace(x=>1-.13/(1+Math.exp(-60*(x-.24)))-.72/(1+Math.exp(-35*(x-.72))));
+const files=[['Scan.xrdml','CrystalIQ'],['Run.cdf','ChromaIQ'],['Sample.mzML','SpectraIQ']];
 // The diffraction trace is the synthetic DEMO-001 fixture from MaterialIQ.
 const counts=[2,3,8,3,2,10,4,2];
 const points=counts.map((n,i)=>[34+56*i,125-10*n]);
 const order=[.23,.229,.22,.225,.206,.204,.194,.191,.168,.163,.139,.128,.107,.08,.047];
 const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analytical Chemist','Applied','Schedule follow-up'],['Research Associate','Saved','Tailor résumé']];
 ---
-<div class="gallery">
-{profile.projects.map(([category,title,body,url,label],i)=>{
- const {id,tag,tabs,areas}=previews[i]
- return <article class="project glass" id={id}>
-   <small>{category}</small><h2>{title}</h2>
+ {groups.map(group=><section id={group.id} class="suite" aria-label={group.name}>
+ <h2>{group.name}</h2>
+ {group.id==='materialiq'&&<p class="overview">Six planned modules connect instrument files to scientific analysis. Switch views to explore each concept with sample data.</p>}
+ <div class="gallery">
+ {group.cards.map(({id,tag,tabs,areas,title,body,area,accent,url,label})=>
+ <article class="project glass" id={id} style={{'--accent':accent}}>
+   <small>{area}</small><h3>{title}</h3>
    <div class="screen">
      <div class="bar">
        <div role="group" aria-label={title+' preview'}>
@@ -27,7 +46,24 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
        </div><span>{tag}</span>
      </div>
      {tabs.map((tab,j)=><div class="view" id={id+'-'+j} hidden={j===1}>
-       {i===0 && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustration of a curved lipid bilayer">
+       {id==='materialiq-connect' && <div class="lines">
+         {(j===0?files:[['Source','Scan.xrdml'],['Sample ID','DEMO-001'],['Axes','2θ (°) / counts']]).map(([key,value])=>
+           <div><strong>{key}</strong><em>{value}</em></div>)}
+       </div>}
+       {id==='chromaiq' && j===1 && <div class="lines">
+          {peaks.map(([time,,area])=><div><strong>{time.toFixed(1)} min</strong><span class="meter"><i style={{width:area+'%'}}></i></span><em>{area}%</em></div>)}
+       </div>}
+       {((id==='chromaiq'&&j===0)||id==='spectraiq'||id==='thermaliq')&&
+         <svg viewBox="0 0 460 164" role="img" aria-label={tabs[j]+' illustrative trace'}>
+           <path d="M35 36H425 M35 80H425 M35 125H425" stroke="#405474" stroke-dasharray="4 5"/>
+           <text x="35" y="21">{id==='chromaiq'?'Response':id==='thermaliq'?(j?'Mass remaining':'Heat flow'):'Relative intensity'}</text>
+           {id==='spectraiq'&&j===0?
+             [12,21,8,36,14,82,22,41,9,58,15,10,30,16].map((v,k)=><path d={'M'+(42+28*k)+' 125v-'+v} stroke={accent} stroke-width="5"/>):
+             <polyline points={id==='chromaiq'?hplc:id==='spectraiq'?raman:j?tga:dsc} fill="none" stroke={accent} stroke-linejoin="round" stroke-width="3"/>}
+           {id==='chromaiq'&&peaks.map(([time,a])=><text x={35+39*time} y={116-149*a} text-anchor="middle">{time}</text>)}
+           <text text-anchor="middle" x="230" y="153">{id==='chromaiq'?'Retention time (min)':id==='thermaliq'?'Temperature (°C)':j?'Raman shift (cm⁻¹)':'Mass-to-charge ratio (m/z)'} →</text>
+         </svg>}
+       {id==='membraneiq' && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustration of a curved lipid bilayer">
         <defs>
           {['#57e3ff','#c099ff','#6a9eff'].map((color,k)=><radialGradient id={'head'+k} cx=".32" cy=".24" r=".8"><stop stop-color="white"/><stop offset=".38" stop-color={color}/><stop offset="1" stop-color="#264981"/></radialGradient>)}
         </defs>
@@ -39,12 +75,12 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
          </g>)}</g>
         })}</g>)}
        </svg>}
-       {i===0 && j===1 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustrative chain order by carbon position, synthetic values">
+       {id==='membraneiq' && j===1 && <svg viewBox="0 0 460 164" role="img" aria-label="Illustrative chain order by carbon position, synthetic values">
          <path d="M30 24H430 M30 72H430 M30 120H430" stroke="#334967" stroke-dasharray="4 4"/>
          {order.map((v,k)=><rect x={38+k*26} y={130-410*v} width="16" height={410*v} rx="3" fill={k<8?'#74dafa':'#ae9aff'}/>)}
          <text x="34" y="19">Relative order · illustrative</text><text x="168" y="153">Chain position →</text>
        </svg>}
-       {i===1 && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Synthetic XRD pattern with local maxima at 12 and 15 degrees">
+       {id==='crystaliq' && j===0 && <svg viewBox="0 0 460 164" role="img" aria-label="Synthetic XRD pattern with local maxima at 12 and 15 degrees">
         <defs><linearGradient id="diffraction" x2="0" y2="1"><stop stop-color="#4adfc4" stop-opacity=".45"/><stop offset="1" stop-color="#4adfc4" stop-opacity=".03"/></linearGradient></defs>
         <path d="M34 25H426 M34 75H426 M34 125H426" stroke="#324962" stroke-dasharray="4 4"/>
         <path d={'M34 125 L'+points.join(' ')+' L426 125Z'} fill="url(#diffraction)"/>
@@ -52,22 +88,26 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
         {points.map(([x,y],k)=><g><circle cx={x} cy={y} r={k===2||k===5?5:3} fill="#c1fff7"/><text text-anchor="middle" x={x} y="146">{10+k}°</text></g>)}
         <text x="34" y="19">Counts</text><text x="339" y="19">2θ · DEMO-001</text>
        </svg>}
-       {i===1 && j===1 && <div class="lines">
+       {id==='crystaliq' && j===1 && <div class="lines">
          <div><span>DEMO-001</span><span>Position (2θ)</span><span>Counts</span></div>
          <div><strong>Peak 01</strong><span>12°</span><em>8</em></div>
          <div><strong>Peak 02</strong><span>15°</span><em>10</em></div>
        </div>}
-       {i===2 && <div class="lines">{roles.map(row=><div><strong>{row[0]}</strong><em>{row[j+1]}</em></div>)}</div>}
-       {i===3 && j===0 && <a class="mini" href={route()}><img loading="lazy" src={route()+'uploads/portrait.png'} alt=""/><span>FD　{home.name}</span><strong>{home.headline}</strong></a>}
-       {i===3 && j===1 && <div class="lines">{briefs.map(b=><a href={route('research/'+b.slug)}>{b.title} ↗</a>)}</div>}
+       {id==='careerbuilder' && <div class="lines">{roles.map(row=><div><strong>{row[0]}</strong><em>{row[j+1]}</em></div>)}</div>}
+       {id==='scienceportfolio' && j===0 && <a class="mini" href={route()}><img loading="lazy" src={route()+'uploads/portrait.png'} alt=""/><span>FD　{home.name}</span><strong>{home.headline}</strong></a>}
+       {id==='scienceportfolio' && j===1 && <div class="lines">{briefs.map(b=><a href={route('research/'+b.slug)}>{b.title} ↗</a>)}</div>}
      </div>)}
    </div>
    <p>{body}</p>
    <ul>{areas.map(a=><li>{a}</li>)}</ul>
-   <a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a>
- </article>
-})}
-</div>
+   {url&&<a class="pill arrow" href={safeLink(url)||route(url)}>{label}</a>}
+ </article>)}
+ </div>
+ {group.id==='materialiq'&&<div class="suite-actions">
+   <a class="pill arrow" href={route('research/lipid-membrane-elasticity')}>Membrane research</a>
+   <a class="pill arrow" href={route('contact')}>Discuss MaterialIQ</a>
+ </div>}
+</section>)}
 <script>
  for(const screen of document.querySelectorAll('.gallery .screen')){
    const buttons=screen.querySelectorAll('button')
@@ -81,10 +121,18 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
 <style>
 .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4em}
 .project{--accent:var(--ice);padding:1.5em;display:flex;flex-direction:column;align-items:flex-start;min-width:0;scroll-margin-top:1em}
-#materialiq{--accent:#67e7d1}
-#careerbuilder{--accent:#cab6ff}
+.suite{scroll-margin:2em}
+.suite+.suite{margin-top:3em;padding-top:2em;border-top:var(--edge)}
+.suite h2{font:normal 2.15em Georgia,serif;letter-spacing:-.035em;margin:0 0 .6em}
+.overview{margin:0 0 1.7em;max-width:67ch;color:var(--silver)}
+.suite-actions{display:flex;gap:.8em;flex-wrap:wrap;margin-top:1.5em}
+.meter{height:.46em;background:#263e60;flex:1;border-radius:.5em}
+.meter i{display:block;height:100%;background:var(--accent);border-radius:inherit}
+#materialiq ul{margin: auto 0 0}
+@media(min-width:1150px){#materialiq .gallery{grid-template-columns:repeat(3,minmax(0,1fr));gap:1em}#materialiq .project{padding:1.15em}}
+@media(min-width:740px) and (max-width:900px){#materialiq .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .project small{font-size:max(11px,.7em);color:var(--accent);letter-spacing:.09em}
-.project h2{font-size:1.78em;letter-spacing:-.045em;margin:.28em 0 .64em}
+.project h3{font-size:1.55em;letter-spacing:-.045em;margin:.28em 0 .64em}
 .screen{width:100%;background:#071a33;border:var(--edge);border-radius:.9em;overflow:hidden;container-type:inline-size}
 .bar,.bar div,.lines div{display:flex;align-items:center;justify-content:space-between;gap:.4em}
 .bar{background:#0b213f;border-bottom:var(--edge);padding:.55em .75em}
@@ -111,6 +159,6 @@ const roles=[['Formulation Scientist','Interview','Prepare case study'],['Analyt
 ul{list-style:none;display:flex;flex-wrap:wrap;gap:.45em 1em;padding:0;margin:0 0 1.7em;color:var(--accent);font-size:.82em}
 li:before{content:'·';font-weight:700;margin-right:.3em}
 .project .pill{margin-top:auto}
-@container(max-width:355px){.bar{flex-wrap:wrap}.bar span{width:100%;padding-left:.4em}.view text{font-size:16px}.bar button{min-height:38px}.mini strong{font-size:4.6cqw}.lines div{gap:1.2em}}
+@container(max-width:355px){.bar{flex-wrap:wrap}.bar span{width:100%;padding-left:.4em}.bar button{padding:.4em .5em}.view text{font-size:16px}.bar button{min-height:38px}.mini strong{font-size:4.6cqw}.lines div{gap:1.2em}}
 @media(max-width:900px){.gallery{grid-template-columns:1fr}.project{padding:1.1em}}
 </style>

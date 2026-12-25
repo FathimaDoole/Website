@@ -29,7 +29,7 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <div class="render"><canvas width="760" height="440" aria-label="Illustration of a curved lipid bilayer with two rows of polar head groups" role="img"></canvas>
 <video hidden muted playsinline loop preload="none" aria-hidden="true" data-src={route()+'studio/bilayer.mp4'}></video>
 <span>Lipid bilayer · Concept illustration <button type="button" class="bilayer-toggle" hidden>Pause motion</button></span></div>
-<div>{profile.projects.slice(0,2).map(([status,name,body],i)=><article><small>{status}</small><h3>{name}</h3><p>{i===0?'I’m developing a way to compare lipid formulations by tracing predictions about membrane structure back to experimental NMR spectra.':'The idea is to compare X-ray diffraction patterns across instruments while keeping the original measurement conditions in view.'}</p><a href={route('projects')+'#'+name.toLowerCase()}>Explore {name} →</a></article>)}</div>
+<div>{profile.projects.slice(0,2).map(([status,name,body],i)=><article><small>{status}</small><h3>{name}</h3><p>{i===0?'I’m developing a way to compare lipid formulations by tracing predictions about membrane structure back to experimental NMR spectra.':'I’m planning six connected tools for exploring instrument data, from lipid membranes and crystal structures to chromatography, spectroscopy and thermal analysis.'}</p><a href={route('projects')+'#'+name.toLowerCase()}>Explore {name} →</a></article>)}</div>
 </div></section>
 <section class="chapter" id="papers">
 <div class="heading"><div><small>Featured publications</small><h2>Two questions from the lab</h2></div><a href={route('publications')}>All publications →</a></div>

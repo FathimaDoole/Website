@@ -1,0 +1,56 @@
+[
+  {
+    "id": "materialiq-connect",
+    "title": "MaterialIQ Connect",
+    "area": "Instrument integration",
+    "body": "Bring instrument exports into one workspace. Trace a measurement back to its original file, units and sample ID.",
+    "tabs": ["Imports", "File details"],
+    "areas": ["Raw files", "Metadata", "Traceability"],
+    "accent": "#80d9ff"
+  },
+  {
+    "id": "membraneiq",
+    "title": "MembraneIQ",
+    "area": "Membrane biophysics",
+    "body": "Explore how lipids pack together. Compare a bilayer model with chain order profiles derived from solid-state NMR.",
+    "tabs": ["Bilayer", "Chain order"],
+    "areas": ["NMR", "Lipid packing", "Elasticity"],
+    "accent": "#c6b0ff"
+  },
+  {
+    "id": "crystaliq",
+    "title": "CrystalIQ",
+    "area": "Crystal characterization",
+    "body": "Compare X-ray diffraction patterns across samples. Switch from the full scan to individual peak positions and intensities.",
+    "tabs": ["XRD scan", "Peak list"],
+    "areas": ["XRD", "Crystal phases", "Peaks"],
+    "accent": "#67e7d1"
+  },
+  {
+    "id": "chromaiq",
+    "title": "ChromaIQ",
+    "area": "Chromatography",
+    "body": "Inspect an HPLC chromatogram and see how much each peak contributes to the total signal. Compare retention times and peak areas.",
+    "tabs": ["HPLC", "Peak areas"],
+    "areas": ["Chromatography", "Integration"],
+    "accent": "#ffbd93"
+  },
+  {
+    "id": "spectraiq",
+    "title": "SpectraIQ",
+    "area": "Molecular spectroscopy",
+    "body": "Explore molecular fingerprints from mass spectrometry, FTIR and Raman measurements. Preview how a spectrum changes between techniques.",
+    "tabs": ["Mass spectrum", "Raman"],
+    "areas": ["MS", "FTIR", "Raman"],
+    "accent": "#e8afff"
+  },
+  {
+    "id": "thermaliq",
+    "title": "ThermalIQ",
+    "area": "Thermal analysis",
+    "body": "Follow a sample as it heats up. Compare changes in heat flow with the mass remaining at each temperature.",
+    "tabs": ["DSC", "TGA"],
+    "areas": ["Heat flow", "Mass loss", "Transitions"],
+    "accent": "#ff9fb5"
+  }
+]
