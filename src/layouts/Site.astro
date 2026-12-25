@@ -10,12 +10,13 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 ---
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="icon" type="image/svg+xml" href={route()+"studio/fd-icon.svg"}/>
 <Discovery {title} {description} {active} {study}/>
 <link rel="preload" as="font" type="font/ttf" crossorigin="anonymous" href={route()+'studio/dm-sans700.ttf'}/>
 <link rel="stylesheet" href={route()+'studio/design.css'}/>
 {active===""&&<link rel="stylesheet" href={route()+"studio/explore.css?v=bilayer1"}/> }
 </head><body><div class="canvas"><main id="main">
-<header><a class="brand" href={route()}><span>FD</span><b data-edit>{home.name}</b></a>
+<header><a class="brand" href={route()}><img src={route()+"studio/FD.svg"} width="180" height="100" alt="" style="width:2.95em;height:auto;display:block"/><b data-edit>{home.name}</b></a>
 <nav aria-label="Primary">{nav.map(([id,name])=><a href={route(id)} aria-current={id===active?'page':undefined}>{name}</a>)}</nav>
 <div class="tools"><a href="#search" aria-label="Search" data-icon="search"></a><a href={route("contact")} class="pill primary arrow" data-edit>Get in Touch</a></div></header>
 <slot/>
