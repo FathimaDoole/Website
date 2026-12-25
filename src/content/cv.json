@@ -1,0 +1,399 @@
+[
+  {
+    "label": "Experience & education",
+    "sections": [
+      {
+        "title": "Professional experience",
+        "slug": "experience",
+        "items": [
+          {
+            "title": "Senior Scientist · Eurofins PSS Insourcing Solutions",
+            "meta": "Kalamazoo, Michigan  /  December 2024 – present",
+            "lines": [
+              "Develop analytical methods for extended-release injectables. Use experimental design to study how excipients affect drug release and assess potency, impurities and stability.",
+              "Resolved interference from polysorbate 80 in an HPLC assay so the team could measure drug release in biopredictive dissolution studies.",
+              "Investigated an unexpected peak and a decrease in dissolution during accelerated stability testing. Designed experiments to distinguish potential sources of variability.",
+              "Train colleagues to run dissolution studies independently. Wrote a guide covering six Sotax, Agilent and Hanson systems."
+            ],
+            "url": ""
+          },
+          {
+            "title": "ORISE Postdoctoral Fellow · U.S. Food and Drug Administration",
+            "meta": "St. Louis, Missouri  /  December 2023 – December 2024",
+            "lines": [
+              "Studied how changes in fluid viscosity after meals affect tablet wetting, disintegration and dissolution. Compared five immediate-release midodrine products using HPLC and UV–visible spectroscopy.",
+              "Established contact-angle testing, wrote the operating procedure and trained colleagues. Worked with spectroscopy specialists to investigate variation across tablet surfaces.",
+              "Presented the research in two posters at AAPS PharmSci 360 in 2024 and published the study in The AAPS Journal in 2026."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Graduate Research Assistant · University of Arizona",
+            "meta": "Tucson, Arizona  /  2017 – 2023",
+            "lines": [
+              "Combined solid-state deuterium NMR with molecular dynamics simulations to study how cholesterol and lipid packing influence membrane elasticity and peptide interactions.",
+              "Developed recombinant protein polymers carrying antimicrobial peptides. Improved protein yield 2.5-fold and increased solubility.",
+              "Characterized protein assembly, aggregation and stability. Collaborated on assays to assess the antimicrobial activity of the materials."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Education",
+        "slug": "education",
+        "items": [
+          {
+            "title": "PhD in Chemistry · University of Arizona",
+            "meta": "Tucson, Arizona  /  2017 – 2023",
+            "lines": [
+              "Dissertation — Antimicrobial Peptide-Functionalized Biomaterials: From Synthesis to Membrane Biophysics. Advisors — Michael F. Brown and Minkyu Kim."
+            ],
+            "url": ""
+          },
+          {
+            "title": "BSc (Honours) in Chemistry · University of Kelaniya",
+            "meta": "Kelaniya, Sri Lanka  /  2011 – 2015",
+            "lines": [
+              "Advisor — Sri S. Skandharaja."
+            ],
+            "url": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Methods, teaching & mentorship",
+    "sections": [
+      {
+        "title": "Technical expertise",
+        "slug": "methods",
+        "items": [
+          {
+            "title": "Analytical development and drug release",
+            "meta": "",
+            "lines": [
+              "HPLC, UPLC, GC, GC–MS, quantitative NMR, Karl Fischer titration, oxygen headspace analysis and particle sizing. Disintegration and dissolution testing with USP Apparatus I, II and IV. Method development, troubleshooting, validation, transfer and stability studies."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Physical chemistry and membrane biophysics",
+            "meta": "",
+            "lines": [
+              "Solid-state NMR, UV–visible spectroscopy, circular dichroism, dynamic light scattering, vesicle preparation, neutron spin-echo sample preparation, membrane mechanics, molecular dynamics and quantitative modeling."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Protein science and biomaterials",
+            "meta": "",
+            "lines": [
+              "Recombinant protein design, expression and purification. PCR and qPCR, electrophoresis, Western blotting, affinity and size-exclusion chromatography, FPLC, hydrogels, polymer micelles, differential scanning calorimetry and thermogravimetric analysis."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Experimental design, data and quality",
+            "meta": "",
+            "lines": [
+              "Design of experiments, statistical analysis, MATLAB, Empower 3, OpenLab, ELN and LIMS. Instrument qualification, root-cause investigations, protocols, technical reports and data integrity under cGMP, GLP and good documentation practices. Familiarity with ICH Q2(R2) and M13."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Teaching & research mentorship",
+        "slug": "teaching",
+        "items": [
+          {
+            "title": "Graduate Teaching Assistant · University of Arizona",
+            "meta": "Department of Chemistry and Biochemistry  /  2017 – 2023",
+            "lines": [
+              "Taught two three-hour general chemistry laboratory sections each week for approximately 48 students per semester across CHEM 141, 151 and 152.",
+              "Led safety briefings, demonstrations, tutorials and office hours. Assessed laboratory reports and helped develop manuals and assessment materials."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Chemistry Laboratory Demonstrator · University of Kelaniya",
+            "meta": "Department of Chemistry  /  2015 – 2016",
+            "lines": [
+              "Supported analytical and inorganic chemistry laboratories serving more than 200 undergraduates. Prepared experiments, maintained instruments and graded reports and examinations."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Research mentor · University of Arizona",
+            "meta": "2018 – 2023",
+            "lines": [
+              "Mentored seven undergraduate and four high-school researchers in protein science, biomaterials and membrane research. Student work contributed to publications and national conference presentations.",
+              "Created molecular dynamics tutorials for students and teachers in the KEYS and O-RETINAS programs. Coached trainees on data interpretation and scientific communication."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Teaching interests",
+        "slug": "courses",
+        "items": [
+          {
+            "title": "Chemistry and interdisciplinary laboratory courses",
+            "meta": "",
+            "lines": [
+              "General and physical chemistry, biophysical chemistry, analytical chemistry, instrumental analysis, pharmaceutical chemistry and biomaterials."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Scientific software & invention disclosures",
+        "slug": "projects",
+        "items": [
+          {
+            "title": "MembraneIQ and MaterialIQ",
+            "meta": "",
+            "lines": [
+              "Developing MembraneIQ to compare lipid formulations using solid-state NMR data. Prototyping MaterialIQ to compare X-ray diffraction measurements. Research contributions include three invention disclosures on membrane science."
+            ],
+            "url": "https://fathimadoole.com/projects/"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Publications & presentations",
+    "sections": [
+      {
+        "title": "Publications & book chapters",
+        "slug": "papers",
+        "items": [
+          {
+            "title": "Investigating the Impact of Food Induced Fluid Viscosity on Disintegration and Dissolution of Immediate Release Midodrine HCl Tablet",
+            "meta": "Doole, F.T. et al. · The AAPS Journal 28(5), 136 (2026)",
+            "lines": [],
+            "url": "https://doi.org/10.1208/s12248-026-01291-2"
+          },
+          {
+            "title": "Rational Design of Artificial Protein Platform for the Efficacy of Genetically Fused Functional Peptides",
+            "meta": "Doole, F.T. et al. · Advanced Functional Materials 36(23), e15422 (2026)",
+            "lines": [],
+            "url": "https://doi.org/10.1002/adfm.202515422"
+          },
+          {
+            "title": "Cholesterol Modulates Membrane Elasticity via Unified Biophysical Laws",
+            "meta": "Kumarage, T. et al. (including F.T. Doole) · Nature Communications 16, 7024 (2025)",
+            "lines": [],
+            "url": "https://doi.org/10.1038/s41467-025-62106-0"
+          },
+          {
+            "title": "Tailoring the Formation and Stability of Self-Assembled Structures from Precisely Engineered Intrinsically Disordered Protein Polymers: A Comprehensive Review",
+            "meta": "Doole, F.T., Camp, C.P., Kim, M. · Giant 14, 100158 (2023)",
+            "lines": [],
+            "url": "https://doi.org/10.1016/j.giant.2023.100158"
+          },
+          {
+            "title": "Physical Chemistry and Biophysics of the Modulation of Protein Function by Cholesterol and PI(4,5)P2",
+            "meta": "Doole, F.T. et al. · Advances in Experimental Medicine and Biology 1422, 61–85 (2023)",
+            "lines": [],
+            "url": "https://doi.org/10.1007/978-3-031-21547-6_2"
+          },
+          {
+            "title": "Cholesterol Stiffening of Lipid Membranes",
+            "meta": "Doole, F.T. et al. · Journal of Membrane Biology 255, 385–405 (2022)",
+            "lines": [],
+            "url": "https://doi.org/10.1007/s00232-022-00263-9"
+          },
+          {
+            "title": "Cholesterol Stiffening of Lipid Membranes and Drug Interactions: Insights from Neutron Spin Echo and Deuterium NMR Spectroscopy",
+            "meta": "Gupta, S., Doole, F.T. et al. · Cholesterol and PI(4,5)P2 in Vital Biological Functions, pp. 771–796 (2022)",
+            "lines": [],
+            "url": "https://doi.org/10.1016/B978-0-323-85857-1.00037-7"
+          },
+          {
+            "title": "Experiential Learning for Training Future Science Policy and Diplomacy Experts",
+            "meta": "Doole, F.T. et al. · Journal of Science Policy & Governance 21(1) (2022)",
+            "lines": [],
+            "url": "https://doi.org/10.38126/JSPG210103"
+          }
+        ]
+      },
+      {
+        "title": "Selected research talks",
+        "slug": "talks",
+        "items": [
+          {
+            "title": "Exploring Antimicrobial Peptide and Cholesterol Interactions Using Solid-State NMR Spectroscopy and Molecular-Dynamics Simulations",
+            "meta": "Biophest, Arizona State University, Tempe, Arizona (May 2023)",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Rivalry of Cholesterol and Antimicrobial Peptides as Seen by Molecular Simulations and NMR Spectroscopy",
+            "meta": "66th Annual Meeting of the Biophysical Society, San Francisco, California (February 2022)",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Molecular Simulations and Solid-State 2H NMR Spectroscopy Reveal Antimicrobial Peptide-Biomembrane Interactions",
+            "meta": "ACS Rocky Mountain Regional Meeting, Tucson, Arizona (October 2021)",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Designing Biopolymer Tethers for Antimicrobial Peptides to Enhance Their Stability and Activity",
+            "meta": "Biophest, Arizona State University, Tempe, Arizona (March 2019)",
+            "lines": [],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Poster presentations",
+        "slug": "posters",
+        "items": [
+          {
+            "title": "AAPS PharmSci 360 (2024) · Biophysical Society Annual Meetings (2019–2023)",
+            "meta": "American Chemical Society Spring Meeting (2022) · Materials Research Society Spring Meeting (2021)",
+            "lines": [],
+            "url": ""
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Recognition, leadership & innovation",
+    "sections": [
+      {
+        "title": "Awards, grants & honors",
+        "slug": "awards",
+        "items": [
+          {
+            "title": "ORISE research recognition · 2024",
+            "meta": "Ignite Off! finalist and Future of Science Awards nominee",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Graduate Travel Award · 2023",
+            "meta": "Biophysical Society",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Carl S. Marvel Travel Award · 2023",
+            "meta": "Department of Chemistry and Biochemistry, University of Arizona",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Student Research Achievement Award · 2021",
+            "meta": "Biopolymers in Vivo subgroup, 65th Annual Meeting of the Biophysical Society",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Galileo Circle Scholar · 2021",
+            "meta": "College of Science, University of Arizona",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Travel funding · University of Arizona",
+            "meta": "Chemistry and Biochemistry Travel Award (2020) · Graduate and Professional Student Council Travel Grant (2019)",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Digital Innovation Award · 2019",
+            "meta": "Global Health Challenge, University of Arizona",
+            "lines": [],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Leadership & innovation",
+        "slug": "leadership",
+        "items": [
+          {
+            "title": "Founder and host · SHEVOZ",
+            "meta": "August 2026 – present",
+            "lines": [
+              "Interview women building companies in science, technology and healthcare for Story of a SheCEO."
+            ],
+            "url": "https://fathimadoole.com/shevoz/"
+          },
+          {
+            "title": "Team lead · NSF I-Corps Hub, Desert and Pacific Region",
+            "meta": "Spring 2023",
+            "lines": [
+              "Led customer interviews and market analysis to evaluate commercialization options for a university technology."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Diplomacy Lab · U.S. Department of State",
+            "meta": "2021",
+            "lines": [
+              "Presented recommendations on climate and environmental policy for the Mekong region with an interdisciplinary team."
+            ],
+            "url": ""
+          },
+          {
+            "title": "Team lead · University of Arizona Global Health Challenge",
+            "meta": "2019",
+            "lines": [
+              "Led a team developing a digital concept for early autism screening and talent identification."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Scientific service",
+        "slug": "service",
+        "items": [
+          {
+            "title": "Judging, outreach and academic service",
+            "meta": "",
+            "lines": [
+              "SARSEF Science and Engineering Fair judge (2023). Inaugural member of the University of Arizona Teaching Assistant Mentorship Panel (2021–2022). Chair of the 17th Biophest Symposium and volunteer interviewer for the MARC program (2020). Undergraduate poster judge (2019–2020)."
+            ],
+            "url": ""
+          }
+        ]
+      },
+      {
+        "title": "Certification & professional development",
+        "slug": "training",
+        "items": [
+          {
+            "title": "AI Fluency: Framework & Foundations",
+            "meta": "Anthropic · Certificate of completion",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Artificial Intelligence in Pharma and Biotech",
+            "meta": "MIT Sloan School of Management",
+            "lines": [],
+            "url": ""
+          },
+          {
+            "title": "Fundamentals of Machine Learning for Healthcare",
+            "meta": "Stanford University School of Medicine",
+            "lines": [],
+            "url": ""
+          }
+        ]
+      }
+    ]
+  }
+]

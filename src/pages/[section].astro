@@ -1,4 +1,5 @@
 ---
+import ProfessionalCV from "../components/ProfessionalCV.astro";
 import ContactForm from "../components/ContactForm.astro";
 import ProjectGallery from "../components/ProjectGallery.astro";
 import Recognition from "../components/Recognition.astro";
@@ -13,32 +14,23 @@ const id=s.slug;
 const links=id==='about'?['cv','research','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
 const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol stiffening of lipid membranes$|from synthesis to membrane/i.test(p.title));
 ---
-<Site title={s.title} description={s.text} active={id}>
+<Site title={s.title} description={s.text} active={id} expandedFooter={['about','research','projects','blogs','contact'].includes(id)}>
 <section class="inside">
 <div class="intro">
-<div><small>Fathima Doole · {id==='about'?'About':id==='blogs'?'Writing':s.title}</small>
-<h1>{s.title}</h1><p>{s.text}</p>
-<div class="actions">
-{id!=='contact'&&safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
-{upload(s.document)&&<a class="pill" href={upload(s.document)}>View PDF</a>}
+<div><small>Fathima Doole · {id==='cv'?'Curriculum vitae':id==='about'?'About':id==='blogs'?'Writing':s.title}</small>
+<h1>{id==='cv'?'Fathima T. Doole, PhD':s.title}</h1><p>{s.text}</p>
+<div class="actions" style={id==="cv"?"flex-wrap:wrap":undefined}>
+{id==='cv'&&upload(s.document)&&<a class="pill primary" download href={upload(s.document)}>Download CV (PDF) <span aria-hidden="true">↓</span></a>}
+{id==='cv'&&<a class="pill" href={route('contact')}>Contact Fathima</a>}
+{id!=='contact'&&id!=='cv'&&safeLink(s.link)&&<a class="pill primary arrow" href={s.link}>{s.linkLabel}</a>}
+{id!=='cv'&&upload(s.document)&&<a class="pill" href={upload(s.document)}>View PDF</a>}
 {links.map(l=><a class="pill" href={route(l)}>{sections.find(t=>t.slug===l)?.title}</a>)}
 </div></div>
 {(upload(s.image)||id==='about')&&<img src={upload(s.image)||route()+'uploads/portrait.png'} alt={s.imageAlt||'Illustration of Fathima Doole'}/>}
 </div>
  {id==='about'&&<Recognition/>}
  {id==='about'&&<div class="collection">{profile.experience.map(([time,title,body])=><article class="glass"><small>{time}</small><h2>{title}</h2><p>{body}</p></article>)}</div>}
-{id==='cv'&&<section class="briefing">
-<h2>Analytical development experience</h2>
-<p>3+ years in pharmaceutical analytical science across an ORISE fellowship at the FDA and industry work at Eurofins PSS Insourcing Solutions.</p>
-<h2>What does Fathima Doole work on?</h2>
-<dl>
-<dt>Extended-release injectables</dt><dd>Study how excipients affect drug release using design of experiments and USP dissolution apparatus II and IV.</dd>
-<dt>Chromatography and characterization</dt><dd>Develop and transfer methods for potency, impurities, residual solvents and polymer characterization using HPLC, UPLC, GC and size-exclusion chromatography.</dd>
-<dt>Small-molecule oral formulations</dt><dd>Compare tablet disintegration with drug dissolution in media of different viscosities using UV-visible spectroscopy and HPLC.</dd>
-<dt>Membrane biophysics</dt><dd>Investigate lipid packing, antimicrobial peptides and membrane mechanics through solid-state NMR and complementary measurements.</dd>
-</dl><h2>Experience & education</h2>
-{profile.experience.map(([time,title])=><p><strong>{title}</strong> · {time}</p>)}
-<div class="actions"><a class="pill primary arrow" href={route('contact')}>Professional inquiries</a><a class="pill" href={route('publications')}>Publications</a></div></section>}
+{id==='cv'&&<ProfessionalCV/>}
 {id==='projects'&&<><ProjectGallery/>
 <section class="briefing">
 <details><summary>Where does AI fit in membrane research?</summary>

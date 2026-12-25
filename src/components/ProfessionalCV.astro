@@ -1,0 +1,43 @@
+---
+import pages from '../content/cv.json';
+import cv from '../content/sections/cv.json';
+import {route,upload} from '../lib/content';
+---
+<div class="vita">
+  <div class="jump" role="navigation" aria-label="CV sections">
+    {pages.map(page=><a href={'#cv-'+page.sections[0].slug}>{page.label}</a>)}
+  </div>
+  {pages.map(page=>page.sections.map(section=>
+    <section id={'cv-'+section.slug}>
+      <h2>{section.title}</h2>
+      <div>{section.items.map(item=>
+        <article>
+          <h3>{item.url?<a href={item.url}>{item.title} ↗</a>:item.title}</h3>
+          {item.meta&&<p class="meta">{item.meta}</p>}
+          {item.lines.length>1?<ul>{item.lines.map(line=><li>{line}</li>)}</ul>:item.lines.map(line=><p>{line}</p>)}
+        </article>
+      )}</div>
+    </section>
+  ))}
+  <div class="actions">
+    {upload(cv.document)&&<a class="pill primary" href={upload(cv.document)} download>Download CV (PDF) <span aria-hidden="true">↓</span></a>}
+    <a class="pill" href={route('publications')}>Publications</a>
+    <a class="pill" href={cv.link}>{cv.linkLabel}</a>
+  </div>
+</div>
+<style>
+  .jump{display:flex;flex-wrap:wrap;gap:.6em 1.5em;margin:0 0 2em;font-size:.9em}
+  .jump a,.vita h3 a{color:#aee8ff}
+  .vita a:not(.pill):hover{text-decoration:underline;text-underline-offset:.2em}
+  .vita section{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:2em;padding:2em 0;border-top:var(--edge);scroll-margin:1em}
+  .vita section h2{font:normal 1.65em/1.18 Georgia,serif;letter-spacing:-.02em;margin:0}
+  .vita h3{font-size:1.06em;line-height:1.45;letter-spacing:-.01em;margin:0}
+  .vita article+article{margin-top:1.45em}
+  .vita .meta{color:#bccef0;font-size:.88em;margin-top:.3em}
+  .vita p,.vita ul{font-size:max(.94em,16px);color:#d6e3f4;margin:.55em 0 0;line-height:1.65;max-width:76ch}
+  .vita ul{padding-left:1.2em}
+  .vita li+li{margin-top:.4em}
+  .vita li::marker{color:var(--ice)}
+  .vita .actions{flex-wrap:wrap}
+  @media(max-width:800px){.vita section{grid-template-columns:1fr;gap:1.2em}.jump{display:grid}.vita section h2{color:var(--ice)}}
+</style>

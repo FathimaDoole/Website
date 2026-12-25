@@ -1,0 +1,42 @@
+---
+import {route,upload} from '../lib/content';
+import cv from '../content/sections/cv.json';
+const {active}=Astro.props;
+const groups=[
+  {title:'Explore',links:[['Home',''],['About','about'],['Research','research'],['Projects','projects'],['Blog','blogs']]},
+  {title:'Resources',links:[['Publications','publications'],['Learning Hub','learning-hub'],['SHEVOZ','shevoz'],['Professional CV','cv']]},
+  {title:'Connect',links:[['Contact','contact'],['LinkedIn',cv.link],['Google Scholar','https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en'],['GitHub','https://github.com/FathimaDoole']]}
+];
+---
+<footer class="portfolio-foot" role="contentinfo">
+  <div class="identity">
+    <a href={route()}><img src={route()+'studio/FD.svg?v=2'} alt="" width="62" height="35"/>Fathima Doole, PhD</a>
+    <p>Analytical development, drug delivery and membrane biophysics</p>
+    {upload(cv.document)&&<a class="download" href={upload(cv.document)} download>Download CV (PDF) <span aria-hidden="true">↓</span></a>}
+  </div>
+  {groups.map(group=><div class="links">
+    <strong>{group.title}</strong>
+    {group.links.map(([label,path])=>path.startsWith('https://')?
+      <a href={path} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>:
+      <a href={route(path)} aria-current={active===path?'page':undefined}>{label}</a>)}
+  </div>)}
+  <div class="fine"><span>© {new Date().getFullYear()} Fathima Doole</span><a href="#main">Back to top ↑</a></div>
+</footer>
+<style>
+.portfolio-foot{position:relative;display:grid;grid-template-columns:2fr 1fr 1.05fr 1fr;gap:2em;padding:3em 1.6em .35em;align-items:start;justify-content:stretch;border:0;background:radial-gradient(ellipse at 0 0,#3069a226,transparent 58%);color:#c8d9eb;font-size:clamp(14px,1.1cqw,18px)}
+.portfolio-foot:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,#7be1fa,#618cb080 46%,#ae99ef)}
+.identity>a:first-child{display:flex;align-items:center;gap:.65em;color:var(--white);font-size:1.24em;font-weight:bold;letter-spacing:-.025em}
+.identity img{width:2.7em;height:auto}
+.identity p{max-width:30ch;margin:1em 0 1.25em;line-height:1.65}
+.download{display:inline-flex;gap:.8em;align-items:center;color:#c4edff;border:1px solid #8dcaf575;border-radius:3em;padding:.6em 1.1em;font-weight:bold}
+.links{display:grid;justify-items:start;gap:.18em}
+.links strong{font-size:.82em;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);margin:.4em 0 .7em}
+.links a{padding:.35em 0}
+.links span{color:var(--iris)}
+.links [aria-current]{font-weight:bold;color:white}
+.portfolio-foot a:hover{color:var(--ice);text-decoration:underline;text-underline-offset:.25em}
+.fine{grid-column:1/-1;border-top:var(--edge);padding-top:1.2em;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap;font-size:.9em;color:var(--silver)}
+.fine a{color:#bbe9ff;padding:.5em 0}
+@media(max-width:900px){.portfolio-foot{grid-template-columns:repeat(3,1fr);padding:2em .2em 0;gap:1.6em .7em}.identity{grid-column:1/-1}.identity p{max-width:none}}
+@media(max-width:520px){.portfolio-foot{grid-template-columns:1fr 1fr}.links:has(+.fine){grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:.7em}.links:has(+.fine) strong{grid-column:1/-1}.links a{padding:.55em 0}}
+</style>

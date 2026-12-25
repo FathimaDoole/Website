@@ -1,4 +1,5 @@
 ---
+import PortfolioFooter from '../components/PortfolioFooter.astro';
 import Discovery from '../components/Discovery.astro';
 import briefs from '../content/briefs.json';
 import home from '../content/home.json';
@@ -20,7 +21,7 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 <nav aria-label="Primary">{nav.map(([id,name])=><a href={route(id)} aria-current={id===active?'page':undefined}>{name}</a>)}</nav>
 <div class="tools"><a href="#search" aria-label="Search" data-icon="search"></a><a href={route("contact")} class="pill primary arrow" data-edit>Get in Touch</a></div></header>
 <slot/>
-{active!==''&&<footer>{sections.map(s=><a href={route(s.slug)}>{s.title}</a>)}</footer>}
+{Astro.props.expandedFooter?<PortfolioFooter active={active}/>:active!==''&&<footer>{sections.map(s=><a href={route(s.slug)}>{s.title}</a>)}</footer>}
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
