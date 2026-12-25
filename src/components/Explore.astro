@@ -1,4 +1,5 @@
 ---
+import PortfolioFooter from "./PortfolioFooter.astro";
 import {route,articles,formatDate} from '../lib/content';
 import profile from '../content/profile.json';
 import papers from '../content/scholar.json';
@@ -55,5 +56,5 @@ const metrics=[[snapshot.citations,'Citations'],[papers.length,'Research records
 <button class="more" hidden>Show all questions</button></div>
 </section>
 <section class="chapter connect"><small>Research · Speaking · Mentorship</small><h2 data-edit>Let’s work together</h2><p data-edit>Have a formulation question, a research idea or an invitation to speak? Tell me what you have in mind.</p><a href={route('contact')} class="pill primary arrow">Get in Touch</a></section>
-<footer><a href={route('about')}>About</a><a href={route('cv')}>CV</a><a href={route('research')}>Research</a><a href={route('publications')}>Publications</a><a href={route('projects')}>Projects</a><a href={route('blogs')}>Blog</a><a href={route('contact')}>Contact</a><a href="#main">Back to top ↑</a></footer>
+<PortfolioFooter active=""/>
 </div>

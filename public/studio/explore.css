@@ -15,9 +15,9 @@ body{
 .explore small{color:var(--ice);font-size:max(12px,.7em);letter-spacing:.13em}
 .explore h2{font-size:clamp(32px,3.4cqw,64px);letter-spacing:-.05em;line-height:1.09;margin:.25em 0 .85em;color:var(--white);text-wrap:balance}
 .explore h3{font-size:1.32em;line-height:1.22;letter-spacing:-.03em;margin:.55em 0}
-.explore p{font:.87em/1.7 Pop,sans-serif;color:var(--silver);letter-spacing:-.01em;margin:.6em 0 1em}
-.explore a:not(.pill),.more{color:var(--ice);font-size:.86em;font-weight:700}
-.explore a:not(.pill):hover,.more:hover{text-decoration:underline;text-underline-offset:.28em}
+.explore :where(.chapter) p{font:.87em/1.7 Pop,sans-serif;color:var(--silver);letter-spacing:-.01em;margin:.6em 0 1em}
+.explore :where(.chapter) a:not(.pill),.more{color:var(--ice);font-size:.86em;font-weight:700}
+.explore :where(.chapter) a:not(.pill):hover,.more:hover{text-decoration:underline;text-underline-offset:.28em}
 .explore .heading,.sources{display:flex;gap:1em;justify-content:space-between;align-items:baseline}
 .heading>a{flex:none;align-self:center}
 .timeline{display:grid;grid-template-columns:repeat(3,1fr);margin-top:1em}
@@ -74,7 +74,6 @@ body{
 .ask .more{margin-top:1.5em}
 .explore .connect{text-align:center;margin-bottom:2.5em;padding-inline:1em;border:var(--edge);background:radial-gradient(ellipse at 85% 115%,#7357b744,transparent 50%),radial-gradient(ellipse at 6% 0,#3c83e733,transparent 60%),var(--oxford)}
 .connect h2{margin-bottom:.4em}.connect p{max-width:52ch;margin:0 auto 1.6em}
-.explore footer a:not(.pill){font-size:1em}
 .explore [hidden]{display:none}
 @media(max-width:900px){
 body{background-size:100% 1400px}
