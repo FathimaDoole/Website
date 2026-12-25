@@ -24,4 +24,4 @@ const records=[...briefs.map(b=>[b.title,route("research/"+b.slug),b.summary]),.
 </main><slot name="below"/></div>
 <dialog aria-labelledby="title"><button class="close" aria-label="Close">×</button><small>Fathima Doole</small><h2 id="title"></h2><div id="content"></div></dialog>
 <script is:inline type="application/json" id="directory" set:html={JSON.stringify(records).replaceAll('<','\\u003c')}/>
-<script is:inline src={route()+'studio/portfolio.js'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=bilayer1"}></script>}</body></html>
+<script is:inline src={route()+'studio/portfolio.js'}></script>{active===""&&<script is:inline src={route()+"studio/explore.js?v=bilayer1"}></script>}<script is:inline defer src={route()+"studio/ambient.js"} data-section={active || "home"}></script></body></html>
