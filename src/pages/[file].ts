@@ -27,7 +27,13 @@ export function GET({params,site}){
   publications:join(['This index includes journal papers, conference contributions, book chapters and thesis work. Check the original publication for the complete author list.',link('Google Scholar',profiles['Google Scholar'])+' · '+snapshot.date+' snapshot · '+snapshot.citations+' citations · h-index '+snapshot.hIndex+' · i10-index '+snapshot.i10Index,list(papers.map(p=>link(p.title,p.url)+' — '+p.venue+' ('+p.year+')'))]),
   projects:join(['These interactive concepts use illustrative data. Experimental findings are documented separately in '+related('Research','research')+'.',...Object.entries(projects).map(([id,[title,question,desc]])=>'### '+related(title,'projects/'+id)+'\n\n'+question+' '+desc)]),
   awards:join(['### Awards, nominations and recognition',list(awards.map(record)),'### Travel funding',list(grants.map(record)),'### Training',list(courses.map(([kind,name,provider])=>name+' — '+provider+' ('+kind+')')),link('Recognition and training','about/#recognition')]),
-  guides:join(hubs.flatMap(h=>['### '+related(h.name,h.path),h.intro,...h.articles.map(a=>join(['#### '+related(a.title,a.path),a.summary,...a.sections.map(([heading,body])=>'**'+heading+'** '+body),list(a.refs.map(i=>link(h.sources[i][0],h.sources[i][1])))]))])),
+  guides:join(hubs.flatMap(h=>['### '+related(h.name,h.path),h.intro,...h.articles.map(a=>join(['#### '+related(a.title,a.path),a.summary,...a.sections.map(([heading,body])=>'**'+heading+'** '+body),
+   ...('equations' in a ? [a.lead,...a.equations.map(([f,d])=>'**'+f+'** '+d),
+    '**Worked example (illustrative data)** '+a.case,
+    [a.table[0].join(' | '),a.table[0].map(()=> '---').join(' | '),...a.table.slice(1).map(row=>row.join(' | '))].join('\n'),
+    ...a.steps.map(([t,b])=>'**'+t+'** '+b),a.decision,...a.investigation.map(([t,b])=>'**'+t+'** '+b),
+    ...a.challenge,link('Download PDF','guides/'+a.slug+'.pdf')] : []),
+   list(a.refs.map(i=>link(h.sources[i][0],h.sources[i][1])))]))])),
   glossary:join([related('Browse the glossary',glossary),...terms.map(t=>'**'+t.name+'** — '+t.meaning)]),
   faq:join([...questions,...answers].map(([q,,a,target,label])=>'### '+q+'\n\n'+a+'\n\n'+related(label,target)))
  };

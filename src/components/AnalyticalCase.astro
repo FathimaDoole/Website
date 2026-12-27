@@ -1,0 +1,60 @@
+---
+import {route} from '../lib/content'
+const {guide:g}=Astro.props
+const asset=route()+'guides/'+g.slug
+---
+<div class="actions">
+  <a class="pill primary" href={asset+'.pdf'} download={g.slug+'.pdf'}>Download PDF ↓</a>
+  <a href="#worked-example">Jump to worked example ↓</a>
+</div>
+<p class="case-note">4 pages · All measurements and decision limits are illustrative.</p>
+<section>
+  <h2>{g.topic}</h2><p>{g.lead}</p>
+  {g.sections.map(([heading,body])=><Fragment><h3>{heading}</h3><p>{body}</p></Fragment>)}
+</section>
+<section>
+  <h2>Equations and assumptions</h2>
+  <dl class="glass formulas">{g.equations.map(([f,d])=><Fragment><dt>{f}</dt><dd>{d}</dd></Fragment>)}</dl>
+</section>
+<section id="worked-example">
+  <h2>Worked example</h2><p>{g.case}</p>
+  <div class="glass measurements" role="region" aria-label="Illustrative measurements" tabindex="0">
+    <table>
+      <thead><tr>{g.table[0].map(label=><th scope="col">{label}</th>)}</tr></thead>
+      <tbody>{g.table.slice(1).map(([name,...values])=><tr><th scope="row">{name}</th>{values.map(v=><td>{v}</td>)}</tr>)}</tbody>
+    </table>
+  </div>
+  {g.steps.map(([heading,body],i)=><Fragment><h3>{i+1}. {heading}</h3><p>{body}</p></Fragment>)}
+  <figure>
+    <a href={asset+'.png'} aria-label={'Open full-size chart for '+g.topic}><img src={asset+'.png'} alt={g.caption} loading="lazy"/></a>
+    <figcaption>{g.caption}</figcaption>
+  </figure>
+  <div class="glass decision"><small>Analytical decision</small><p>{g.decision}</p></div>
+</section>
+<section>
+  <h2>How to investigate the result</h2>
+  {g.investigation.map(([heading,body])=><Fragment><h3>{heading}</h3><p>{body}</p></Fragment>)}
+</section>
+<section>
+  <h2>Test your reasoning</h2><p>{g.challenge[0]}</p>
+  <details class="glass answer"><summary>Show worked answer</summary><p>{g.challenge[1]}</p></details>
+</section>
+<style>
+.case-note{font-size:.86em;margin-top:1em}
+h3{font-size:1.09em;line-height:1.4;margin:1.4em 0 .5em}
+#worked-example{scroll-margin-top:7em}
+.formulas,.decision,.answer{padding:1.2em 1.4em}
+.formulas dt:first-child,.decision small{margin-top:0}
+.formulas dd{color:#d6e1ed}
+.measurements{overflow-x:auto;margin:1.4em 0}
+table{border-collapse:collapse;min-width:100%;font-size:.92em;font-variant-numeric:tabular-nums}
+td,th{text-align:right;white-space:nowrap;padding:.65em .9em}
+th:first-child{text-align:left}
+thead,summary{color:var(--ice)}
+tbody tr{border-top:var(--edge)}
+figure{margin:1.5em 0}
+img{display:block;width:100%;border-radius:.8em}
+figcaption{margin-top:.7em;color:#bed2e8;font-size:.9em}
+.decision p,.answer p{margin:.65em 0 0}
+summary{cursor:pointer;font-weight:700}
+</style>

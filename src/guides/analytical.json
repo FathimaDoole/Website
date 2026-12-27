@@ -1,144 +1,893 @@
 {
- "intro":"How much of a change in a result comes from the sample, and how much comes from the measurement? These guides trace a pharmaceutical result from chromatographic separation through validation and transfer to a second laboratory. The worked examples use illustrative numbers.",
- "sources":[
-  ["ICH Q2(R2) · Validation of Analytical Procedures, FDA","https://www.fda.gov/media/161201/download"],
-  ["ICH Q14 · Analytical Procedure Development, FDA","https://www.fda.gov/media/161202/download"],
-  ["FDA · Analytical Procedures and Methods Validation for Drugs and Biologics","https://www.fda.gov/files/drugs/published/Analytical-Procedures-and-Methods-Validation-for-Drugs-and-Biologics.pdf"],
-  ["USP 〈1224〉 · Transfer of Analytical Procedures","https://doi.usp.org/USPNF/USPNF_M5511_04_01.html"],
-  ["IUPAC Gold Book · Separation factor","https://goldbook.iupac.org/terms/view/S05614"],
-  ["IUPAC Gold Book · Peak resolution","https://goldbook.iupac.org/terms/view/P04465"],
-  ["NIST · How to model design of experiments data","https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm"],
-  ["IUPAC Gold Book · Chromatographic peak","https://goldbook.iupac.org/terms/view/P04451"]
+ "intro": "A wider gap between peaks can hide a worse separation. Two laboratories can agree on every injection and disagree on the assay. Work through six analytical decisions using the data, equations and checks behind each result. Each guide includes a printable PDF and an independent practice problem.",
+ "sources": [
+  [
+   "ICH Q2(R2) · Validation of Analytical Procedures, FDA",
+   "https://www.fda.gov/media/161201/download"
+  ],
+  [
+   "ICH Q14 · Analytical Procedure Development, FDA",
+   "https://www.fda.gov/media/161202/download"
+  ],
+  [
+   "FDA · Analytical Procedures and Methods Validation for Drugs and Biologics",
+   "https://www.fda.gov/files/drugs/published/Analytical-Procedures-and-Methods-Validation-for-Drugs-and-Biologics.pdf"
+  ],
+  [
+   "USP <1224> · Transfer of Analytical Procedures",
+   "https://doi.usp.org/USPNF/USPNF_M5511_04_01.html"
+  ],
+  [
+   "IUPAC Gold Book · Separation factor",
+   "https://goldbook.iupac.org/terms/view/S05614"
+  ],
+  [
+   "IUPAC Gold Book · Peak resolution",
+   "https://goldbook.iupac.org/terms/view/P04465"
+  ],
+  [
+   "NIST · How to model design of experiments data",
+   "https://itl.nist.gov/div898/handbook/pri/section4/pri43.htm"
+  ],
+  [
+   "IUPAC Gold Book · Chromatographic peak",
+   "https://goldbook.iupac.org/terms/view/P04451"
+  ],
+  [
+   "IUPAC Gold Book · Retention factor",
+   "https://goldbook.iupac.org/terms/view/R05359"
+  ],
+  [
+   "Dixon et al. · A primer on equivalence testing for measurement agreement",
+   "https://pmc.ncbi.nlm.nih.gov/articles/PMC5856600/"
+  ],
+  [
+   "NIST · Difference of means confidence limits",
+   "https://itl.nist.gov/div898/software/dataplot/refman1/auxillar/diffmean.htm"
+  ],
+  [
+   "NIST · Relative standard deviation",
+   "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/relat_sd.pdf"
+  ]
  ],
- "terms":[
-  ["Analyte","The substance or chemical species that the procedure measures."],
-  ["Analytical target profile","A description of what a procedure needs to measure and how well it must perform for its intended use."],
-  ["HPLC","High-performance liquid chromatography separates sample components as a liquid carries them through a column under pressure."],
-  ["Mobile phase","The fluid that carries sample components through a chromatographic system."],
-  ["Stationary phase","The material that stays in place as components pass through a chromatographic system and interact with it."],
-  ["Retention time","The interval between sample injection and the maximum of a chromatographic peak."],
-  ["Hold-up time","The time an unretained component takes to travel through the chromatographic system."],
-  ["Separation factor","The ratio of the later peak’s adjusted retention time to the earlier peak’s adjusted retention time under the same conditions."],
-  ["Peak resolution","The distance between two peak centers relative to their widths. The width convention matters in the calculation."],
-  ["Coelution","Two or more substances emerge from a column at overlapping times, which can combine their detector signals."],
-  ["Critical pair","Two components whose separation is especially important to the reliability of the reported result."],
-  ["Analytical selectivity","The ability to determine the intended analyte in the presence of other sample components."],
-  ["Matrix effect","A change in the measured response caused by other components in a sample."],
-  ["Placebo preparation","A sample made with the formulation ingredients other than the active substance, used to investigate their contribution to a measurement."],
-  ["Spike recovery","The fraction of a known addition measured after accounting for the amount already present."],
-  ["Orthogonal procedure","A second analytical approach based on a different measurement principle, used to investigate the same attribute."],
-  ["Stability-indicating procedure","A validated quantitative procedure that detects relevant changes in a product’s quality attributes during storage."],
-  ["System suitability","Checks that the analytical system is performing adequately for a particular procedure when it is used."],
-  ["Analytical method transfer","A documented process for establishing that a receiving laboratory can perform a specified procedure as intended."],
-  ["Intermediate precision","Variation in results within one laboratory as relevant conditions such as analyst, equipment or day change."],
-  ["Repeatability","Precision under the same operating conditions over a short interval."],
-  ["Reportable range","The interval of final results for which the procedure demonstrates suitable response, accuracy and precision."],
-  ["Quantitation limit","The lowest amount or concentration measurable with suitable accuracy and precision under stated conditions."],
-  ["Analytical robustness","The ability of a procedure to maintain performance when its parameters deliberately vary within a relevant range."],
-  ["Factor interaction","A relationship in which the effect of changing one experimental factor depends on the level of another."]
+ "terms": [
+  [
+   "Analyte",
+   "The substance or chemical species that the procedure measures."
+  ],
+  [
+   "Analytical target profile",
+   "A description of what a procedure needs to measure and how well it must perform for its intended use."
+  ],
+  [
+   "HPLC",
+   "High-performance liquid chromatography separates sample components as a liquid carries them through a column under pressure."
+  ],
+  [
+   "Mobile phase",
+   "The fluid that carries sample components through a chromatographic system."
+  ],
+  [
+   "Stationary phase",
+   "The material that stays in place as components pass through a chromatographic system and interact with it."
+  ],
+  [
+   "Retention time",
+   "The interval between sample injection and the maximum of a chromatographic peak."
+  ],
+  [
+   "Hold-up time",
+   "The time an unretained component takes to travel through the chromatographic system."
+  ],
+  [
+   "Separation factor",
+   "The ratio of the later peak’s adjusted retention time to the earlier peak’s adjusted retention time under the same conditions."
+  ],
+  [
+   "Peak resolution",
+   "The distance between two peak centers relative to their widths. The width convention matters in the calculation."
+  ],
+  [
+   "Coelution",
+   "Two or more substances emerge from a column at overlapping times, which can combine their detector signals."
+  ],
+  [
+   "Critical pair",
+   "Two components whose separation is especially important to the reliability of the reported result."
+  ],
+  [
+   "Analytical selectivity",
+   "The ability to determine the intended analyte in the presence of other sample components."
+  ],
+  [
+   "Matrix effect",
+   "A change in the measured response caused by other components in a sample."
+  ],
+  [
+   "Placebo preparation",
+   "A sample made with the formulation ingredients other than the active substance, used to investigate their contribution to a measurement."
+  ],
+  [
+   "Spike recovery",
+   "The fraction of a known addition measured after accounting for the amount already present."
+  ],
+  [
+   "Orthogonal procedure",
+   "A second analytical approach based on a different measurement principle, used to investigate the same attribute."
+  ],
+  [
+   "Stability-indicating procedure",
+   "A validated quantitative procedure that detects relevant changes in a product’s quality attributes during storage."
+  ],
+  [
+   "System suitability",
+   "Checks that the analytical system is performing adequately for a particular procedure when it is used."
+  ],
+  [
+   "Analytical method transfer",
+   "A documented process for establishing that a receiving laboratory can perform a specified procedure as intended."
+  ],
+  [
+   "Intermediate precision",
+   "Variation in results within one laboratory as relevant conditions such as analyst, equipment or day change."
+  ],
+  [
+   "Repeatability",
+   "Precision under the same operating conditions over a short interval."
+  ],
+  [
+   "Reportable range",
+   "The interval of final results for which the procedure demonstrates suitable response, accuracy and precision."
+  ],
+  [
+   "Quantitation limit",
+   "The lowest amount or concentration measurable with suitable accuracy and precision under stated conditions."
+  ],
+  [
+   "Analytical robustness",
+   "The ability of a procedure to maintain performance when its parameters deliberately vary within a relevant range."
+  ],
+  [
+   "Factor interaction",
+   "A relationship in which the effect of changing one experimental factor depends on the level of another."
+  ]
  ],
- "articles":[
+ "articles": [
   {
-   "slug":"hplc-selectivity",
-   "title":"Why two HPLC peaks can move apart and still overlap",
-   "summary":"Use adjusted retention times and peak widths to tell whether a change improves separation of a drug and a nearby impurity.",
-   "sections":[
-    ["Start with the critical pair","A trace impurity on the shoulder of a large drug peak can change the reported impurity level depending on where the integration begins. Identify the pair that matters to the decision. Record the retention times, widths and relative sizes of both peaks. The tallest peak in the chromatogram may have a perfectly clean neighbor elsewhere."],
-    ["Compare retention and width separately","Imagine two peaks at 5.0 and 5.4 minutes with baseline widths of 0.2 minutes each. Dividing their spacing by the mean baseline width gives a resolution of 2.0. In a second run the spacing grows to 0.6 minutes, but both widths increase to 0.4 minutes. Resolution falls to 1.5 despite the wider spacing."],
-    ["Find out what changed","For an isocratic separation, subtract the hold-up time from each retention time before dividing the later adjusted time by the earlier one. This separation factor describes relative retention. If it stays steady while peaks broaden, investigate dispersion and column performance. If it shifts, examine changes in the chemistry of the separation. Confirm the effect on impurity recovery at relevant concentrations."]
+   "slug": "hplc-selectivity",
+   "title": "Why two HPLC peaks can move apart and still overlap",
+   "summary": "Use adjusted retention times and peak widths to tell whether a change improves separation of a drug and a nearby impurity.",
+   "sections": [
+    [
+     "What determines the valley between peaks?",
+     "Two solutes spend different fractions of their time in the stationary phase. In an isocratic run, the retention factor compares a solute’s extra travel time with the time an unretained marker takes to reach the detector. A change in flow can stretch both times on the clock. Subtracting the hold-up time and normalizing by it helps isolate the change in retention."
+    ],
+    [
+     "Why selectivity can improve while resolution falls",
+     "The separation factor measures relative retention. It contains no information about peak width. For a roughly Gaussian peak, variance from the column, connecting tubing and detector can add when the contributions are independent and expressed in the same time units. A small additional variance can consume much of the advantage of a narrow peak."
+    ]
    ],
-   "faq":[
-    ["Can one symmetrical peak contain two substances?","Yes. Two components with very similar retention can contribute to the same apparently symmetrical detector signal."],
-    ["Why subtract the hold-up time?","It accounts for the time spent travelling through the system without retention, so the comparison focuses on retention by the stationary phase."],
-    ["Can I use widths at half height in the same calculation?","The formula above uses baseline widths. Half-height measurements require the corresponding half-height equation."],
-    ["Does a resolution value of 1.5 guarantee reliable impurity results?","No. Peak asymmetry, relative abundance and integration can affect the smaller peak. Demonstrate performance for the actual analytical purpose."]
+   "faq": [
+    [
+     "Can one symmetrical peak contain two substances?",
+     "Yes. Two components with very similar retention can contribute to the same apparently symmetrical detector signal."
+    ],
+    [
+     "Why subtract the hold-up time?",
+     "It accounts for the time spent travelling through the system without retention, so the comparison focuses on retention by the stationary phase."
+    ],
+    [
+     "Can I use widths at half height in the same calculation?",
+     "For approximately Gaussian peaks, use 1.18 times the spacing divided by the sum of the half-height widths. Mixing baseline and half-height conventions distorts the result."
+    ],
+    [
+     "Does a resolution value of 1.5 guarantee reliable impurity results?",
+     "No. Peak asymmetry, relative abundance and integration can affect the smaller peak. Demonstrate performance for the actual analytical purpose."
+    ]
    ],
-   "refs":[4,5,7,0]
+   "refs": [
+    4,
+    5,
+    8,
+    0
+   ],
+   "topic": "HPLC selectivity and efficiency",
+   "lead": "A method developer moves the impurity peak farther from the drug. The analyst integrating the trace now has a harder job. Which measurement changed enough to reverse the apparent improvement?",
+   "equations": [
+    [
+     "k = (tR − tM) / tM     ·     α = k₂ / k₁",
+     "tR is retention time and tM is hold-up time. Number the peaks in elution order, with k₁ positive. Track identities separately if the order reverses."
+    ],
+    [
+     "Rs = 2(tR₂ − tR₁) / (w₁ + w₂)",
+     "Use baseline widths w from the same convention and time units. For Gaussian peaks measured at half height, replace 2 by approximately 1.18 and use both half-height widths."
+    ],
+    [
+     "N ≈ 16(tR / w)²",
+     "The apparent plate count N estimates efficiency for a symmetric peak. Extra-column dispersion affects this estimate. A drop in N alone cannot diagnose a failed column."
+    ]
+   ],
+   "case": "Two isocratic runs use the same injection mass. The unretained marker elutes at 1.00 min in both runs. The earlier peak is the drug. All times and baseline widths are in minutes.",
+   "table": [
+    [
+     "Run",
+     "Drug tR",
+     "Impurity tR",
+     "Drug w",
+     "Impurity w"
+    ],
+    [
+     "A",
+     "5.00",
+     "5.40",
+     "0.20",
+     "0.20"
+    ],
+    [
+     "B",
+     "5.00",
+     "5.60",
+     "0.40",
+     "0.40"
+    ]
+   ],
+   "steps": [
+    [
+     "Separate the time and chemistry effects",
+     "For A, k₁ = 4.00 and k₂ = 4.40, giving α = 1.10. For B, k₁ remains 4.00 and k₂ increases to 4.60, giving α = 1.15. The center spacing grows by 50%, from 0.40 to 0.60 min."
+    ],
+    [
+     "Put the width back into the calculation",
+     "Run A gives Rs = 2 × 0.40 / 0.40 = 2.00. Run B gives Rs = 2 × 0.60 / 0.80 = 1.50. Doubling the mean width more than offsets the gain in spacing. Resolution falls by 25%."
+    ],
+    [
+     "Check the scale of the efficiency loss",
+     "For the drug, apparent N falls from 16 × (5.00 / 0.20)² = 10,000 to 16 × (5.00 / 0.40)² = 2,500. The calculation localizes the loss to band broadening at the system level. It cannot separate injection, plumbing and column contributions."
+    ]
+   ],
+   "decision": "Run A gives the better geometric separation. Before choosing it for impurity reporting, measure recovery with the drug at routine load and the impurity near its reporting level.",
+   "investigation": [
+    [
+     "Challenge the actual concentration ratio",
+     "A 0.1% impurity next to a large, tailing drug peak faces a different integration problem from an equal-height test mixture. Compare drug alone, impurity alone and mixtures at the intended ratio. Apply the same integration rules. Quantify how much apparent impurity the drug alone produces."
+    ],
+    [
+     "Distinguish injection effects from column effects",
+     "Compare a smaller injection in matched diluent with the original condition, controlling mass where possible. Narrower early peaks implicate solvent mismatch or injection volume. If the broadening persists, compare other peaks across the run and examine connections, detector response time and column history."
+    ],
+    [
+     "Keep the interpretation within the model",
+     "During a gradient the mobile phase changes while each solute travels. A retention ratio calculated from those times is method-specific. Record gradient delay and composition, confirm peak identity and compare observed resolution and recovery on the intended instruments."
+    ]
+   ],
+   "challenge": [
+    "Run B keeps its 0.60 min spacing. What mean baseline width would recover the resolution of A?",
+    "Because Rs equals spacing divided by mean width, the target is 0.60 / 2.00 = 0.30 min. The widths could be 0.24 and 0.36 min. Equal resolution can still hide a different distribution of tailing."
+   ],
+   "caption": "Schematic equal-height peaks show how greater width can offset greater spacing. A trace impurity may be much smaller than either peak shown."
   },
   {
-   "slug":"stability-indicating-methods",
-   "title":"What makes an assay stability indicating?",
-   "summary":"Evaluate whether an assay can detect storage-related change when degradation products appear alongside the original drug.",
-   "sections":[
-    ["Define the change that matters","Imagine a stability sample that develops a new impurity while the reported assay stays close to its initial value. The change may be too small for the assay to resolve. Another possibility is that a degradation product contributes to the drug signal. The first question is which of these changes the procedure must reliably detect."],
-    ["Build evidence from relevant samples","Compare appropriate reference material, placebo, fresh product and samples containing relevant degradation products. Material from actual storage is valuable because it reflects the formulation and container in use. Where suitable, characterized impurities or appropriately stressed samples can challenge specific risks. A sample dominated by unrelated breakdown products may give little information about normal storage."],
-    ["Investigate apparent agreement","A chromatogram can look consistent even when two substances overlap. A second procedure with different selectivity can help test the result. If a decline in assay appears larger than the sum of measured impurities, examine detector response differences, reporting units and recovery before attributing the gap to an unknown compound. Document the limits of the evidence."]
+   "slug": "stability-indicating-methods",
+   "title": "What makes an assay stability indicating?",
+   "summary": "Evaluate whether an assay can detect storage-related change when degradation products appear alongside the original drug.",
+   "sections": [
+    [
+     "Define the chemical basis first",
+     "A UV detector measures absorbance at a selected wavelength. A degradation product can retain the parent chromophore, lose it or absorb more strongly. Equal integrated areas therefore need not represent equal amounts. State whether concentrations refer to salt, free base, mass or moles before adding results."
+    ],
+    [
+     "What a mass balance can establish",
+     "A balance compares the parent lost with the increase in measured products relative to the starting material. A close balance supports a coherent accounting of the measured species. A coeluting degradant can raise the apparent parent assay while the same degradant is missing from the impurity total. Those errors can cancel."
+    ]
    ],
-   "faq":[
-    ["Can a release assay also support a stability study?","Yes, if its validation demonstrates sensitivity to relevant storage changes and selectivity in the presence of expected degradation products."],
-    ["Is spectral peak purity conclusive?","No. A weak coeluting signal or two similar spectra can make interference difficult to recognize."],
-    ["Why might a degradant have a smaller peak than expected?","Its detector response per unit concentration may differ from that of the parent drug. Peak areas alone can misrepresent relative quantities."],
-    ["Can one study establish every future degradation pathway?","No. A new formulation, packaging change or unexpected trend can introduce risks outside the original evaluation."]
+   "faq": [
+    [
+     "Can a release assay also support a stability study?",
+     "Yes, if its validation demonstrates sensitivity to relevant storage changes and selectivity in the presence of expected degradation products."
+    ],
+    [
+     "Is spectral peak purity conclusive?",
+     "No. A weak coeluting signal or two similar spectra can make interference difficult to recognize."
+    ],
+    [
+     "Why might a degradant have a smaller peak than expected?",
+     "Its detector response per unit concentration may differ from that of the parent drug. Peak areas alone can misrepresent relative quantities."
+    ],
+    [
+     "Can one study establish every future degradation pathway?",
+     "No. A new formulation, packaging change or unexpected trend can introduce risks outside the original evaluation."
+    ]
    ],
-   "refs":[0,1,2]
+   "refs": [
+    0,
+    1,
+    2
+   ],
+   "topic": "Stability-indicating assays",
+   "lead": "Assay falls by six percentage points during storage, yet the new impurity peaks account for only three. Before assigning the difference to an unknown degradant, ask what one unit of detector response represents.",
+   "equations": [
+    [
+     "RRFᵢ = slopeᵢ / slope(parent)",
+     "Here slopes relate area to concentration on the same basis, in the same response range. If the method defines a reciprocal correction factor, multiply by that factor instead."
+    ],
+    [
+     "Corrected amountᵢ = apparent amountᵢ / RRFᵢ",
+     "Apparent amount uses parent calibration with appropriate blank and intercept treatment. Apply molecular or stoichiometric conversions separately when required."
+    ],
+    [
+     "Gap = (P₀ − Pₜ) − (Dₜ − D₀)",
+     "P is parent assay and D is the sum of corrected products at initial and later times. Express all terms on a common parent-equivalent scale. A positive gap is unaccounted loss."
+    ]
+   ],
+   "case": "Assume one parent molecule yields one tracked product, all species are expressed as parent-equivalent percentages of label, and no products are detected initially. Only the parent result is already corrected.",
+   "table": [
+    [
+     "Component",
+     "Initial",
+     "Stored",
+     "RRF",
+     "Stored, corrected"
+    ],
+    [
+     "Parent",
+     "100.0",
+     "94.0",
+     "1.00",
+     "94.0"
+    ],
+    [
+     "Product A",
+     "0.0",
+     "2.0",
+     "0.50",
+     "4.0"
+    ],
+    [
+     "Product B",
+     "0.0",
+     "1.0",
+     "1.00",
+     "1.0"
+    ]
+   ],
+   "steps": [
+    [
+     "Account for unequal response",
+     "Product A gives half the parent response per equivalent amount. Its apparent 2.0 becomes 2.0 / 0.50 = 4.0. Product B contributes another 1.0. The uncorrected sum of the three stored signals would have been 97.0."
+    ],
+    [
+     "Compare the two differences",
+     "Parent loss is 100.0 − 94.0 = 6.0 points. The corrected increase in products is 5.0 points. The gap is 1.0 point. The recovered total is 99.0% of the initial total, but the identified products explain only 5 / 6 = 83.3% of the parent loss."
+    ],
+    [
+     "Test sensitivity to the response factor",
+     "If A’s RRF were 0.40, the same signal would represent 5.0 points and the gap would close. That sensitivity makes an independent estimate of the slope ratio important. Selecting a factor simply to close the balance would invalidate the comparison."
+    ]
+   ],
+   "decision": "The next decision depends on uncertainty in the assay, impurity measurements and correction factors. A one-point gap has no universal pass or fail interpretation.",
+   "investigation": [
+    [
+     "Ask whether the parent peak is selective",
+     "Compare fresh and aged material, matched placebo and appropriate known degradants. A photodiode-array purity check may miss a weak coeluent with a similar spectrum. Change the separation chemistry or use an independent detection principle and compare the parent result on the same samples."
+    ],
+    [
+     "Follow the material through preparation",
+     "Check for precipitate, adsorption and changes during the autosampler hold. Compare total recovery from an independent preparation with the routine extract. A disappearing peak may represent a physical loss or an unstable extract. Specify what the detector cannot see."
+    ],
+    [
+     "Connect stress evidence to storage",
+     "Select challenges that represent plausible pathways for the formulation and packaging. Compare their impurity profiles with real stability samples. If one parent produces two fragments, adding a full parent equivalent for each double counts the same event. Map the chemistry before revising the balance."
+    ]
+   ],
+   "challenge": [
+    "What changes if the initial corrected impurity total was 0.6 points and the stored total remains 5.0?",
+    "The measured increase is 5.0 − 0.6 = 4.4. With a six-point parent loss, the gap is 1.6 points. Pre-existing material does not explain loss during this interval."
+   ],
+   "caption": "The same stored sample accounts for 97 points before response correction and 99 after it. The reference total is 100."
   },
   {
-   "slug":"analytical-method-transfer",
-   "title":"When two laboratories get different assay results",
-   "summary":"Separate laboratory bias from sample variability and instrument effects during an analytical procedure transfer.",
-   "sections":[
-    ["Decide what agreement means","Suppose the originating laboratory reports a mean assay of 99.8% and the receiving laboratory reports 98.9%. The gap is 0.9 percentage points. Its importance depends on the method’s precision, the product decision and the uncertainty of each estimate. A transfer protocol should specify the comparison, representative materials and acceptance criteria before either laboratory sees the results."],
-    ["Locate the source of variation","In a comparison using homogeneous material, separate sample preparations reveal more about the full procedure than repeated injections from one vial. If shared solutions agree while independent preparations differ, investigate preparation details such as reference standard corrections, dilution calculations and extraction instructions. Account for solution stability and transport conditions before assigning the cause to either laboratory."],
-    ["Make the receiving procedure reproducible","Even a shared instrument model can have different configurations. In a gradient separation, the delay between solvent mixing and arrival at the column can affect early peaks. Document configuration, data processing and integration conventions along with training and deviations. Resolve unexplained differences through the agreed investigation process before concluding that the receiving site is ready."]
+   "slug": "analytical-method-transfer",
+   "title": "When two laboratories get different assay results",
+   "summary": "Separate laboratory bias from sample variability and instrument effects during an analytical procedure transfer.",
+   "sections": [
+    [
+     "Pick the experimental unit before the statistic",
+     "Here each pair comes from an independent homogeneous material split between sites. Each laboratory prepares its own portion. Pairing removes the common material effect from the difference, provided the split is representative. Multiple injections of one preparation estimate injection variability and do not increase the number of independent pairs."
+    ],
+    [
+     "Specify the claim the study must support",
+     "For this example the protocol asks whether mean receiving-site bias lies strictly between −1.00 and +1.00 percentage points. These illustrative margins would need justification from method performance and product risk. A confidence interval for the mean addresses systematic differences. Individual-result agreement and receiving-site precision need their own assessment."
+    ]
    ],
-   "faq":[
-    ["Does passing system suitability establish a successful transfer?","It supports system performance. The transfer also needs evidence that the receiving laboratory can execute the relevant parts of the procedure."],
-    ["Why compare more than one product lot?","Different lots may present different impurity profiles or matrix challenges. Choose materials that represent the intended use."],
-    ["Is a statistically insignificant difference proof of equivalence?","No. An imprecise comparison can miss an important difference. A justified equivalence margin and an appropriate uncertainty estimate make agreement interpretable."],
-    ["When should the two sites compare calculation templates?","Before the comparative study. Check units, reference standard potency, rounding and correction factors with the same worked example."]
+   "faq": [
+    [
+     "Does passing system suitability establish a successful transfer?",
+     "It supports system performance. The transfer also needs evidence that the receiving laboratory can execute the relevant parts of the procedure."
+    ],
+    [
+     "Why compare more than one product lot?",
+     "Different lots may present different impurity profiles or matrix challenges. Choose materials that represent the intended use."
+    ],
+    [
+     "Is a statistically insignificant difference proof of equivalence?",
+     "No. An imprecise comparison can miss an important difference. A justified equivalence margin and an appropriate uncertainty estimate make agreement interpretable."
+    ],
+    [
+     "When should the two sites compare calculation templates?",
+     "Before the comparative study. Check units, reference standard potency, rounding and correction factors with the same worked example."
+    ]
    ],
-   "refs":[3,2,0]
+   "refs": [
+    3,
+    2,
+    9,
+    10
+   ],
+   "topic": "Analytical procedure transfer",
+   "lead": "The sending laboratory reports 99.8% of label claim and the receiving laboratory reports 98.9%. Both results may look reasonable in isolation. Can the receiving laboratory reproduce the original result within the difference the product decision can tolerate?",
+   "equations": [
+    [
+     "dᵢ = receivingᵢ − sendingᵢ",
+     "Both results are percentages of label. Their difference is in percentage points. A negative sign means the receiving result is lower."
+    ],
+    [
+     "SE = s(d) / √n",
+     "Use the sample standard deviation of the paired differences, with n − 1 degrees of freedom. The pairs must be independent of one another."
+    ],
+    [
+     "90% CI = mean(d) ± t(0.95, n − 1) × SE",
+     "For two one-sided tests at 5% each, both ends must fall inside the prespecified bounds. The small-sample t calculation assumes approximately normal differences."
+    ]
+   ],
+   "case": "Six independently matched materials are assayed at both sites. The entries are final reportable results. Differences use percentage points (pp). The number of pairs is for teaching and does not prescribe a transfer study size.",
+   "table": [
+    [
+     "Pair",
+     "Sending (%)",
+     "Receiving (%)",
+     "Difference (pp)"
+    ],
+    [
+     "1",
+     "99.4",
+     "98.2",
+     "−1.2"
+    ],
+    [
+     "2",
+     "100.2",
+     "99.7",
+     "−0.5"
+    ],
+    [
+     "3",
+     "99.8",
+     "98.8",
+     "−1.0"
+    ],
+    [
+     "4",
+     "99.6",
+     "98.8",
+     "−0.8"
+    ],
+    [
+     "5",
+     "100.0",
+     "98.7",
+     "−1.3"
+    ],
+    [
+     "6",
+     "99.8",
+     "99.2",
+     "−0.6"
+    ]
+   ],
+   "steps": [
+    [
+     "Estimate the site difference",
+     "The six differences sum to −5.40 points. Mean bias is −5.40 / 6 = −0.90 points. Every difference has the same sign, which warrants checking for a common directional effect."
+    ],
+    [
+     "Calculate the uncertainty",
+     "The sum of squared departures from −0.90 is 0.52. The sample SD is √(0.52 / 5) = 0.3225 points. SE = 0.3225 / √6 = 0.1317 points."
+    ],
+    [
+     "Compare both limits",
+     "With five degrees of freedom the critical value is 2.015. The interval is −0.900 ± 0.265, or approximately [−1.165, −0.635] points. The lower limit crosses −1.00 even though the mean lies inside the margin."
+    ]
+   ],
+   "decision": "Mean equivalence has not been demonstrated. This finding does not prove that the true bias exceeds the margin. Investigate before drawing a conclusion about site readiness.",
+   "investigation": [
+    [
+     "Reconcile the calculation before repeating analyses",
+     "Have each site reduce the same raw areas and weights independently. Compare reference potency on the correct basis, water corrections, dilution factors and rounding. A discrepancy on the same input isolates a calculation or transcription issue before any instrument comparison."
+    ],
+    [
+     "Use a shared solution to narrow the cause",
+     "If stability and shipping permit, compare a common test solution and standard on both systems. Agreement here, followed by disagreement on independent preparations, directs attention toward extraction, dilution or filtration. A persistent difference calls for review of integration, detector settings and gradient delay."
+    ],
+    [
+     "Plan the confirmatory design",
+     "Plot each difference against the pair mean to look for concentration-dependent bias. Cover relevant lots and strengths. If observations cluster by day or analyst, model that structure. Base sample size on expected variability, credible bias, the margin and desired power. Keep the original result and document any follow-up study."
+    ]
+   ],
+   "challenge": [
+    "Would the same interval establish mean equivalence with a prespecified margin of ±1.25 points?",
+    "Yes, both endpoints would lie inside that interval. Changing the margin after seeing results is not a valid rescue. Even a successful mean comparison leaves individual variability and other protocol requirements to evaluate."
+   ],
+   "caption": "The point estimate lies inside the shaded equivalence region. The lower end of the 90% confidence interval extends beyond it."
   },
   {
-   "slug":"excipient-interference",
-   "title":"Is an excipient changing the HPLC result?",
-   "summary":"A blank, a placebo and a known addition answer different questions when an unexpected signal appears near a drug peak.",
-   "sections":[
-    ["Trace an extra signal","Consider a formulation whose apparent drug concentration rises after a change in surfactant level. A diluent blank can reveal signals from the solvent or analytical system. A matched placebo carries the formulation ingredients through the sample preparation. If the placebo shows a signal near the analyte, a matrix contribution becomes plausible, though its identity still needs confirmation."],
-    ["Test for a response change","A clean placebo trace can coexist with poor recovery. Imagine a sample measuring 40 units before a known addition of 10 units. After accounting for dilution, the spiked sample measures 48 units on the same basis. The measured increase of 8 units gives 80% recovery of the addition. This result identifies a discrepancy without identifying its cause."],
-    ["Separate loss during preparation from detection","Compare additions made before preparation with equivalent additions made to the final extract. Lower recovery for the earlier addition points toward preparation losses, binding or incomplete extraction. Similar shortfalls in both cases warrant checking calibration and matrix-dependent response. A freely dissolved spike may behave differently from the drug originally incorporated into the dosage form."]
+   "slug": "excipient-interference",
+   "title": "Is an excipient changing the HPLC result?",
+   "summary": "A blank, a placebo and a known addition answer different questions when an unexpected signal appears near a drug peak.",
+   "sections": [
+    [
+     "Separate a constant signal from a changed slope",
+     "Represent the measured signal over a narrow range as a background plus a concentration-dependent contribution. An absorbing excipient can add a constant area. A change in extraction efficiency or matrix response can reduce the slope. Subtracting the unspiked result removes a stable additive offset while leaving the slope effect visible."
+    ],
+    [
+     "Choose where the reference enters the procedure",
+     "A pre-extraction spike encounters the formulation, extraction and downstream steps. A post-extraction spike enters the finished extract. A neat standard bypasses the matrix. Match spike amount, final volume and solvent composition, and express every result on the same basis. All three comparisons are needed to interpret a low recovery."
+    ]
    ],
-   "faq":[
-    ["Can an excipient affect recovery without absorbing at the detection wavelength?","Yes. It can alter extraction or analyte availability before the sample reaches the detector."],
-    ["Why match the placebo to the formulation strength?","The amount and ratio of excipients can change across strengths. An unmatched placebo may understate or exaggerate the relevant interference."],
-    ["Can subtracting the placebo peak correct the assay?","Only if the contribution is predictable, additive and adequately validated for the procedure. Variable overlap can make subtraction unreliable."],
-    ["How can carryover resemble an excipient peak?","Residual analyte from an earlier injection can appear in the next chromatogram. A sequence-dependent blank signal can help distinguish it from a matrix signal."]
+   "faq": [
+    [
+     "Can an excipient affect recovery without absorbing at the detection wavelength?",
+     "Yes. It can alter extraction or analyte availability before the sample reaches the detector."
+    ],
+    [
+     "Why match the placebo to the formulation strength?",
+     "The amount and ratio of excipients can change across strengths. An unmatched placebo may understate or exaggerate the relevant interference."
+    ],
+    [
+     "Can subtracting the placebo peak correct the assay?",
+     "Only if the contribution is predictable, additive and adequately validated for the procedure. Variable overlap can make subtraction unreliable."
+    ],
+    [
+     "How can carryover resemble an excipient peak?",
+     "Residual analyte from an earlier injection can appear in the next chromatogram. A sequence-dependent blank signal can help distinguish it from a matrix signal."
+    ]
    ],
-   "refs":[0,1,7]
+   "refs": [
+    0,
+    1,
+    2,
+    7
+   ],
+   "topic": "Excipient interference and spike recovery",
+   "lead": "A new surfactant grade raises the apparent assay. A placebo shows a small signal near the drug, yet recovery of an added standard is low. Those observations can coexist because one shifts the baseline and the other changes the incremental response.",
+   "equations": [
+    [
+     "Signal = background + slope × concentration",
+     "This local linear approximation requires an unchanged background across the additions. Check it at several spike levels before treating the slope as constant."
+    ],
+    [
+     "Recovery (%) = 100 × (Cspiked − Cbase) / Cadded",
+     "Cbase is the matched unspiked result. Cadded is the concentration increment after dilution. Each concentration must refer to the same final volume."
+    ],
+    [
+     "Relative preparation recovery (%) = 100 × Δpre / Δpost",
+     "Each Δ is the response increment over its matched control. This ratio isolates the earlier steps only if both final matrices respond alike and the denominator is reliable."
+    ]
+   ],
+   "case": "An addition contributes 10.0 µg/mL in each final solution. Results below are apparent concentrations from a solvent calibration. The neat standard gives the full 10.0 µg/mL increment. A matched placebo gives 1.0 µg/mL apparent drug.",
+   "table": [
+    [
+     "Addition",
+     "Base",
+     "Spiked",
+     "Increment",
+     "Recovery"
+    ],
+    [
+     "Neat solvent",
+     "0.0",
+     "10.0",
+     "10.0",
+     "100%"
+    ],
+    [
+     "Final extract",
+     "40.0",
+     "49.5",
+     "9.5",
+     "95%"
+    ],
+    [
+     "Before extraction",
+     "40.0",
+     "48.0",
+     "8.0",
+     "80%"
+    ]
+   ],
+   "steps": [
+    [
+     "Quantify the apparent losses",
+     "The pre-extraction addition recovers 100 × (48.0 − 40.0) / 10.0 = 80%. The final-extract addition recovers 95%. These differ by 15 percentage points. Neither number alone identifies the loss mechanism."
+    ],
+    [
+     "Factor the response",
+     "The preparation contribution is 100 × 8.0 / 9.5 = 84.2% relative to the post-extraction increment. Multiplying 0.8421 by 0.95 recovers the overall fraction of 0.80. The post-extraction shortfall still needs its own investigation."
+    ],
+    [
+     "Test the placebo explanation",
+     "Subtracting 1.0 from both 48.0 and 40.0 leaves 47.0 − 39.0 = 8.0. A stable placebo offset cannot explain the low incremental recovery. It can still bias the unspiked assay."
+    ]
+   ],
+   "decision": "Investigate additive interference and loss of recovery separately. A change to integration might remove a placebo contribution while leaving a preparation loss intact.",
+   "investigation": [
+    [
+     "Test the sequence before blaming the excipient",
+     "Run a diluent blank before any concentrated sample and a second blank after a high standard. A signal that follows only the high injection suggests carryover. Compare a processed placebo at each formulation strength and inspect whether the suspect peak tracks excipient loading."
+    ],
+    [
+     "Localize contact losses",
+     "Use matched portions of one extract to compare a justified reference clarification procedure with the proposed filtration step. Keep contact time, concentration and solvent composition comparable. A concentration-dependent difference can suggest adsorption, but a particle-associated drug fraction could also be removed."
+    ],
+    [
+     "Estimate reproducibility and check the native drug",
+     "Repeat the comparison with independent preparations and several addition levels. A dissolved spike can enter solution more readily than drug embedded in a tablet. Confirm native recovery using a justified alternative extraction or well-characterized material before applying any correction to routine results."
+    ]
+   ],
+   "challenge": [
+    "A 1.00 mL spike at 100 µg/mL is added to 9.00 mL of sample measuring 40 µg/mL. The mixture reads 44 µg/mL. What is recovery?",
+    "The original sample now contributes 40 × 9 / 10 = 36 µg/mL. The addition contributes 10 µg/mL. Recovery is 100 × (44 − 36) / 10 = 80%. Comparing 44 directly with 40 would give a misleading 40%."
+   ],
+   "caption": "The drop from 100% to 95% occurs even in the finished extract. Another 15 percentage points are lost when the spike passes through preparation."
   },
   {
-   "slug":"robustness-experimental-design",
-   "title":"How experimental design reveals HPLC robustness risks",
-   "summary":"Two small changes can interact. A four-condition example shows why an average effect may conceal a weak separation.",
-   "sections":[
-    ["Choose a response tied to the decision","A procedure might maintain its average assay value while an impurity begins to merge into the main peak. For that reason, an investigation of robustness can track the resolution of the critical pair alongside the quantitative result. Select relevant sources of variation from the method’s development history, operating conditions and known measurement risks."],
-    ["Read the interaction in four results","Consider a hypothetical study of column temperature and mobile-phase composition. At the lower temperature, changing composition moves resolution from 2.0 to 2.2. At the higher temperature the same change moves it from 2.0 to 1.4. The composition effect changes direction. An average effect of −0.2 conceals the decline of 0.6 at the higher temperature."],
-    ["Check what the design can support","A single observation at each of four combinations leaves no independent estimate of error when fitting both main effects and their interaction. Replication helps quantify variation. Center points can provide evidence of curvature. Before accepting an operating region, confirm performance at relevant combinations and consider all required responses, including accuracy and sample stability."]
+   "slug": "robustness-experimental-design",
+   "title": "How experimental design reveals HPLC robustness risks",
+   "summary": "Two small changes can interact. A four-condition example shows why an average effect may conceal a weak separation.",
+   "sections": [
+    [
+     "Define the response and the experimental unit",
+     "Choose a critical pair whose separation protects the measurement. Record peak identity, baseline widths and quantitative impurity recovery alongside resolution. The unit here is an independently established chromatographic condition. Repeated injections within a condition cannot estimate variation from making a new mobile phase."
+    ],
+    [
+     "Use coding to keep the effects interpretable",
+     "A two-level factorial design observes every combination of the two factors. Coding each low level as −1 and each high level as +1 makes the columns for the main effects and their product orthogonal in a balanced design. Each coefficient then describes a particular contrast, even though the chemical variables may interact."
+    ]
    ],
-   "faq":[
-    ["What does an interaction look like on a plot?","If the response to one factor differs across levels of another, the lines have different slopes. Consider uncertainty before interpreting that difference."],
-    ["Why randomize the order of experiments?","Randomization reduces the risk that effects such as instrument drift systematically coincide with changes in a factor."],
-    ["Can a two-level design identify the shape of a curved response?","Two levels alone cannot establish curvature for that factor. Additional levels are needed to characterize the shape."],
-    ["Is every tested combination part of the routine operating range?","No. A study can deliberately include failure conditions. The supported range depends on the evidence and the procedure’s controls."]
+   "faq": [
+    [
+     "What does an interaction look like on a plot?",
+     "If the response to one factor differs across levels of another, the lines have different slopes. Consider uncertainty before interpreting that difference."
+    ],
+    [
+     "Why randomize the order of experiments?",
+     "Randomization reduces the risk that effects such as instrument drift systematically coincide with changes in a factor."
+    ],
+    [
+     "Can a two-level design identify the shape of a curved response?",
+     "Two levels alone cannot establish curvature for that factor. Additional levels are needed to characterize the shape."
+    ],
+    [
+     "Is every tested combination part of the routine operating range?",
+     "No. A study can deliberately include failure conditions. The supported range depends on the evidence and the procedure’s controls."
+    ]
    ],
-   "refs":[1,6]
+   "refs": [
+    1,
+    6,
+    0
+   ],
+   "topic": "Robustness and factorial design",
+   "lead": "The average change in resolution looks small. At one temperature, however, an increase in organic solvent improves the separation. At the other it pushes the same pair below the development target. A four-run design can reveal the reversal.",
+   "equations": [
+    [
+     "A = (T − 30) / 2     ·     B = (φ − 40) / 2",
+     "T is temperature in °C and φ is organic solvent percentage by volume, entered as 38 or 42. One coded unit equals 2 °C or two percentage points of organic solvent."
+    ],
+    [
+     "Rs = b₀ + bA A + bB B + bAB A B",
+     "At fixed A, moving B from −1 to +1 changes the fitted response by 2(bB + bAB A). The sign of that expression can change with temperature."
+    ],
+    [
+     "bAB = (R₊₊ − R₊₋ − R₋₊ + R₋₋) / 4",
+     "The first sign is A and the second is B. The interaction coefficient is one quarter of the difference of the two simple effects. The conventional factorial interaction effect is twice the coefficient."
+    ]
+   ],
+   "case": "An isocratic study varies temperature from 28 to 32 °C and organic solvent from 38 to 42% v/v. Assume an illustrative development target of Rs ≥ 1.60. The table is in design order, independent of execution order.",
+   "table": [
+    [
+     "T (°C)",
+     "Organic %",
+     "A",
+     "B",
+     "Observed Rs"
+    ],
+    [
+     "28",
+     "38",
+     "−1",
+     "−1",
+     "2.00"
+    ],
+    [
+     "28",
+     "42",
+     "−1",
+     "+1",
+     "2.20"
+    ],
+    [
+     "32",
+     "38",
+     "+1",
+     "−1",
+     "2.00"
+    ],
+    [
+     "32",
+     "42",
+     "+1",
+     "+1",
+     "1.40"
+    ]
+   ],
+   "steps": [
+    [
+     "Read the conditional changes",
+     "At 28 °C, increasing organic content raises resolution by 0.20. At 32 °C it lowers resolution by 0.60. Their average is −0.20, but their difference is −0.80. The higher temperature changes both direction and magnitude."
+    ],
+    [
+     "Fit the coded coefficients",
+     "The grand mean is 1.90. The temperature effect is 1.70 − 2.10 = −0.40 and the composition effect is 1.80 − 2.00 = −0.20. Halving each gives bA = −0.20 and bB = −0.10. The interaction coefficient is −0.80 / 4 = −0.20."
+    ],
+    [
+     "Reconstruct the weak corner",
+     "At A = B = +1 the fitted value is 1.90 − 0.20 − 0.10 − 0.20 = 1.40. Dropping the interaction would predict 1.60, exactly at the illustrative target. That simplification changes the decision."
+    ]
+   ],
+   "decision": "The high-temperature, high-organic condition produces Rs = 1.40. A model that averages over temperature would obscure this local risk. The data justify follow-up before setting operating limits.",
+   "investigation": [
+    [
+     "Separate the interaction from drift",
+     "Randomize the runs where feasible, account for equilibration and monitor a control solution through the sequence. If mobile-phase composition is difficult to change, a split-plot design can reflect preparation batches. Its error structure must match the randomization."
+    ],
+    [
+     "Create a real estimate of error",
+     "Four observations and four fitted coefficients leave zero residual degrees of freedom. Repeat independent condition setups. Add replicated center points to estimate pure error at the center and check overall curvature. A single center value cannot tell which factor has a quadratic effect."
+    ],
+    [
+     "Turn a signal into a control strategy",
+     "Verify the suspected weak region with independent preparations across relevant columns or instruments. Check whether impurity recovery deteriorates alongside resolution. Use the resulting variation and prediction uncertainty to propose a narrower region, a monitoring control or a change in selectivity."
+    ]
+   ],
+   "challenge": [
+    "What would the fitted model predict at 32 °C and 40% organic?",
+    "At A = +1 and B = 0, the composition and interaction terms vanish. The predicted value is 1.70. This is interpolation. A confirmation run can reveal curvature or drift that the four corners cannot resolve."
+   ],
+   "caption": "The slopes have opposite signs. The dashed line is the illustrative development target of 1.60."
   },
   {
-   "slug":"analytical-procedure-validation",
-   "title":"What a calibration curve leaves out of analytical validation",
-   "summary":"Connect an assay’s reportable range to accuracy, precision and selectivity using the final result that informs the product decision.",
-   "sections":[
-    ["Begin with the reported quantity","An assay may report percent of label claim while its instrument uses concentration in the prepared solution. The link between these quantities includes sample mass, dilution, reference standard potency and any other corrections. Define the intended reportable range and identify which parts of the preparation can introduce uncertainty before choosing the validation experiments."],
-    ["Read the errors behind the fitted curve","Imagine a calibration model with a high coefficient of determination. At a reference concentration of 10 units, however, independent check samples average 11 units. That represents a positive bias of 10% at this level. Inspect residuals across the range and compare measured values with suitable references. A wide concentration range can make a local error hard to see."],
-    ["Connect precision to routine use","Repeated measurements from one preparation can look tightly clustered even when independent extractions vary. Include the stages that contribute to the reported result. Where relevant, examine analysts, days and equipment within the laboratory. An impurity procedure also needs credible performance near its intended low end, where background signals may have a larger relative effect."]
+   "slug": "analytical-procedure-validation",
+   "title": "What a calibration curve leaves out of analytical validation",
+   "summary": "Connect an assay’s reportable range to accuracy, precision and selectivity using the final result that informs the product decision.",
+   "sections": [
+    [
+     "Connect detector response to the final result",
+     "Consider a tablet labeled 10 mg. One tablet equivalent is extracted to 100 mL. A 1.00 mL aliquot is diluted to 10.00 mL. At 100% recovery the final solution contains 10 µg/mL. With this preparation, an illustrative reportable range of 80–120% of label maps to a working range of 8–12 µg/mL. A different dilution would change that mapping."
+    ],
+    [
+     "Separate calibration from accuracy",
+     "The calibration estimates the relationship between instrument response and concentration in standards. Independent samples with assigned values challenge the full procedure. A second dilution of the same erroneous stock can reproduce the calibration error exactly. Use suitably characterized material and an independent preparation route where feasible."
+    ]
    ],
-   "faq":[
-    ["Is a high R² enough to validate an assay?","No. It describes one feature of model fit. Accuracy, precision, selectivity and suitability across the intended range require their own evidence."],
-    ["Can an assay be precise and biased?","Yes. Closely grouped results can share an error, such as an incorrect potency correction applied to every standard."],
-    ["How does a detection limit differ from a quantitation limit?","Detection establishes that a signal can be distinguished. Quantitation requires adequate accuracy and precision for the reported amount."],
-    ["Does one acceptance limit apply to every analytical procedure?","Acceptance criteria depend on intended use, the decision risk and relevant requirements. A potency assay and a trace impurity procedure can need different evidence."]
+   "faq": [
+    [
+     "Is a high R² enough to validate an assay?",
+     "No. It describes one feature of model fit. Accuracy, precision, selectivity and suitability across the intended range require their own evidence."
+    ],
+    [
+     "Can an assay be precise and biased?",
+     "Yes. Closely grouped results can share an error, such as an incorrect potency correction applied to every standard."
+    ],
+    [
+     "How does a detection limit differ from a quantitation limit?",
+     "Detection establishes that a signal can be distinguished. Quantitation requires adequate accuracy and precision for the reported amount."
+    ],
+    [
+     "Does one acceptance limit apply to every analytical procedure?",
+     "Acceptance criteria depend on intended use, the decision risk and relevant requirements. A potency assay and a trace impurity procedure can need different evidence."
+    ]
    ],
-   "refs":[0,1,2]
+   "refs": [
+    0,
+    1,
+    2,
+    11
+   ],
+   "topic": "Validation and reportable range",
+   "lead": "A calibration line fits the standard solutions perfectly. Three independently prepared low-level samples also agree closely with each other. Yet the procedure reports too much drug at the lower end of its intended range. Which part of validation would expose the error?",
+   "equations": [
+    [
+     "C = (y − b) / m",
+     "For a justified linear calibration, y is peak area, b is intercept and m is slope. The resulting C is in µg/mL. Include reference standard potency when assigning standard concentrations."
+    ],
+    [
+     "Label claim (%) = 100 × C × V × D / (1000 × L)",
+     "V is extraction volume in mL, D is the subsequent dilution factor and L is labeled mass in mg per tablet equivalent. The factor 1000 converts micrograms to milligrams."
+    ],
+    [
+     "Bias (%) = 100 × (mean − target) / target",
+     "Use the assigned concentration as target. Relative SD (%) = 100 × sample SD / |mean|. The first statistic measures systematic departure and the second measures scatter."
+    ]
+   ],
+   "case": "Five neat standards at 8, 9, 10, 11 and 12 µg/mL give areas of 805, 905, 1005, 1105 and 1205. Thus y = 100C + 5 and R² = 1.000. Independent matrix preparations give these back-calculated concentrations in µg/mL.",
+   "table": [
+    [
+     "Target",
+     "Prep 1",
+     "Prep 2",
+     "Prep 3",
+     "Mean",
+     "Bias"
+    ],
+    [
+     "8.00",
+     "8.30",
+     "8.40",
+     "8.50",
+     "8.40",
+     "+5.0%"
+    ],
+    [
+     "10.00",
+     "9.90",
+     "10.00",
+     "10.10",
+     "10.00",
+     "0.0%"
+    ],
+    [
+     "12.00",
+     "11.90",
+     "12.00",
+     "12.10",
+     "12.00",
+     "0.0%"
+    ]
+   ],
+   "steps": [
+    [
+     "Reconstruct one reported value",
+     "A low-level preparation gives area 845. Its concentration is (845 − 5) / 100 = 8.40 µg/mL. With V = 100, D = 10 and L = 10, the result is 84.0% of label. The assigned value is 80.0%."
+    ],
+    [
+     "Distinguish relative error from percentage points",
+     "The low-level mean is 4.0 percentage points above the assigned label claim. Relative to the target, this is 100 × (84 − 80) / 80 = +5.0%. The corresponding recovery is 105.0%."
+    ],
+    [
+     "Evaluate precision separately",
+     "At the low level, sample SD is √[(0.10² + 0 + 0.10²) / 2] = 0.10 µg/mL. Relative SD is 1.19%. An illustrative criterion of at most 2% RSD would be met while a ±2% relative bias criterion would be missed."
+    ]
+   ],
+   "decision": "The example does not support the full proposed range. A perfect calibration fit cannot establish acceptable accuracy after sample preparation. Three replicates provide limited precision evidence.",
+   "investigation": [
+    [
+     "Locate the low-level discrepancy",
+     "Back-calculate independently prepared solvent checks alongside matrix preparations. If both are high, examine assigned concentrations, dilution instructions and calibration. If only the matrix is high, inspect the placebo, integration and preparation sequence. A constant offset would also shift the other levels, so test that explanation against all three means."
+    ],
+    [
+     "Decide whether the response model is adequate",
+     "Plot residuals against concentration and run order using replicated standards. Increasing variance can justify investigating weighted regression. Specify the rationale for weights and compare back-calculated errors on independent checks. Weighting a perfect neat calibration cannot repair a separate extraction bias."
+    ],
+    [
+     "Build evidence around the reported decision",
+     "Define accuracy and precision criteria before collecting data. Include analyst, day and instrument effects in an intermediate-precision design that avoids confounding. If routine results average duplicate preparations, validate that reporting rule. Resolve the low-level cause and confirm the affected range before claiming it."
+    ]
+   ],
+   "challenge": [
+    "If the aliquot dilution changes from tenfold to twentyfold, can the same 8–12 µg/mL calibration support the 80–120% range?",
+    "The new working range is 4–6 µg/mL. The existing calibration would require extrapolation. Restore the original dilution or establish response, accuracy and precision under the revised conditions."
+   ],
+   "caption": "The low-level mean sits above the illustrative bias band. Small within-level scatter cannot compensate for that systematic shift."
   }
  ]
 }
