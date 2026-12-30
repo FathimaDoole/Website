@@ -4,6 +4,7 @@ import projects from '../content/sections/projects.json';
 export const profiles = {
   LinkedIn: about.link,
   'Google Scholar': publications.link,
+  ORCID: 'https://orcid.org/0000-0001-8270-5175',
   ResearchGate: 'https://www.researchgate.net/profile/Fathima-Doole',
   GitHub: projects.link
 };

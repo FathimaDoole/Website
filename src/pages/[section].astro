@@ -148,5 +148,5 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 {id==='research'&&<a class="pill primary arrow" href={route('publications')}>All publications</a>}
 </section>}
 {id==='contact'&&<div class="collection"><ContactForm/>
-<article class="glass"><h2>Professional profiles</h2><a class="row" href={s.link}>LinkedIn</a><a class="row" href="https://scholar.google.com/citations?user=9yJJ3XUAAAAJ&hl=en">Google Scholar</a><a class="row" href="https://github.com/FathimaDoole">GitHub</a></article></div>}
+<article class="glass"><h2>Professional profiles</h2>{Object.entries(profiles).map(([name,href])=><a class="row" href={href} rel="me noopener noreferrer" target="_blank">{name}</a>)}</article></div>}
 </section></Site>
