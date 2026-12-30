@@ -1,4 +1,5 @@
 ---
+import Shevoz from '../components/Shevoz.astro';
 import HubCards from "../components/HubCards.astro";
 import {profiles,spotlight,documents} from '../lib/identity';
 import ProfessionalCV from "../components/ProfessionalCV.astro";
@@ -13,12 +14,12 @@ import profile from '../content/profile.json';
 export function getStaticPaths(){return sections.map(s=>({params:{section:s.slug},props:{section:s}}));}
 const {section:s}=Astro.props;
 const id=s.slug;
-const links=id==='about'?['cv','research','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:id==='shevoz'?['about','contact']:[];
+const links=id==='about'?['cv','research','shevoz']:id==='research'?['publications','projects']:id==='learning-hub'?['blogs','contact']:[];
 const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol stiffening of lipid membranes$|from synthesis to membrane/i.test(p.title));
 ---
 <Site title={s.title} description={s.text} active={id}>
 <section class="inside">
-<div class="intro">
+{id==='shevoz'?<Shevoz page={s}/>:<div class="intro">
 <div><small>Fathima Doole · {id==='cv'?'Curriculum vitae':id==='about'?'About':id==='blogs'?'Writing':s.title}</small>
 <h1>{id==='cv'?'Fathima T. Doole, PhD':s.title}</h1><p>{s.text}</p>
 <div class="actions" style={id==="cv"?"flex-wrap:wrap":undefined}>
@@ -30,7 +31,7 @@ const selected=papers.filter(p=>/unified biophysical laws|midodrine|^cholesterol
 {links.map(l=><a class="pill" href={route(l)}>{sections.find(t=>t.slug===l)?.title}</a>)}
 </div></div>
 {(upload(s.image)||id==='about')&&<img src={upload(s.image)||route()+'uploads/portrait.png'} alt={s.imageAlt||'Illustration of Fathima Doole'}/>}
-</div>
+</div>}
  {id==='about'&&<><section class="briefing sources"><h2>Research identity</h2>
 <p>My papers appear under <strong>Fathima T. Doole</strong>. For the author list and DOI, follow the original study links in my research summaries.</p>
 <div class="actions"><a href={spotlight}>University of Arizona graduate spotlight ↗</a><a href={profiles['Google Scholar']}>Google Scholar ↗</a><a href={route('publications')}>Publication index →</a></div></section><Recognition/></>}

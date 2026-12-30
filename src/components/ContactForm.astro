@@ -3,7 +3,7 @@
 const alias = import.meta.env.PUBLIC_CONTACT_FORM_ID || '';
 const endpoint = /^[a-zA-Z0-9_-]{12,100}$/.test(alias) ? 'https://formsubmit.co/ajax/'+alias : '';
 ---
-<article class="glass contact-card">
+<article id="message-card" class="glass contact-card">
   <h2>Send a message</h2>
   {endpoint ? <>
     <p>Tell me about your project, question or invitation. I’ll reply to the email address you provide.</p>
@@ -18,11 +18,16 @@ const endpoint = /^[a-zA-Z0-9_-]{12,100}$/.test(alias) ? 'https://formsubmit.co/
       <p role="status" id="notice"></p>
     </form>
   </> : <>
-    <p>Email delivery is awaiting activation. For now, send me a message on LinkedIn with your topic and preferred timeline.</p>
+    <div hidden id="pitch">
+      <label>Personalize your message, then copy it into LinkedIn<textarea rows="5" maxlength="4000"></textarea></label>
+      <button class="pill" type="button">Copy message</button><p role="status"></p>
+    </div>
+    <p id="pending">Email delivery is awaiting activation. For now, send me a message on LinkedIn with your topic and preferred timeline.</p>
     <a href="https://www.linkedin.com/in/fathimadoole/" class="pill primary arrow">Message on LinkedIn</a>
   </>}
 </article>
 <style>
+  #message-card{scroll-margin-top:7em}
   .contact-card label{display:block;font-size:.9em;font-weight:600;margin:1.2em 0}
   .contact-card input,.contact-card textarea{font-weight:400;font-size:max(1em,16px);margin-top:.4em}
   .contact-card .privacy{font-size:.78em;line-height:1.55}
@@ -31,6 +36,29 @@ const endpoint = /^[a-zA-Z0-9_-]{12,100}$/.test(alias) ? 'https://formsubmit.co/
 </style>
 <script>
   const form=document.querySelector<HTMLFormElement>('#inquiry')
+  const topic=new URLSearchParams(location.search).get('shevoz')
+  const choices=new Map([
+    ['guest',['Become a guest','Hi Fathima, I’d like to be a guest on Story of a SheCEO. I’m building [company]. The decision I’d like to talk about is [decision], because [reason].']],
+    ['nominate',['Nominate a founder','Hi Fathima, I’d like to nominate [founder] of [company] for SHEVOZ. I’d love to hear how she [story]. Here’s her public profile [link].']],
+    ['partner',['Partnership inquiries','Hi Fathima, I’m reaching out about a SHEVOZ partnership with [organization]. We could [idea] for [audience].']]
+  ])
+  const choice=choices.get(topic||'')
+  if(choice){
+    const card=document.querySelector<HTMLElement>('#message-card')!
+    card.querySelector('h2')!.textContent='SHEVOZ · '+choice[0]
+    const message=card.querySelector('textarea')!
+    if(!message.value)message.value=choice[1]
+    const pitch=card.querySelector<HTMLElement>('#pitch')
+    if(pitch){
+      pitch.hidden=false
+      card.querySelector<HTMLElement>('#pending')!.hidden=true
+      const status=pitch.querySelector('p')!
+      pitch.querySelector('button')!.addEventListener('click',async()=>{
+        try{await navigator.clipboard.writeText(message.value);status.textContent='Copied. Paste your message into LinkedIn to send it.'}
+        catch{message.select();status.textContent='Message selected. Copy it and paste it into LinkedIn.'}
+      })
+    }
+  }
   if(form){
     const notice=form.querySelector<HTMLElement>('#notice')!
     const button=form.querySelector('button')!

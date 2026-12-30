@@ -1,0 +1,114 @@
+---
+import {route} from '../lib/content'
+const {page}=Astro.props
+const media=route()+'uploads/shevoz/'
+const topics=[
+ ['Science & innovation','Which result made you think someone outside the lab could use your discovery?','M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M7 15h10'],
+ ['Entrepreneurship','What did your first customer teach you that a business plan couldn’t?','M3 21h18M5 17v-4h3v4M11 17V9h3v8M17 17V5h3v12M3 9l6-6h-5M9 3v5'],
+ ['Technology & AI','When did you decide to trust a model, and when did you question it?','M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3'],
+ ['Leadership & impact','What changed for your team when you changed your mind?','M16 21v-2a6 6 0 0 0-12 0v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4a3 3 0 0 1 0 6m1 4q4 1 4 7']
+]
+const invitations=[
+ ['guest','Become a guest','Tell me what you’re building and the decision that changed its course.'],
+ ['nominate','Nominate a founder','Introduce a founder and the story you’d like to hear her tell.'],
+ ['partner','Partnership inquiries','Share a collaboration idea and who it would reach.']
+]
+const inquiry=(key:string)=>route('contact')+'?shevoz='+key+'#message-card'
+---
+<div class="sv">
+  <div class="banner"><picture>
+    <source media="(max-width:650px)" srcset={media+'shevoz_logo.webp'}/>
+    <img src={media+'shevoz_banner.webp'} alt="SHEVOZ Podcast & Media · Amplify. Inspire. Empower." fetchpriority="high"/>
+  </picture></div>
+  <div class="opening">
+    <div>
+      <small>SHEVOZ · Hosted by Fathima Doole, PhD</small>
+      <h1>Real conversations.<br/><em>Bigger possibilities.</em></h1>
+      <p>What happens between a promising idea and the first person who believes in it? Women building companies in science, healthcare and technology share the decisions that brought them there.</p>
+      <div class="actions"><a class="pill primary" href={page.link} target="_blank" rel="noopener noreferrer">{page.linkLabel} ↗</a><a class="pill" href={inquiry('guest')}>Become a guest →</a></div>
+    </div>
+    <div class="film">
+      <video controls muted playsinline preload="none" poster={media+'shevoz_logo.webp'} aria-label="SHEVOZ introduction" aria-describedby="film-description" src={media+'intro.mp4'}></video>
+      <button hidden type="button" aria-label="Play SHEVOZ introduction, 20 seconds"><span>▶ &nbsp; Watch intro &nbsp; · &nbsp; 0:20</span></button>
+      <span id="film-description">A scientist at a microscope, a presenter explaining data and a woman looking over a city skyline.</span>
+    </div>
+  </div>
+  <div class="series">
+    <small>Featured series</small>
+    <h2>Story of a SheCEO</h2>
+    <p>Every founder has a moment she can trace a decision back to. On <em>Story of a SheCEO</em>, I ask her to take us into that moment. Here are four questions I’d bring to the conversation.</p>
+    <div class="themes">
+      {topics.map(([label,question,path])=><article><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg><h3>{label}</h3><p>{question}</p></article>)}
+    </div>
+    <a class="updates" href={page.link} target="_blank" rel="noopener noreferrer">Follow SHEVOZ for guest announcements and new episodes ↗</a>
+  </div>
+  <div class="host">
+    <div class="portrait"><img loading="lazy" src={route()+'uploads/portrait.png'} alt="Illustrated portrait of Fathima Doole"/></div>
+    <div><small>Founder &amp; host</small><h2>Fathima Doole, PhD</h2>
+      <p>{page.text}</p>
+      <a href={route('about')}>More about Fathima →</a>
+    </div>
+  </div>
+  <div class="join">
+    <img loading="lazy" src={media+'shevoz_iconlogo.webp'} width="76" height="76" alt=""/>
+    <h2>Join the conversation</h2>
+    <div class="options">{invitations.map(([key,title,hint])=><a href={inquiry(key)}><strong>{title} →</strong><span>{hint}</span></a>)}</div>
+  </div>
+</div>
+<script>
+  const film=document.querySelector<HTMLVideoElement>('.film video')
+  const play=document.querySelector<HTMLButtonElement>('.film button')
+  if(film && play){
+    play.hidden=false
+    film.controls=false
+    play.addEventListener('click',async()=>{
+      play.hidden=true
+      film.controls=true
+      try{await film.play()}catch{film.controls=true}
+      film.focus()
+    })
+  }
+</script>
+<style>
+.sv{--gold:#f6d291;--mint:#9ae9cd;--line:1px solid #a7ddce40}
+.sv small{color:var(--gold);font-size:.74em;letter-spacing:.14em}
+.sv h1,.sv h2{font:400 clamp(2rem,3.25cqw,3.7rem)/1.1 Georgia,serif;letter-spacing:-.035em;margin:.32em 0 .43em}
+.sv h1 em{color:var(--gold)}
+.sv p,.options span{line-height:1.65;color:#d2e1eb;max-width:64ch}
+.sv a:not(.pill){color:var(--mint);font-weight:600}
+.sv a:hover{filter:brightness(1.12);text-decoration:underline;text-underline-offset:.24em}
+.sv .primary{background:linear-gradient(110deg,#ffe6b7,#e7b863);color:#062b24;box-shadow:none}
+.sv .pill{border-color:#ecd19b9e}
+.banner{aspect-ratio:2048/475;border-radius:1.1em;overflow:hidden}
+.banner img,.portrait img,.film video{display:block;width:100%;height:100%;object-fit:cover}
+.banner img{object-position:50% 57%}
+.opening,.host{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%;margin:3em 0}
+.sv .actions{margin-bottom:0;gap:.75em}
+.film{position:relative;aspect-ratio:16/9;border-radius:1em;overflow:hidden;background:#fcfbf6}
+.film video{object-fit:contain}
+.film button{position:absolute;inset:0;width:100%;height:100%;background:#fcfbf6 url('/uploads/shevoz/shevoz_logo.webp') center 10%/82% auto no-repeat}
+.film button span{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-size:clamp(.76rem,1.05cqw,1.2rem);font-weight:700;color:white;background:#07382e;border-radius:3em;padding:.66em 1.3em;white-space:nowrap}
+.film button:hover span{background:#105949}
+.film button:focus-visible{outline-offset:-5px}
+#film-description{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.series,.join{padding:clamp(1.3em,3cqw,3em);border:var(--line);border-radius:1.3em;background:linear-gradient(125deg,#063e35,#0a2536 85%)}
+.themes,.options{display:grid;grid-template-columns:repeat(4,1fr);gap:1em;margin:2em 0 1.6em}
+.themes article,.options a{padding:1.25em;border:var(--line);border-radius:.95em;background:#031a2b66}
+.themes svg{color:var(--gold);margin-bottom:1em}
+.themes h3{font-size:1.08em;line-height:1.25}
+.themes article p,.options span,.updates{font-size:.92em}
+.updates,.host a{display:inline-block;line-height:1.55}
+.host{grid-template-columns:32% 1fr;gap:5%}
+.host a{margin-top:1.25em}
+.portrait{aspect-ratio:1.28;overflow:hidden;border-radius:1.2em}
+.portrait img{object-position:80% center}
+.join{text-align:center}
+.join img{padding:.45em;background:#fffcf6;border-radius:50%;box-shadow:0 0 25px #ecc88030}
+.options{grid-template-columns:repeat(3,1fr);text-align:left;margin-bottom:0}
+.options a:hover{border-color:var(--gold);text-decoration:none!important}
+.options span{display:block;font-weight:400;margin-top:.65em}
+@media(prefers-reduced-motion:no-preference){.join img{animation:breathe 6s ease-in-out infinite alternate}}
+@keyframes breathe{to{box-shadow:0 0 35px #ecc88077;transform:translateY(-3px)}}
+@media(max-width:980px){.themes{grid-template-columns:repeat(2,1fr)}.opening{grid-template-columns:1fr;gap:2em}.film{width:100%;max-width:640px;justify-self:center}}
+@media(max-width:650px){.banner{aspect-ratio:2}.opening,.host{margin:2em 0}.host,.themes,.options{grid-template-columns:1fr;gap:1em}.portrait{aspect-ratio:1.65}.sv .actions{flex-wrap:wrap}.film button span{font-size:.69rem}.sv h1{font-size:clamp(1.7rem,8vw,2.3rem)}}
+</style>
