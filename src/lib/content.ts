@@ -8,7 +8,7 @@ import learning from '../content/sections/learning.json';
 import cv from '../content/sections/cv.json';
 import contact from '../content/sections/contact.json';
 export const sections = [{id:'about',slug:'about',...about},{id:'research',slug:'research',...research},{id:'publications',slug:'publications',...publications},{id:'insights',slug:'blogs',...insights},{id:'projects',slug:'projects',...projects},{id:'shevoz',slug:'shevoz',...shevoz},{id:'learning',slug:'learning-hub',...learning},{id:'cv',slug:'cv',...cv},{id:'contact',slug:'contact',...contact}];
-export const route = (slug = '') => import.meta.env.BASE_URL.replace(/\/$/,'') + '/' + (slug ? slug + '/' : '');
+export const route = (slug = '') => slug === 'shevoz' ? 'https://shevoz.fathimadoole.com/' : import.meta.env.BASE_URL.replace(/\/$/,'') + '/' + (slug ? slug + '/' : '');
 export const upload = (value:string) => typeof value === 'string' && value.startsWith('/uploads/') && !value.includes('..') ? import.meta.env.BASE_URL.replace(/\/$/,'') + value : '';
 export const safeLink = (value:string) => /^https:\/\//i.test(value || '') ? value : '';
 export type Article = {title:string;date?:string;summary?:string;body?:string;cover?:string;coverAlt?:string;linkedinUrl?:string;published?:boolean};

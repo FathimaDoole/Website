@@ -15,4 +15,4 @@ export const data:Record<string,[string,string]> = {
  shevoz:['SHEVOZ & Story of a SheCEO | Fathima Doole','Meet SHEVOZ founder and host Fathima Doole and explore her conversations with women building companies in science, AI, healthcare and technology.'],
  'learning-hub':['Biopharma Learning Hub | Fathima Doole','Learn how to read a dissolution curve, interpret lipid membrane measurements and evaluate AI tools in biopharma with Fathima Doole.']
 };
-export function urls(site:URL){return pages.map(p=>new URL(route(p),site).href)}
+export function urls(site:URL){return pages.filter(p=>p!=='shevoz').map(p=>new URL(route(p),site).href)}

@@ -16,7 +16,7 @@ export function GET({params,site}){
  const root=new URL(route(),site);
  const url=(p='')=>new URL(p,root).href;
  const link=(name:string,path:string)=>'['+name+']('+url(path)+')';
- const related=(name:string,path:string)=>link(name,path+'/');
+ const related=(name:string,path:string)=>link(name,path==='shevoz'?route(path):path+'/');
  const join=(parts:string[])=>parts.join('\n\n');
  const list=(parts:string[])=>parts.map(x=>'- '+x).join('\n');
  const record=([date,title,note,href]:string[])=>date+' · '+(href?link(title,href):title)+' — '+note;

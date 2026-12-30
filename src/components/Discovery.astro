@@ -8,7 +8,7 @@ import records from '../content/scholar.json';
 const {active,title,description,study}=Astro.props;
 const site=Astro.site!;
 const url=(slug='')=>new URL(route(slug),site).href;
-const canonical=new URL(Astro.url.pathname,site).href;
+const canonical=active==='shevoz'?route('shevoz'):new URL(Astro.url.pathname,site).href;
 const [heading,summary]=data[active] && canonical===url(active) ? data[active] : [title+(active==='projects'?' · Scientific tools':'')+' | Fathima Doole',description];
 const article=articles.find(a=>canonical===url('blogs/'+a.slug));
 const project=active==='projects'&&canonical!==url('projects')?Astro.url.pathname.split('/').filter(Boolean).pop():undefined;
@@ -57,6 +57,7 @@ const graph=[
 {active==='missing'?<meta name="robots" content="noindex"/>:<>
 <link rel="help" type="text/plain" href={route()+'llms.txt'} title="Portfolio reference index"/>
 {active===''&&Object.entries(documents).map(([id,label])=><link rel="related" type="text/markdown" href={route()+id+'.md'} title={label}/>)}
+{active==='shevoz'&&<meta http-equiv="refresh" content={'0;url='+canonical}/>}
 <link rel="canonical"  href={canonical}/>
 <meta name="robots" content="index,follow,max-image-preview:large"/>
 <meta property="og:type" content={article||lesson?'article':profile?'profile':'website'}/>
